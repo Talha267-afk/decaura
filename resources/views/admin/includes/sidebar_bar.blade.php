@@ -39,7 +39,7 @@
                     </a>
                     <ul class="nav-second-level" aria-expanded="false">
                         <li><a href="{{route('admin.category.list')}}">Categories</a></li>
-                        <li><a href="">Sizes</a></li>
+                        <li><a href="{{route('admin.size.list')}}">Sizes</a></li>
                         <li><a href="">Add Product</a></li>
 
                     </ul>
