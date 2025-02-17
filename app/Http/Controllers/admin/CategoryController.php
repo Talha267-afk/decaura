@@ -20,6 +20,12 @@ class CategoryController extends Controller
         return view('admin.product.category.list' , compact('categoryLists'));
     }
 
+    //add category view page function
+    public function edit($id){
+        $categoryEdit = Category::where('id' , $id)->first();
+        return view('admin.product.category.edit' , compact('categoryEdit'));
+    }
+
     //store function of category
     public function store(Request $request){
         try{
@@ -46,6 +52,42 @@ class CategoryController extends Controller
                     'message' => $t->getMessage()
                 ]);
             }
+    }
+
+     //update function of category
+     public function update($id , Request $request){
+        try {
+            $editCategory = Category::query()->find($id);
+            $request->validate([
+                'category' => 'required',
+
+            ]);
+            if ($request->has('image')) {
+                $request->validate([
+                    'image' => 'required|mimes:jpeg,png,jpg',
+                ]);
+                $fileHandler = new FileHandler();
+                $fileHandler->delete($editCategory->image);
+                $imagePath = $fileHandler->upload($request->image, 'public', 'categories');
+            } else {
+                $imagePath = $editCategory->image;
+            }
+
+            $editCategory->update([
+                'category' => $request->category,
+                'image' => $imagePath
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Category updated'
+            ]);
+        } catch (Throwable $t) {
+            return response()->json([
+                'success' => false,
+                'message' => $t->getMessage()
+            ]);
+        }
     }
 
     //function to delete category

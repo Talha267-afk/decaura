@@ -54,6 +54,7 @@
                                             <button onclick="deleteCategory('{{$categoryList->id}}' , $(this))" href="" class="btn btn-danger">
                                                 <i class="mdi mdi-trash-can-outline"></i>
                                             </button>
+                                            <a href="{{route('admin.category.edit' , $categoryList->id)}}" class="btn btn-primary"><i class="mdi mdi-pencil-outline"></i></a>
                                         </td>
                                     </tr>
                                     @endforeach
