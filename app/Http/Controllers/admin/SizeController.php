@@ -19,6 +19,12 @@ class SizeController extends Controller
         return view('admin.product.size.list' , compact('sizes'));
     }
 
+    //view page function of size edit
+    public function edit($id){
+        $sizeEdit = Size::where('id' , $id)->first();
+        return view('admin.product.size.edit' , compact('sizeEdit'));
+    }
+
     //store function of size
     public function store(Request $request){
         try{
@@ -41,6 +47,31 @@ class SizeController extends Controller
                     'message' => $t->getMessage()
                 ]);
             }
+    }
+
+    //update function of size
+    public function update($id , Request $request){
+        try {
+            $updateSize = Size::query()->find($id);
+            $request->validate([
+                'size' => 'required',
+
+            ]);
+
+            $updateSize->update([
+                'size' => $request->size,
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Size updated'
+            ]);
+        } catch (Throwable $t) {
+            return response()->json([
+                'success' => false,
+                'message' => $t->getMessage()
+            ]);
+        }
     }
 
 

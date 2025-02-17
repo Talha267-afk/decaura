@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\Banner;
 use App\Models\Testimonial;
 use App\Models\Contact;
+use App\Models\Category;
+
 
 
 
@@ -16,7 +18,8 @@ class FrontendController extends Controller
     public function home(){
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
-        return view('frontend.home' , compact('sliders' , 'testimonials'));
+        $categories = Category::get();
+        return view('frontend.home' , compact('sliders' , 'testimonials' , 'categories'));
     }
 
     //view page function of contact us

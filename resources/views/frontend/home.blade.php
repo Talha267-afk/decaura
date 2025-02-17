@@ -44,15 +44,16 @@
             <div dir="ltr" class="swiper tf-sw-collection" data-preview="5" data-tablet="3" data-mobile="2" data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
                 <div class="swiper-wrapper">
                     <!-- item 1 -->
+                    @foreach ($categories as $category)
                     <div class="swiper-slide">
                         <div class="collection-circle hover-img">
                             <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle1.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle1.jpg" alt="collection-img">
+                                <img class="lazyload" alt="category" data-src="{{asset('storage/' . $category->image)}}" src="{{asset('storage/' . $category->image)}}">
                             </a>
                             <div class="collection-content text-center">
                                 <div>
                                     <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">New in</h6>
+                                        <h6 class="text">{{$category->category}}</h6>
                                         <i class="icon icon-arrowUpRight"></i>
                                     </a>
                                 </div>
@@ -60,92 +61,8 @@
                             </div>
                         </div>
                     </div>
-                    <!-- item 2 -->
-                    <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle2.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle2.jpg" alt="collection-img">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">Promotion</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
-                                </div>
-                                <div class="count text-secondary">12 items</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- item 3 -->
-                    <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle3.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle3.jpg" alt="collection-img">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">Clothing</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
-                                </div>
-                                <div class="count text-secondary">12 items</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- item 4 -->
-                    <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle4.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle4.jpg" alt="collection-img">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">Shoes</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
-                                </div>
-                                <div class="count text-secondary">12 items</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- item 5 -->
-                    <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle5.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle5.jpg" alt="collection-img">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">Bags</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
-                                </div>
-                                <div class="count text-secondary">12 items</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- item 6 -->
-                    <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" data-src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle1.jpg" src="{{asset('frontend')}}/images/collections/collection-circle/cls-circle1.jpg" alt="collection-img">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">New in</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
-                                </div>
+                    @endforeach
 
-                                <div class="count text-secondary">12 items</div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="d-flex d-lg-none sw-pagination-collection sw-dots type-circle justify-content-center"></div>
             </div>
