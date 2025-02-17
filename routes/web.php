@@ -1,0 +1,81 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+//Controllers
+use App\Http\Controllers\frontend\FrontendController;
+use App\Http\Controllers\frontend\SubcriptionController;
+use App\Http\Controllers\frontend\UserMessageController;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\AuthController;
+use App\Http\Controllers\admin\BannerController;
+use App\Http\Controllers\admin\TestimonialController;
+use App\Http\Controllers\admin\SocialLinkController;
+use App\Http\Controllers\admin\ContactController;
+use App\Http\Controllers\admin\CategoryController;
+
+
+
+Route::get('/' , [FrontendController::class , 'home'])->name('home');
+Route::get('/contact-us' , [FrontendController::class , 'contactUs'])->name('contactUs');
+Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->name('subscription');
+Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
+
+//Admin Routes
+Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
+    Route::view('/login', 'admin.auth.login')->name('login.get');
+    Route::post('/auth', [AuthController::class, 'login'])->name('login');
+
+    Route::middleware('auth:admin')->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+        Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
+        Route::post('/reset_settings', [AuthController::class, 'resetSettings'])->name('resetSettings');
+        Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+        Route::group(['prefix' => 'banner', 'as' => 'banner.'], function () {
+            Route::get('/add', [BannerController::class, 'add'])->name('add');
+            Route::get('/list', [BannerController::class, 'list'])->name('list');
+            Route::get('/edit/{id}', [BannerController::class, 'edit'])->name('edit');
+            Route::post('/store', [BannerController::class, 'store'])->name('store');
+            Route::post('/update/{id}', [BannerController::class, 'update'])->name('update');
+            Route::delete('/delete/{id}', [BannerController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'testimonial', 'as' => 'testimonial.'], function () {
+            Route::get('/add', [TestimonialController::class, 'add'])->name('add');
+            Route::get('/list', [TestimonialController::class, 'list'])->name('list');
+            Route::post('/store', [TestimonialController::class, 'store'])->name('store');
+            Route::delete('/delete/{id}', [TestimonialController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'social-link', 'as' => 'socialLinks.'], function () {
+            Route::get('/add', [SocialLinkController::class, 'add'])->name('add');
+            Route::post('/store', [SocialLinkController::class , 'store'])->name('store');
+        });
+
+        Route::group(['prefix' => 'contact-info', 'as' => 'contactInfo.'], function () {
+            Route::get('/add', [ContactController::class , 'add'])->name('add');
+            Route::post('/store', [ContactController::class , 'store'])->name('store');
+        });
+
+        Route::group(['prefix' => 'subscription', 'as' => 'subscription.'], function () {
+            Route::get('/list', [SubcriptionController::class , 'list'])->name('list');
+            Route::delete('/delete/{id}', [SubcriptionController::class , 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'user-message', 'as' => 'userMessage.'], function () {
+            Route::get('/list', [UserMessageController::class , 'list'])->name('list');
+            Route::delete('/delete/{id}', [UserMessageController::class , 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'category', 'as' => 'category.'], function () {
+            Route::get('/add', [CategoryController::class, 'add'])->name('add');
+            Route::get('/list', [CategoryController::class, 'list'])->name('list');
+            // Route::get('/edit/{id}', [BannerController::class, 'edit'])->name('edit');
+            Route::post('/store', [CategoryController::class, 'store'])->name('store');
+            // Route::post('/update/{id}', [BannerController::class, 'update'])->name('update');
+            Route::delete('/delete/{id}', [CategoryController::class, 'delete'])->name('delete');
+        });
+
+    });
+});
