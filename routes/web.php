@@ -71,9 +71,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::group(['prefix' => 'category', 'as' => 'category.'], function () {
             Route::get('/add', [CategoryController::class, 'add'])->name('add');
             Route::get('/list', [CategoryController::class, 'list'])->name('list');
-            // Route::get('/edit/{id}', [BannerController::class, 'edit'])->name('edit');
+            Route::get('/edit/{id}', [CategoryController::class, 'edit'])->name('edit');
             Route::post('/store', [CategoryController::class, 'store'])->name('store');
-            // Route::post('/update/{id}', [BannerController::class, 'update'])->name('update');
+            Route::post('/update/{id}', [CategoryController::class, 'update'])->name('update');
             Route::delete('/delete/{id}', [CategoryController::class, 'delete'])->name('delete');
         });
 

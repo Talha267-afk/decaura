@@ -19,7 +19,7 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Subscriptions</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <button class="btn btn-dark waves-effect waves-light mb-3" data-toggle="modal"
+                                <button class="btn btn-primary waves-effect waves-light mb-3" data-toggle="modal"
                                     data-target="#sendMail">Send Mail</button>
                             </div>
                             <h4 class="page-title">Subcription List</h4>
@@ -129,17 +129,7 @@
             });
         }
 
-        //send mail ajax
-        // $('#sendMail').on("submit", function(e) {
-        //     e.preventDefault();
-        //     ajaxCall('{{ route('admin.subscription.store') }}', $(this).serialize(), function(response) {
-        //         if (response.success) {
-        //             $('#sendMai').modal('hide');
 
-        //             redirectTo('{{ route('admin.subscription.list') }}');
-        //         }
-        //     }, $(this).find('button[type="submit"]'));
-        // });
     </script>
 
 @endsection
