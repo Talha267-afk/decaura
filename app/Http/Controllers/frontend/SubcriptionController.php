@@ -11,7 +11,7 @@ class SubcriptionController extends Controller
     //post function of subscription add
     public function subscription(Request $request){
         $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|email|unique:subscriptions,email',
         ]);
 
         Subscription::create([
