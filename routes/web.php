@@ -13,6 +13,8 @@ use App\Http\Controllers\admin\TestimonialController;
 use App\Http\Controllers\admin\SocialLinkController;
 use App\Http\Controllers\admin\ContactController;
 use App\Http\Controllers\admin\CategoryController;
+use App\Http\Controllers\admin\SizeController;
+
 
 
 
@@ -75,6 +77,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::post('/store', [CategoryController::class, 'store'])->name('store');
             Route::post('/update/{id}', [CategoryController::class, 'update'])->name('update');
             Route::delete('/delete/{id}', [CategoryController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'size', 'as' => 'size.'], function () {
+            Route::get('/add', [SizeController::class, 'add'])->name('add');
+            Route::get('/list', [SizeController::class, 'list'])->name('list');
+            // Route::get('/edit/{id}', [CategoryController::class, 'edit'])->name('edit');
+            Route::post('/store', [SizeController::class, 'store'])->name('store');
+            // Route::post('/update/{id}', [CategoryController::class, 'update'])->name('update');
+            Route::delete('/delete/{id}', [SizeController::class, 'delete'])->name('delete');
         });
 
     });
