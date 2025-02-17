@@ -27,7 +27,7 @@
                             <form id="editCategory">
                                 @csrf
                                 <div class="row">
-                                    <input type="hidden" name="id">
+                                    <input type="hidden" value="{{$categoryEdit->id}}" name="id">
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Category</label>

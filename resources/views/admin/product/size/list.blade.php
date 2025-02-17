@@ -43,12 +43,12 @@
                                 <tbody>
                                     @foreach ($sizes as $size)
                                     <tr>
-                                        <td>{{$size->size}}</td>
+                                        <td class="text-uppercase">{{$size->size}}</td>
                                         <td>
                                             <button onclick="deleteSize('{{$size->id}}' , $(this))" href="" class="btn btn-danger">
                                                 <i class="mdi mdi-trash-can-outline"></i>
                                             </button>
-                                            {{-- <a href="{{route('admin.category.edit' , $categoryList->id)}}" class="btn btn-primary"><i class="mdi mdi-pencil-outline"></i></a> --}}
+                                            <a href="{{route('admin.size.edit' , $size->id)}}" class="btn btn-primary"><i class="mdi mdi-pencil-outline"></i></a>
                                         </td>
                                     </tr>
                                     @endforeach

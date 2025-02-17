@@ -36,7 +36,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Size</label>
-                                            <input  name="size" type="text" class="form-control text-uppercase" placeholder="Enter Size Name">
+                                            <input  name="size" type="text" class="form-control " placeholder="Enter Size Name">
                                         </div>
                                     </div>
 

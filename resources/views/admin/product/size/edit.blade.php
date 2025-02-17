@@ -12,11 +12,11 @@
                             <div class="page-title-right">
                                 <ol class="breadcrumb m-0">
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Decaura</a></li>
-                                    <li class="breadcrumb-item"><a href="{{route('admin.category.list')}}">Category</a></li>
+                                    <li class="breadcrumb-item"><a href="{{route('admin.category.list')}}">Size</a></li>
                                     <li class="breadcrumb-item active">Edit</li>
                                 </ol>
                             </div>
-                            <h4 class="page-title">Edit Category</h4>
+                            <h4 class="page-title">Edit Size</h4>
                         </div>
                     </div>
                 </div>
@@ -24,22 +24,17 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="card-box">
-                            <form id="editCategory">
+                            <form id="editSize">
                                 @csrf
                                 <div class="row">
-                                    <input type="hidden" name="id">
-                                    <div class="col-md-6">
+                                    <input type="hidden" value="{{$sizeEdit->id}}" name="id">
+                                    <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Category</label>
-                                            <input  value="{{$categoryEdit->category}}" name="category" type="text" class="form-control" placeholder="Enter Category Name">
+                                            <label>Size Name</label>
+                                            <input  value="{{$sizeEdit->size}}" name="size" type="text" class="form-control" p>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>Image</label>
-                                            <input value="{{$categoryEdit->image}}" name="image"  type="file" class="form-control">
-                                        </div>
-                                    </div>
+
                                 </div>
                         </div>
                         <!-- end card-box -->
@@ -57,12 +52,11 @@
 @endsection
 @section('custom-js')
 <script>
-     $('#editCategory').on("submit", function (e) {
+     $('#editSize').on("submit", function(e) {
             e.preventDefault();
-            const formData = new FormData($(this)[0]);
-            ajaxCall('{{ route('admin.category.update' , $categoryEdit->id) }}', formData, function (response) {
+            ajaxCall('{{ route('admin.size.update' , $sizeEdit->id) }}', $(this).serialize(), function(response) {
                 if (response.success) {
-                    redirectTo('{{ route('admin.category.list') }}');
+                    redirectTo('{{ route('admin.size.list') }}');
                 }
             }, $(this).find('button[type="submit"]'));
         });
