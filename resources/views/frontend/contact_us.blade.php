@@ -38,7 +38,7 @@
             <div class="col-12">
                 <div class="contact-us-map">
                     <div class="wrap-map">
-                        <iframe src="{{$contactInfo->map}}" width="850" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe src="{{$contactInfo->map ?? ''}}" width="850" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                     <div class="right">
                         <h4>Information</h4>

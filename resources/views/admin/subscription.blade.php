@@ -79,6 +79,8 @@
                     </button>
                 </div>
                 <div class="modal-body">
+                    <form id="sendMessage">
+                        @csrf
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="mt-4 mt-lg-0">
@@ -92,8 +94,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Submit</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
+            </form>
             </div>
         </div>
     </div>
@@ -129,7 +132,17 @@
             });
         }
 
+        //ajax to send message
+        $('#sendMessage').on("submit", function(e) {
+        e.preventDefault();
+        ajaxCall('{{ route('admin.subscription.message') }}', $(this).serialize(), function(response) {
+            if (response.success) {
+                $('#sendMail').modal('hide');
 
+                redirectTo('{{ route('admin.subscription.list') }}');
+            }
+        }, $(this).find('button[type="submit"]'));
+    });
     </script>
 
 @endsection
