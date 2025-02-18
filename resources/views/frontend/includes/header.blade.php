@@ -7,24 +7,7 @@
             <ul class="topbar-left">
                 <li><a class="text-caption-1 text-white" href="{{$contactInfo->phone ?? ''}}">{{$contactInfo->phone ?? ''}}</a></li>
                 <li><a class="text-caption-1 text-white" href="{{$contactInfo->email ?? ''}}">{{$contactInfo->email ?? ''}}</a></li>
-                <li><a class="text-caption-1 text-white text-decoration-underline" href="store-list.html">Our Store</a></li>
             </ul>
-            <div class="topbar-right d-none d-xl-block">
-                <div class="tf-cur justify-content-end">
-                    <div class="tf-currencies">
-                        <select class="image-select center style-default type-currencies color-white">
-                            <option selected data-thumbnail="{{asset('frontend')}}/images/country/us.svg">USD</option>
-                            <option data-thumbnail="{{asset('frontend')}}/images/country/vn.svg">VND</option>
-                        </select>
-                    </div>
-                    <div class="tf-languages">
-                        <select class="image-select center style-default type-languages color-white">
-                            <option>English</option>
-                            <option>Vietnam</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>
@@ -47,28 +30,30 @@
                 <nav class="box-navigation text-center">
                     <ul class="box-nav-ul d-flex align-items-center justify-content-center">
                         <li class="menu-item active">
-                            <a href="{{route('admin.dashboard')}}" class="item-link">Home</a>
+                            <a href="{{route('home')}}" class="item-link">Home</a>
                         </li>
                         <li class="menu-item">
                             <a href="{{route('contactUs')}}" class="item-link">Contact</a>
                         </li>
                         <li class="menu-item">
-                            <a href="#" class="item-link">Shop<i class="icon icon-arrow-down"></i></a>
+                            <a href="{{route('product.shop')}}" class="item-link">Shop</a>
+                        </li>
+
+                        @php
+                            $categories = App\Models\Category::get();
+                        @endphp
+                        <li class="menu-item">
+                            <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
                             <div class="sub-menu">
                                 <div class="container">
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <div class="mega-menu-item">
-                                                <div class="menu-heading">Shop Layout</div>
+                                                <div class="menu-heading">Canvas</div>
                                                 <ul class="menu-list">
-                                                    <li><a href="shop-default-grid.html" class="menu-link-text">Default Grid</a></li>
-                                                    <li><a href="shop-default-list.html" class="menu-link-text">Default List</a></li>
-                                                    <li><a href="shop-fullwidth-list.html" class="menu-link-text">Full Width List</a></li>
-                                                    <li><a href="shop-fullwidth-grid.html" class="menu-link-text">Full Width Grid</a></li>
-                                                    <li><a href="shop-left-sidebar.html" class="menu-link-text">Left Sidebar</a></li>
-                                                    <li><a href="shop-right-sidebar.html" class="menu-link-text">Right Sidebar</a></li>
-                                                    <li><a href="shop-filter-dropdown.html" class="menu-link-text">Filter Dropdown</a></li>
-                                                    <li><a href="shop-filter-canvas.html" class="menu-link-text">Filter Canvas</a></li>
+                                                    @foreach ($categories as $category)
+                                                    <li><a href="shop-default-grid.html" class="menu-link-text">{{$category->category ?? ''}}</a></li>
+                                                    @endforeach
                                                 </ul>
                                             </div>
                                         </div>

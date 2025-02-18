@@ -22,6 +22,13 @@ Route::get('/' , [FrontendController::class , 'home'])->name('home');
 Route::get('/contact-us' , [FrontendController::class , 'contactUs'])->name('contactUs');
 Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->name('subscription');
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
+// Route::get('/shop' , [FrontendController::class , 'shop'])->name('shop');
+
+Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
+    Route::get('/', [FrontendController::class , 'shop'])->name('shop');
+    Route::get('/details', [FrontendController::class , 'details'])->name('details');
+});
+
 
 //Admin Routes
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
@@ -63,6 +70,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::group(['prefix' => 'subscription', 'as' => 'subscription.'], function () {
             Route::get('/list', [SubcriptionController::class , 'list'])->name('list');
             Route::delete('/delete/{id}', [SubcriptionController::class , 'delete'])->name('delete');
+            Route::post('/message', [SubcriptionController::class , 'message'])->name('message');
         });
 
         Route::group(['prefix' => 'user-message', 'as' => 'userMessage.'], function () {

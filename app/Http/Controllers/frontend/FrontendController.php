@@ -27,4 +27,14 @@ class FrontendController extends Controller
         $contactInfo = Contact::first();
         return view('frontend.contact_us' , compact('contactInfo'));
     }
+
+    //view page function of shop
+    public function shop(){
+        return view('frontend.product.product');
+    }
+
+    //view page function of product details
+    public function details(){
+        return view('frontend.product.product_details');
+    }
 }
