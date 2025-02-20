@@ -163,14 +163,14 @@
                                 <div class="tf-product-info-desc">
                                     <div class="tf-product-info-price">
                                         @if ($productList->price)
-                                        <h5 class="price-on-sale font-2">PKR {{$productList->new_price}}</h5>
+                                        <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2 ">PKR {{$productList->new_price}}</p>
                                         @else
-                                        <h5 class="price-on-sale font-2">PKR {{$productList->price}}</h5>
+                                        <p class="price-on-sale font-2">PKR {{$productList->price}}</p>
                                         @endif
 
 
                                         @if ($productList->sale)
-                                        <h5 class="compare-at-price font-2">PKR {{$productList->price}}</h5>
+                                        <p class="compare-at-price font-2">PKR {{$productList->price}}</>
                                         @else
                                         @endif
                                         <div class="badges-on-sale text-btn-uppercase">
@@ -211,7 +211,7 @@
     <div class="offcanvas offcanvas-start canvas-filter" id="filterShop">
         <div class="canvas-wrapper">
             <div class="canvas-header">
-                <h5>Filters</h5>
+                <p>Filters</p>
                 <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
             </div>
             <div class="canvas-body">
