@@ -21,7 +21,7 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Testimonials</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <a href="{{route('admin.testimonial.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Testimonial +</a>
+                                <a href="{{route('admin.testimonial.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Testimonial&nbsp; +</a>
 
                             </div>
                             <h4 class="page-title">Testimonials List</h4>

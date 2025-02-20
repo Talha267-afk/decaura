@@ -19,7 +19,7 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Sizes</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <a href="{{route('admin.size.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Sizes +</a>
+                                <a href="{{route('admin.size.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Sizes &nbsp;&nbsp;&nbsp;+</a>
 
                             </div>
                             <h4 class="page-title">Sizes List</h4>

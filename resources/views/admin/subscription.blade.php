@@ -19,8 +19,8 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Subscriptions</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <button class="btn btn-primary waves-effect waves-light mb-3" data-toggle="modal"
-                                    data-target="#sendMail">Send Mail</button>
+                                <button class="btn btn-primary waves-effect waves-light mb-3 offset-4 " data-toggle="modal"
+                                    data-target="#sendMail">&nbsp;&nbsp;Send Message&nbsp;&nbsp;</button>
                             </div>
                             <h4 class="page-title">Subcription List</h4>
                         </div>
