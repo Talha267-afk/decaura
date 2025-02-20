@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\FileHandler;
 use App\Models\Category;
+use Throwable;
+
 
 class CategoryController extends Controller
 {
@@ -100,7 +102,7 @@ class CategoryController extends Controller
             $categoryDelete->delete();
             return response()->json([
                 'success'=>true,
-                'message'=>'Cayegory Deleted'
+                'message'=>'Category Deleted'
             ]);
         }
     }

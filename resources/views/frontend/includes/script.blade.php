@@ -26,6 +26,21 @@
         }, submitButton);
     });
 </script>
+<script>
+
+    $('#subscriptionAdd').on("submit", function (e) {
+    e.preventDefault();
+    const form = $(this);
+    const submitButton = form.find('button[type="submit"]');
+
+    ajaxCall('{{ route('subscription') }}', form.serialize(), function (response) {
+        if (response.success) {
+            form[0].reset();
+
+        }
+    }, submitButton);
+});
+</script>
     <script>
         window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
         window.LOCALE = 'en';

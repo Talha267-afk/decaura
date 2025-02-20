@@ -69,7 +69,7 @@
 <script src="{{asset('admin')}}/assets/js/pages/datatables.init.js"></script>
 
 <script>
-    //     $('#datatable').DataTable();
+        $('#datatable').DataTable();
 
      function deleteSize(id) {
         Swal.fire({

@@ -30,23 +30,23 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Facebook Link</label>
-                                            <input value="{{$social->facebook}}"  name="facebook" type="text" class="form-control"
+                                            <input value="{{$social->facebook ?? ''}}"  name="facebook" type="text" class="form-control"
                                                 placeholder="Enter Facebook Link">
                                         </div>
                                         <div class="form-group">
                                             <label>Twitter Link</label>
-                                            <input value="{{$social->twitter}}"  name="twitter" type="text" class="form-control"
+                                            <input value="{{$social->twitter ?? ''}}"  name="twitter" type="text" class="form-control"
                                                 placeholder="Enter Twitter Link">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Instagram Link</label>
-                                            <input  value="{{$social->instagram}}" name="instagram" type="text" class="form-control" placeholder="Enter Instagram Link">
+                                            <input  value="{{$social->instagram ?? ''}}" name="instagram" type="text" class="form-control" placeholder="Enter Instagram Link">
                                         </div>
                                         <div class="form-group">
                                             <label>Tiktok Link</label>
-                                            <input value="{{$social->tiktok}}"  name="tiktok" type="text" class="form-control" placeholder="Enter Tiktok Link">
+                                            <input value="{{$social->tiktok ?? ''}}"  name="tiktok" type="text" class="form-control" placeholder="Enter Tiktok Link">
                                         </div>
                                     </div>
                                 </div>
