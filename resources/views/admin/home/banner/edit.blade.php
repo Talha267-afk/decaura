@@ -61,8 +61,8 @@
                     <!-- end col -->
                 </div>
                 <!-- end row -->
-                <button type="submit" class="btn btn-secondary float-right mx-2">Save</button>
-                <a href="{{route('admin.banner.add')}}" type="submit" class="btn btn-danger float-right me-2">Back</a>
+                <button type="submit" class="btn btn-secondary float-right mx-2 mb-3">Save</button>
+                <a href="{{route('admin.banner.add')}}" type="submit" class="btn btn-danger float-right me-2 mb-3">Back</a>
 
             </form>
             </div>

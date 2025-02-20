@@ -61,7 +61,7 @@
                     <!-- end col -->
                 </div>
                 <!-- end row -->
-                <button type="submit" class="btn btn-secondary float-right">Save</button>
+                <button type="submit" class="btn btn-secondary float-right mb-3">Save</button>
             </form>
             </div>
             <!-- end container-fluid -->

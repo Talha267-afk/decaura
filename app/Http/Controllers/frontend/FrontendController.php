@@ -8,18 +8,37 @@ use App\Models\Banner;
 use App\Models\Testimonial;
 use App\Models\Contact;
 use App\Models\Category;
-
+use App\Models\Product;
+use App\Models\Size;
 
 
 
 class FrontendController extends Controller
 {
-    //view page function of homw
-    public function home(){
+    public function home()
+    {
+        $category = Category::first();
+        $productCount = Product::where('category_id', $category->id)->count();
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
         $categories = Category::get();
-        return view('frontend.home' , compact('sliders' , 'testimonials' , 'categories'));
+
+        $productNewArrival = Product::whereHas('category', function ($query) {
+        $query->where('category', 'New Arrival');
+        })->with('category')->get();
+
+        $productBestSeller = Product::whereHas('category', function ($query) {
+        $query->where('category', 'Best Seller');
+        })->with('category')->get();
+
+        $productOnSale = Product::whereHas('category', function ($query) {
+        $query->where('category', 'On Sale');
+        })->with('category')->get();
+
+
+
+
+        return view('frontend.home', compact('sliders', 'testimonials', 'categories' , 'productCount' , 'productNewArrival' , 'productBestSeller' , 'productOnSale'));
     }
 
     //view page function of contact us
@@ -28,13 +47,21 @@ class FrontendController extends Controller
         return view('frontend.contact_us' , compact('contactInfo'));
     }
 
-    //view page function of shop
-    public function shop(){
-        return view('frontend.product.product');
+    public function shop(Request $request, $slug ) {
+
+        $category = Category::where('slug', $slug)->first();
+        $productLists = Product::where('category_id', $category->id)->get();
+
+        return view('frontend.product.product', compact('productLists'));
     }
 
+
     //view page function of product details
-    public function details(){
-        return view('frontend.product.product_details');
-    }
+        public function details($slug){
+            $productInfo = Product::where('slug' , $slug)->first();
+            $sizes = Size::get();
+            return view('frontend.product.product_details' , compact('productInfo' , 'sizes'));
+        }
+
+
 }

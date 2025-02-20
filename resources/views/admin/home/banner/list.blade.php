@@ -21,7 +21,8 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Banners</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <a href="{{route('admin.banner.add')}}" class="btn btn-primary waves-effect waves-light mb-3">Add Banner +</a>
+
+                                    <a href="{{route('admin.banner.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Banner +</a>
 
                             </div>
                             <h4 class="page-title">Banners List</h4>

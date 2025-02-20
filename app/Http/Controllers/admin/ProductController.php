@@ -49,6 +49,7 @@ class ProductController extends Controller
             'days' => 'required',
             'stars' => 'required',
             'image_1' => 'required',
+            'image_2' => 'required',
             'description' => 'required',
         ]);
 
@@ -179,5 +180,5 @@ class ProductController extends Controller
             'message'=>'Product Deleted'
         ]);
     }
-   
+
 }

@@ -19,10 +19,10 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Categories</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <a href="{{route('admin.category.add')}}" class="btn btn-primary waves-effect waves-light mb-3">Add Categories +</a>
+                                <a href="{{route('admin.category.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Categories +</a>
 
                             </div>
-                            <h4 class="page-title">Testimonials List</h4>
+                            <h4 class="page-title">Categories List</h4>
                         </div>
                     </div>
                 </div>

@@ -52,7 +52,7 @@
                                                 <div class="menu-heading">Canvas</div>
                                                 <ul class="menu-list">
                                                     @foreach ($categories as $category)
-                                                    <li><a href="shop-default-grid.html" class="menu-link-text">{{$category->category ?? ''}}</a></li>
+                                                    <li><a href="{{ route('product.shop',  $category->slug) }}" class="menu-link-text">{{$category->category ?? ''}}</a></li>
                                                     @endforeach
                                                 </ul>
                                             </div>
