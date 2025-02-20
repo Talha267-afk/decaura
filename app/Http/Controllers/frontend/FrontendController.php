@@ -18,7 +18,7 @@ class FrontendController extends Controller
     public function home()
     {
         $category = Category::first();
-        $productCount = Product::where('category_id', $category->id)->count();
+        $productCount = Product::where('category_id', optional($category)->id)->count();
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
         $categories = Category::get();
@@ -47,10 +47,10 @@ class FrontendController extends Controller
         return view('frontend.contact_us' , compact('contactInfo'));
     }
 
-    public function shop(Request $request, $slug ) {
+    public function shop(Request $request, $slug = null) {
 
         $category = Category::where('slug', $slug)->first();
-        $productLists = Product::where('category_id', $category->id)->get();
+        $productLists = Product::where('category_id', optional  ($category)->id)->get();
 
         return view('frontend.product.product', compact('productLists'));
     }

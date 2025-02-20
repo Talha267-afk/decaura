@@ -32,36 +32,37 @@
                         <li class="menu-item active">
                             <a href="{{route('home')}}" class="item-link">Home</a>
                         </li>
-                        <li class="menu-item">
-                            <a href="{{route('contactUs')}}" class="item-link">Contact</a>
-                        </li>
+                        @php
+                        $categories = App\Models\Category::get();
+                    @endphp
+                    <li class="menu-item">
+                        <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
+                        <div class="sub-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="mega-menu-item">
+                                            <div class="menu-heading">Canvas</div>
+                                            <ul class="menu-list">
+                                                @foreach ($categories as $category)
+                                                <li><a href="{{ route('product.shop',  $category->slug) }}" class="menu-link-text">{{$category->category ?? ''}}</a></li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
                         <li class="menu-item">
                             <a href="{{route('product.shop')}}" class="item-link">Shop</a>
                         </li>
-
-                        @php
-                            $categories = App\Models\Category::get();
-                        @endphp
                         <li class="menu-item">
-                            <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
-                            <div class="sub-menu">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="mega-menu-item">
-                                                <div class="menu-heading">Canvas</div>
-                                                <ul class="menu-list">
-                                                    @foreach ($categories as $category)
-                                                    <li><a href="{{ route('product.shop',  $category->slug) }}" class="menu-link-text">{{$category->category ?? ''}}</a></li>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        </div>
+                            <a href="{{route('contactUs')}}" class="item-link">Contact</a>
+                        </li>   
 
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
 
                     </ul>
                 </nav>
