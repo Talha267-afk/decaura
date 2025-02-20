@@ -19,7 +19,7 @@
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Products</a></li>
                                     <li class="breadcrumb-item active">List</li>
                                 </ol>
-                                <a href="{{route('admin.product.add')}}" class="btn btn-primary waves-effect waves-light mb-3">Add Product +</a>
+                                <a href="{{route('admin.product.add')}}" class="offset-3 btn btn-primary waves-effect waves-light mb-3">Add Product +</a>
 
                             </div>
                             <h4 class="page-title">Products List</h4>

@@ -1,215 +1,295 @@
 @extends('frontend.layout.layout')
-@section('title' , 'Home')
+@section('title', 'Home')
 @section('body')
-<section class="tf-slideshow slider-default slider-effect-fade">
-    <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1" data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
-        <div class="swiper-wrapper">
-           @foreach ($sliders as $slider)
-
-           <div class="swiper-slide">
-
-            <div class="wrap-slider">
-                <img src="{{ asset('storage/' . $slider['image']) }} " alt="fashion-slideshow">
-                <div class="box-content">
-                    <div class="content-slider">
-                        <div class="box-title-slider">
-                            <p class="fade-item fade-item-1 subheading text-btn-uppercase text-white">{{$slider->title ?? ''}}</p>
-                            <div class="fade-item fade-item-2 heading text-white title-display">{{$slider->description ?? ''}}</div>
-                        </div>
-                        <div class="fade-item fade-item-3 box-btn-slider">
-                            <a href="shop-default-grid.html" class="tf-btn btn-fill btn-white"><span class="text">{{$slider->text ?? ''}}</span><i class="icon icon-arrowUpRight"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-           @endforeach
-        </div>
-    </div>
-    <div class="wrap-pagination">
-        <div class="container">
-            <div class="sw-dots sw-pagination-slider type-circle white-circle justify-content-center"></div>
-        </div>
-    </div>
-</section>
-<!-- /Slider -->
-<!-- collection -->
-<section class="flat-spacing-2 pb_0">
-    <div class="container">
-        <div class="heading-section-2 wow fadeInUp">
-            <h3>Categories you might like</h3>
-            <a href="shop-collection.html" class="btn-line">View All Collection</a>
-        </div>
-        <div class="flat-collection-circle wow fadeInUp" data-wow-delay="0.1s">
-            <div dir="ltr" class="swiper tf-sw-collection" data-preview="5" data-tablet="3" data-mobile="2" data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
-                <div class="swiper-wrapper">
-                    <!-- item 1 -->
-                    @foreach ($categories as $category)
+    <section class="tf-slideshow slider-default slider-effect-fade">
+        <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
+            data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
+            <div class="swiper-wrapper">
+                @foreach ($sliders as $slider)
                     <div class="swiper-slide">
-                        <div class="collection-circle hover-img">
-                            <a href="shop-collection.html" class="img-style">
-                                <img class="lazyload" alt="category" data-src="{{asset('storage/' . $category->image)}}" src="{{asset('storage/' . $category->image)}}">
-                            </a>
-                            <div class="collection-content text-center">
-                                <div>
-                                    <a href="shop-collection.html" class="cls-title">
-                                        <h6 class="text">{{$category->category}}</h6>
-                                        <i class="icon icon-arrowUpRight"></i>
-                                    </a>
+
+                        <div class="wrap-slider">
+                            <img src="{{ asset('storage/' . $slider['image']) }} " alt="fashion-slideshow">
+                            <div class="box-content">
+                                <div class="content-slider">
+                                    <div class="box-title-slider">
+                                        <p class="fade-item fade-item-1 subheading text-btn-uppercase text-white">
+                                            {{ $slider->title ?? '' }}</p>
+                                        <div class="fade-item fade-item-2 heading text-white title-display">
+                                            {{ $slider->description ?? '' }}</div>
+                                    </div>
+                                    <div class="fade-item fade-item-3 box-btn-slider">
+                                        <a href="shop-default-grid.html" class="tf-btn btn-fill btn-white"><span
+                                                class="text">{{ $slider->text ?? '' }}</span><i
+                                                class="icon icon-arrowUpRight"></i></a>
+                                    </div>
                                 </div>
-                                <div class="count text-secondary">12 items</div>
                             </div>
                         </div>
                     </div>
-                    @endforeach
-
-                </div>
-                <div class="d-flex d-lg-none sw-pagination-collection sw-dots type-circle justify-content-center"></div>
-            </div>
-            <div class="nav-prev-collection d-none d-lg-flex nav-sw style-line nav-sw-left"><i class="icon icon-arrLeft"></i></div>
-            <div class="nav-next-collection d-none d-lg-flex nav-sw style-line nav-sw-right"><i class="icon icon-arrRight"></i></div>
-        </div>
-    </div>
-</section>
-<!-- /collection -->
-<!-- Seller -->
-<section class="flat-spacing-3">
-    <div class="container">
-        <div class="flat-animate-tab">
-            <ul class="tab-product justify-content-sm-center" role="tablist">
-                <li class="nav-tab-item" role="presentation">
-                    <a href="#newArrivals" class="active" data-bs-toggle="tab">New Arrivals</a>
-                </li>
-                <li class="nav-tab-item" role="presentation">
-                    <a href="#bestSeller" data-bs-toggle="tab">Best Seller</a>
-                </li>
-                <li class="nav-tab-item" role="presentation">
-                    <a href="#onSale" data-bs-toggle="tab">On Sale</a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane active show" id="newArrivals" role="tabpanel">
-                    <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
-                        <!-- card product 1 -->
-                        <div class="card-product wow fadeInUp">
-                            <div class="card-product-wrapper">
-                                <a href="product-detail.html" class="product-img">
-                                    <img class="lazyload img-product" data-src="{{asset('frontend')}}/images/products/womens/women-19.jpg" src="{{asset('frontend')}}/images/products/womens/women-19.jpg" alt="image-product">
-                                    <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/products/womens/women-20.jpg" src="{{asset('frontend')}}/images/products/womens/women-20.jpg" alt="image-product">
-                                </a>
-                                <div class="list-product-btn">
-                                    <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                        <span class="icon icon-heart"></span>
-                                        <span class="tooltip">Wishlist</span>
-                                    </a>
-                                    <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare" class="box-icon compare btn-icon-action">
-                                        <span class="icon icon-gitDiff"></span>
-                                        <span class="tooltip">Compare</span>
-                                    </a>
-                                    <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
-                                        <span class="icon icon-eye"></span>
-                                        <span class="tooltip">Quick View</span>
-                                    </a>
-                                </div>
-                                <div class="list-btn-main">
-                                    <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To cart</a>
-                                </div>
-                            </div>
-                            <div class="card-product-info">
-                                <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                                <span class="price">$59.99</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="sec-btn text-center">
-                        <a href="shop-default-grid.html" class="btn-line">View All Products</a>
-                    </div>
-                </div>
-                <div class="tab-pane" id="bestSeller" role="tabpanel">
-                    <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
-                        <!-- card product 1 -->
-                        <div class="card-product">
-                            <div class="card-product-wrapper">
-                                <a href="product-detail.html" class="product-img">
-                                    <img class="lazyload img-product" data-src="{{asset('frontend')}}/images/products/womens/women-19.jpg" src="{{asset('frontend')}}/images/products/womens/women-19.jpg" alt="image-product">
-                                    <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/products/womens/women-20.jpg" src="{{asset('frontend')}}/images/products/womens/women-20.jpg" alt="image-product">
-                                </a>
-                                <div class="list-product-btn">
-                                    <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                        <span class="icon icon-heart"></span>
-                                        <span class="tooltip">Wishlist</span>
-                                    </a>
-                                    <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare" class="box-icon compare btn-icon-action">
-                                        <span class="icon icon-gitDiff"></span>
-                                        <span class="tooltip">Compare</span>
-                                    </a>
-                                    <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
-                                        <span class="icon icon-eye"></span>
-                                        <span class="tooltip">Quick View</span>
-                                    </a>
-                                </div>
-                                <div class="list-btn-main">
-                                    <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To cart</a>
-                                </div>
-                            </div>
-                            <div class="card-product-info">
-                                <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                                <span class="price">$59.99</span>
-
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="sec-btn text-center">
-                        <a href="shop-default-grid.html" class="btn-line">View All Products</a>
-                    </div>
-                </div>
-                <div class="tab-pane" id="onSale" role="tabpanel">
-                    <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
-                        <!-- card product 1 -->
-                        <div class="card-product">
-                            <div class="card-product-wrapper">
-                                <a href="product-detail.html" class="product-img">
-                                    <img class="lazyload img-product" data-src="{{asset('frontend')}}/images/products/womens/women-19.jpg" src="{{asset('frontend')}}/images/products/womens/women-19.jpg" alt="image-product">
-                                    <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/products/womens/women-20.jpg" src="{{asset('frontend')}}/images/products/womens/women-20.jpg" alt="image-product">
-                                </a>
-                                <div class="list-product-btn">
-                                    <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                        <span class="icon icon-heart"></span>
-                                        <span class="tooltip">Wishlist</span>
-                                    </a>
-                                    <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare" class="box-icon compare btn-icon-action">
-                                        <span class="icon icon-gitDiff"></span>
-                                        <span class="tooltip">Compare</span>
-                                    </a>
-                                    <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
-                                        <span class="icon icon-eye"></span>
-                                        <span class="tooltip">Quick View</span>
-                                    </a>
-                                </div>
-                                <div class="list-btn-main">
-                                    <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To cart</a>
-                                </div>
-                            </div>
-                            <div class="card-product-info">
-                                <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                                <span class="price">$59.99</span>
-
-                            </div>
-                        </div>
-                     
-                    </div>
-                    <div class="sec-btn text-center">
-                        <a href="shop-default-grid.html" class="btn-line">View All Products</a>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
-    </div>
-</section>
-<!-- /Seller -->
-<!-- Banner collection -->
-{{-- <section class="flat-spacing pt-0">
+        <div class="wrap-pagination">
+            <div class="container">
+                <div class="sw-dots sw-pagination-slider type-circle white-circle justify-content-center"></div>
+            </div>
+        </div>
+    </section>
+    <!-- /Slider -->
+    <!-- collection -->
+    <section class="flat-spacing-2 pb_0">
+        <div class="container">
+            <div class="heading-section-2 wow fadeInUp">
+                <h3>Categories you might like</h3>
+            </div>
+            <div class="flat-collection-circle wow fadeInUp" data-wow-delay="0.1s">
+                <div dir="ltr" class="swiper tf-sw-collection" data-preview="5" data-tablet="3" data-mobile="2"
+                    data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1"
+                    data-pagination-lg="1">
+                    <div class="swiper-wrapper">
+                        <!-- item 1 -->
+                        @foreach ($categories as $category)
+                            <div class="swiper-slide">
+                                <div class="collection-circle hover-img">
+                                    <a href="{{ route('product.shop', $category->slug) }}" class="img-style">
+                                        <img class="lazyload" alt="category"
+                                            data-src="{{ asset('storage/' . $category->image) }}"
+                                            src="{{ asset('storage/' . $category->image) }}">
+                                    </a>
+                                    <div class="collection-content text-center">
+                                        <div>
+                                            <a href="shop-collection.html" class="cls-title">
+                                                <h6 class="text">{{ $category->category }}</h6>
+                                                <i class="icon icon-arrowUpRight"></i>
+                                            </a>
+                                        </div>
+                                        <div class="count text-secondary">{{ $productCount }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+
+                    </div>
+                    <div class="d-flex d-lg-none sw-pagination-collection sw-dots type-circle justify-content-center"></div>
+                </div>
+                <div class="nav-prev-collection d-none d-lg-flex nav-sw style-line nav-sw-left"><i
+                        class="icon icon-arrLeft"></i></div>
+                <div class="nav-next-collection d-none d-lg-flex nav-sw style-line nav-sw-right"><i
+                        class="icon icon-arrRight"></i></div>
+            </div>
+        </div>
+    </section>
+    <!-- /collection -->
+    <!-- Seller -->
+    <section class="flat-spacing-3">
+        <div class="container">
+            <div class="flat-animate-tab">
+                <ul class="tab-product justify-content-sm-center" role="tablist">
+                    <li class="nav-tab-item" role="presentation">
+                        <a href="#newArrivals" class="active" data-bs-toggle="tab">New Arrivals</a>
+                    </li>
+                    <li class="nav-tab-item" role="presentation">
+                        <a href="#bestSeller" data-bs-toggle="tab">Best Seller</a>
+                    </li>
+                    <li class="nav-tab-item" role="presentation">
+                        <a href="#onSale" data-bs-toggle="tab">On Sale</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="newArrivals" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
+                            <!-- card product 1 -->
+                            @foreach ($productNewArrival as $newArrival)
+                                <div class="card-product wow fadeInUp">
+                                    <div class="card-product-wrapper">
+                                        <a href="{{ route('product.details', $newArrival->slug) }}" class="product-img">
+                                            <img class="lazyload img-product"
+                                                data-src="{{ asset('storage/' . $newArrival->image_1) }}"
+                                                src="{{ asset('storage/' . $newArrival->image_1) }}" alt="image-product">
+                                            <img class="lazyload img-hover"
+                                                data-src="{{ asset('storage/' . $newArrival->image_2) }}"
+                                                src="{{ asset('storage/' . $newArrival->image_2) }}" alt="image-product">
+                                        </a>
+                                        <div class="list-product-btn">
+                                            <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                                                <span class="icon icon-heart"></span>
+                                                <span class="tooltip">Wishlist</span>
+                                            </a>
+                                            <a href="#quickView" data-bs-toggle="modal"
+                                                class="box-icon quickview tf-btn-loading">
+                                                <span class="icon icon-eye"></span>
+                                                <span class="tooltip">Quick View</span>
+                                            </a>
+                                        </div>
+                                        <div class="list-btn-main">
+                                            <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add
+                                                To
+                                                cart</a>
+                                        </div>
+                                    </div>
+                                    <div class="card-product-info">
+                                        <a href="{{ route('product.details', $newArrival->slug) }}"
+                                            class="title link">V-neck cotton T-shirt</a>
+                                        <div class="tf-product-info-price">
+                                            @if ($newArrival->price)
+                                                <h5 class="price-on-sale font-2">PKR {{ $newArrival->new_price }}</h5>
+                                            @else
+                                                <h5 class="price-on-sale font-2">PKR {{ $newArrival->price }}</h5>
+                                            @endif
+
+
+                                            @if ($newArrival->sale)
+                                                <h5 class="compare-at-price font-2">PKR {{ $newArrival->price }}</h5>
+                                            @else
+                                            @endif
+                                            <div class="badges-on-sale text-btn-uppercase">
+                                                @if ($newArrival->sale)
+                                                    -{{ $newArrival->sale }}%
+                                                @else
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        </div>
+                        <div class="sec-btn text-center">
+                            <a href="{{ route('product.shop') }}" class="btn-line">View All Products</a>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="bestSeller" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
+                            <!-- card product 1 -->
+                            @foreach ($productBestSeller as $bestSeller)
+                                <div class="card-product wow fadeInUp">
+                                    <div class="card-product-wrapper">
+                                        <a href="{{ route('product.details', $bestSeller->slug) }}" class="product-img">
+                                            <img class="lazyload img-product"
+                                                data-src="{{ asset('storage/' . $bestSeller->image_1) }}"
+                                                src="{{ asset('storage/' . $bestSeller->image_1) }}" alt="image-product">
+                                            <img class="lazyload img-hover"
+                                                data-src="{{ asset('storage/' . $bestSeller->image_2) }}"
+                                                src="{{ asset('storage/' . $bestSeller->image_2) }}" alt="image-product">
+                                        </a>
+                                        <div class="list-product-btn">
+                                            <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                                                <span class="icon icon-heart"></span>
+                                                <span class="tooltip">Wishlist</span>
+                                            </a>
+                                            <a href="#quickView" data-bs-toggle="modal"
+                                                class="box-icon quickview tf-btn-loading">
+                                                <span class="icon icon-eye"></span>
+                                                <span class="tooltip">Quick View</span>
+                                            </a>
+                                        </div>
+                                        <div class="list-btn-main">
+                                            <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add
+                                                To
+                                                cart</a>
+                                        </div>
+                                    </div>
+                                    <div class="card-product-info">
+                                        <a href="{{ route('product.details', $bestSeller->slug) }}"
+                                            class="title link">V-neck cotton T-shirt</a>
+                                        <div class="tf-product-info-price">
+                                            @if ($bestSeller->price)
+                                                <h5 class="price-on-sale font-2">PKR {{ $bestSeller->new_price }}</h5>
+                                            @else
+                                                <h5 class="price-on-sale font-2">PKR {{ $bestSeller->price }}</h5>
+                                            @endif
+
+
+                                            @if ($bestSeller->sale)
+                                                <h5 class="compare-at-price font-2">PKR {{ $bestSeller->price }}</h5>
+                                            @else
+                                            @endif
+                                            <div class="badges-on-sale text-btn-uppercase">
+                                                @if ($bestSeller->sale)
+                                                    -{{ $bestSeller->sale }}%
+                                                @else
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        </div>
+                        <div class="sec-btn text-center">
+                            <a href="shop-default-grid.html" class="btn-line">View All Products</a>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="onSale" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
+                            <!-- card product 1 -->
+                            @foreach ($productOnSale as $onSale)
+                                <div class="card-product wow fadeInUp">
+                                    <div class="card-product-wrapper">
+                                        <a href="{{ route('product.details', $onSale->slug) }}" class="product-img">
+                                            <img class="lazyload img-product"
+                                                data-src="{{ asset('storage/' . $onSale->image_1) }}"
+                                                src="{{ asset('storage/' . $onSale->image_1) }}" alt="image-product">
+                                            <img class="lazyload img-hover"
+                                                data-src="{{ asset('storage/' . $onSale->image_2) }}"
+                                                src="{{ asset('storage/' . $onSale->image_2) }}" alt="image-product">
+                                        </a>
+                                        <div class="list-product-btn">
+                                            <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                                                <span class="icon icon-heart"></span>
+                                                <span class="tooltip">Wishlist</span>
+                                            </a>
+                                            <a href="#quickView" data-bs-toggle="modal"
+                                                class="box-icon quickview tf-btn-loading">
+                                                <span class="icon icon-eye"></span>
+                                                <span class="tooltip">Quick View</span>
+                                            </a>
+                                        </div>
+                                        <div class="list-btn-main">
+                                            <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add
+                                                To
+                                                cart</a>
+                                        </div>
+                                    </div>
+                                    <div class="card-product-info">
+                                        <a href="{{ route('product.details', $onSale->slug) }}"
+                                            class="title link">V-neck cotton T-shirt</a>
+                                        <div class="tf-product-info-price">
+                                            @if ($onSale->price)
+                                                <h5 class="price-on-sale font-2">PKR {{ $onSale->new_price }}</h5>
+                                            @else
+                                                <h5 class="price-on-sale font-2">PKR {{ $onSale->price }}</h5>
+                                            @endif
+
+
+                                            @if ($onSale->sale)
+                                                <h5 class="compare-at-price font-2">PKR {{ $onSale->price }}</h5>
+                                            @else
+                                            @endif
+                                            <div class="badges-on-sale text-btn-uppercase">
+                                                @if ($onSale->sale)
+                                                    -{{ $onSale->sale }}%
+                                                @else
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        </div>
+                        <div class="sec-btn text-center">
+                            <a href="shop-default-grid.html" class="btn-line">View All Products</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- /Seller -->
+    <!-- Banner collection -->
+    {{-- <section class="flat-spacing pt-0">
     <div class="container">
         <div class="tf-grid-layout md-col-2">
             <div class="collection-default hover-img">
@@ -239,9 +319,9 @@
         </div>
     </div>
 </section> --}}
-<!-- /Banner collection -->
-<!-- Banner countdown -->
-{{-- <section class="bg-surface flat-spacing flat-countdown-banner">
+    <!-- /Banner collection -->
+    <!-- Banner countdown -->
+    {{-- <section class="bg-surface flat-spacing flat-countdown-banner">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-5">
@@ -271,66 +351,79 @@
         </div>
     </div>
 </section> --}}
-<!-- /Banner countdown -->
-<!-- Testimonial -->
-<section class="flat-spacing">
-    <div class="container">
-        <div class="heading-section text-center">
-            <h3 class="heading wow fadeInUp">Customer Say!</h3>
-            <p class="subheading wow fadeInUp">Our customers adore our products, and we constantly aim to delight them.</p>
-        </div>
-        <div dir="ltr" class="swiper tf-sw-testimonial" data-preview="2" data-tablet="1.3" data-mobile="1" data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
-            <div class="swiper-wrapper">
-                @foreach ($testimonials as $testimonial)
+    <!-- /Banner countdown -->
+    <!-- Testimonial -->
+    <section class="flat-spacing">
+        <div class="container">
+            <div class="heading-section text-center">
+                <h3 class="heading wow fadeInUp">Customer Say!</h3>
+                <p class="subheading wow fadeInUp">Our customers adore our products, and we constantly aim to delight them.
+                </p>
+            </div>
+            <div dir="ltr" class="swiper tf-sw-testimonial" data-preview="2" data-tablet="1.3" data-mobile="1"
+                data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1" data-pagination-md="1"
+                data-pagination-lg="1">
+                <div class="swiper-wrapper">
+                    @foreach ($testimonials as $testimonial)
+                        <div class="swiper-slide">
+                            <div class="testimonial-item hover-img">
+                                <div class="img-style">
+                                    <img data-src="{{ asset('storage/' . $testimonial->image) }}"
+                                        src="{{ asset('storage/' . $testimonial->image) }}"
+                                        style="width: 232px; height: 251px; object-fit:cover" alt="img-testimonial">
 
-                <div class="swiper-slide">
-                    <div class="testimonial-item hover-img">
-                        <div class="img-style">
-                            <img  data-src="{{ asset('storage/' . $testimonial->image) }}" src="{{ asset('storage/' . $testimonial->image) }}" style="width: 232px; height: 251px; object-fit:cover" alt="img-testimonial">
-
-                        </div>
-                        <div class="content">
-                            <div class="content-top ">
-                                <div class="list-star-default">
-                                    @for ($i = 1; $i <= floor($testimonial->review); $i++)
-                                        <img src="{{ asset('frontend') }}/images/star.png" style="height: 17px" class="img-fluid">
-                                    @endfor
-
-                                    @if ($testimonial->review - floor($testimonial->review) == 0.5)
-                                        <img style="height: 17px" src="{{ asset('frontend') }}/images/half-star.png" class="img-fluid">
-                                    @endif
                                 </div>
+                                <div class="content">
+                                    <div class="content-top ">
+                                        <div class="list-star-default">
+                                            @for ($i = 1; $i <= floor($testimonial->review); $i++)
+                                                <img src="{{ asset('frontend') }}/images/star.png" style="height: 17px"
+                                                    class="img-fluid">
+                                            @endfor
 
-                                <p class="text-secondary">"{{Str::limit($testimonial->description, '115')}}"</p>
-                                <div class="box-author">
-                                    <div class="text-title author">{{$testimonial->name}}</div>
-                                    <svg class="icon" width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_15758_14563)">
-                                        <path d="M6.875 11.6255L8.75 13.5005L13.125 9.12549" stroke="#3DAB25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M10 18.5005C14.1421 18.5005 17.5 15.1426 17.5 11.0005C17.5 6.85835 14.1421 3.50049 10 3.50049C5.85786 3.50049 2.5 6.85835 2.5 11.0005C2.5 15.1426 5.85786 18.5005 10 18.5005Z" stroke="#3DAB25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </g>
-                                        <defs>
-                                        <clipPath id="clip0_15758_14563">
-                                        <rect width="20" height="20" fill="white" transform="translate(0 0.684082)"/>
-                                        </clipPath>
-                                        </defs>
-                                    </svg>
+                                            @if ($testimonial->review - floor($testimonial->review) == 0.5)
+                                                <img style="height: 17px"
+                                                    src="{{ asset('frontend') }}/images/half-star.png" class="img-fluid">
+                                            @endif
+                                        </div>
+
+                                        <p class="text-secondary">"{{ Str::limit($testimonial->description, '115') }}"</p>
+                                        <div class="box-author">
+                                            <div class="text-title author">{{ $testimonial->name }}</div>
+                                            <svg class="icon" width="20" height="21" viewBox="0 0 20 21"
+                                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_15758_14563)">
+                                                    <path d="M6.875 11.6255L8.75 13.5005L13.125 9.12549" stroke="#3DAB25"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path
+                                                        d="M10 18.5005C14.1421 18.5005 17.5 15.1426 17.5 11.0005C17.5 6.85835 14.1421 3.50049 10 3.50049C5.85786 3.50049 2.5 6.85835 2.5 11.0005C2.5 15.1426 5.85786 18.5005 10 18.5005Z"
+                                                        stroke="#3DAB25" stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_15758_14563">
+                                                        <rect width="20" height="20" fill="white"
+                                                            transform="translate(0 0.684082)" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
-
                         </div>
-                    </div>
-                </div>
-                @endforeach
+                    @endforeach
 
+                </div>
+                <div class="sw-pagination-testimonial sw-dots type-circle d-flex justify-content-center"></div>
             </div>
-            <div class="sw-pagination-testimonial sw-dots type-circle d-flex justify-content-center"></div>
         </div>
-    </div>
-</section>
-<!-- /Testimonial -->
-<!-- Latest new -->
-{{-- <section class="flat-spacing pt-0">
+    </section>
+    <!-- /Testimonial -->
+    <!-- Latest new -->
+    {{-- <section class="flat-spacing pt-0">
     <div class="container">
         <div class="heading-section text-center">
             <h3 class="heading wow fadeInUp">News insight</h3>
@@ -360,9 +453,9 @@
         </div>
     </div>
 </section> --}}
-<!-- /Latest new -->
-<!-- Gallery shop gram -->
-{{-- <section>
+    <!-- /Latest new -->
+    <!-- Gallery shop gram -->
+    {{-- <section>
     <div class="container">
         <div class="heading-section text-center">
             <h3 class="heading wow fadeInUp">Shop Instagram</h3>
@@ -415,51 +508,53 @@
         </div>
     </div>
 </section> --}}
-<!-- /Gallery shop gram -->
-<!-- Iconbox -->
-<section class="flat-spacing">
-    <div class="container">
-        <div dir="ltr" class="swiper tf-sw-iconbox" data-preview="4" data-tablet="3" data-mobile-sm="2" data-mobile="1" data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1" data-pagination-sm="2" data-pagination-md="3" data-pagination-lg="4">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="tf-icon-box">
-                        <div class="icon-box"><span class="icon icon-return"></span></div>
-                        <div class="content text-center">
-                            <h6>14-Day Returns</h6>
-                            <p class="text-secondary">Risk-free shopping with easy returns.</p>
+    <!-- /Gallery shop gram -->
+    <!-- Iconbox -->
+    <section class="flat-spacing">
+        <div class="container">
+            <div dir="ltr" class="swiper tf-sw-iconbox" data-preview="4" data-tablet="3" data-mobile-sm="2"
+                data-mobile="1" data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1"
+                data-pagination-sm="2" data-pagination-md="3" data-pagination-lg="4">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="tf-icon-box">
+                            <div class="icon-box"><span class="icon icon-return"></span></div>
+                            <div class="content text-center">
+                                <h6>14-Day Returns</h6>
+                                <p class="text-secondary">Risk-free shopping with easy returns.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tf-icon-box">
+                            <div class="icon-box"><span class="icon icon-shipping"></span></div>
+                            <div class="content text-center">
+                                <h6>Free Shipping</h6>
+                                <p class="text-secondary">No extra costs, just the price you see.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tf-icon-box">
+                            <div class="icon-box"><span class="icon icon-headset"></span></div>
+                            <div class="content text-center">
+                                <h6>24/7 Support</h6>
+                                <p class="text-secondary">24/7 support, always here just for you</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tf-icon-box">
+                            <div class="icon-box"><span class="icon icon-sealCheck"></span></div>
+                            <div class="content text-center">
+                                <h6>Member Discounts</h6>
+                                <p class="text-secondary">Special prices for our loyal customers.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide">
-                    <div class="tf-icon-box">
-                        <div class="icon-box"><span class="icon icon-shipping"></span></div>
-                        <div class="content text-center">
-                            <h6>Free Shipping</h6>
-                            <p class="text-secondary">No extra costs, just the price you see.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="tf-icon-box">
-                        <div class="icon-box"><span class="icon icon-headset"></span></div>
-                        <div class="content text-center">
-                            <h6>24/7 Support</h6>
-                            <p class="text-secondary">24/7 support, always here just for you</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="tf-icon-box">
-                        <div class="icon-box"><span class="icon icon-sealCheck"></span></div>
-                        <div class="content text-center">
-                            <h6>Member Discounts</h6>
-                            <p class="text-secondary">Special prices for our loyal customers.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="sw-pagination-iconbox sw-dots type-circle justify-content-center"></div>
             </div>
-            <div class="sw-pagination-iconbox sw-dots type-circle justify-content-center"></div>
         </div>
-    </div>
-</section>
+    </section>
 @endsection

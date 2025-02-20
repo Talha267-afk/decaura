@@ -1,5 +1,5 @@
 @extends('frontend.layout.layout')
-@section('title' , 'Shop')
+@section('title', 'Shop')
 @section('body')
 
 
@@ -7,125 +7,138 @@
 
 
 
-        <!-- page-title -->
-        <div class="page-title">
-            <div class="container">
-                <h3 class="heading text-center">Women</h3>
-                <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-                    <li><a class="link" href="index.html">Homepage</a></li>
-                    <li><i class="icon-arrRight"></i>Women</li>
-                </ul>
-            </div>
+    <!-- page-title -->
+    <div class="page-title">
+        <div class="container">
+            <h3 class="heading text-center">Women</h3>
+            <ul class="breadcrumbs d-flex align-items-center justify-content-center">
+                <li><a class="link" href="index.html">Homepage</a></li>
+                <li><i class="icon-arrRight"></i>Women</li>
+            </ul>
         </div>
-        <!-- /page-title -->
-        <!-- Section product -->
-        <section class="flat-spacing">
-            <div class="container">
-                <div class="tf-shop-control">
-                    <div class="tf-control-filter">
-                        <a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="filterShop" class="tf-btn-filter"><span class="icon icon-filter"></span><span class="text">Filters</span></a>
-                        <div class="d-none d-lg-flex shop-sale-text">
-                            <i class="icon icon-checkCircle"></i>
-                            <p class="text-caption-1">Shop sale items only</p>
-                        </div>
+    </div>
+    <!-- /page-title -->
+    <!-- Section product -->
+    <section class="flat-spacing">
+        <div class="container">
+            <div class="tf-shop-control">
+                <div class="tf-control-filter">
+                    <a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="filterShop" class="tf-btn-filter"><span
+                            class="icon icon-filter"></span><span class="text">Filters</span></a>
+                    <div class="d-none d-lg-flex shop-sale-text">
+                        <i class="icon icon-checkCircle"></i>
+                        <p class="text-caption-1">Shop sale items only</p>
                     </div>
-                    <ul class="tf-control-layout">
+                </div>
+                <ul class="tf-control-layout">
 
-                        <li class="tf-view-layout-switch sw-layout-2" data-value-layout="tf-col-2">
-                            <div class="item">
-                                <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="6" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="14" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="6" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="14" cy="14" r="2.5" stroke="#181818"/>
-                                </svg>
+                    <li class="tf-view-layout-switch sw-layout-2" data-value-layout="tf-col-2">
+                        <div class="item">
+                            <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="6" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="14" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="6" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="14" cy="14" r="2.5" stroke="#181818" />
+                            </svg>
+                        </div>
+                    </li>
+                    <li class="tf-view-layout-switch sw-layout-3" data-value-layout="tf-col-3">
+                        <div class="item">
+                            <svg class="icon" width="22" height="20" viewBox="0 0 22 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="3" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="14" r="2.5" stroke="#181818" />
+                            </svg>
+                        </div>
+                    </li>
+                    <li class="tf-view-layout-switch sw-layout-4 active" data-value-layout="tf-col-4">
+                        <div class="item">
+                            <svg class="icon" width="30" height="20" viewBox="0 0 30 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="27" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="3" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="27" cy="14" r="2.5" stroke="#181818" />
+                            </svg>
+                        </div>
+                    </li>
+                    <li class="tf-view-layout-switch sw-layout-5" data-value-layout="tf-col-5">
+                        <div class="item">
+                            <svg class="icon" width="38" height="20" viewBox="0 0 38 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="27" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="35" cy="6" r="2.5" stroke="#181818" />
+                                <circle cx="3" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="11" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="19" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="27" cy="14" r="2.5" stroke="#181818" />
+                                <circle cx="35" cy="14" r="2.5" stroke="#181818" />
+                            </svg>
+                        </div>
+                    </li>
+                </ul>
+                <div class="tf-control-sorting">
+                    <p class="d-none d-lg-block text-caption-1">Sort by:</p>
+                    <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
+                        <div class="btn-select">
+                            <span class="text-sort-value">Best selling</span>
+                            <span class="icon icon-arrow-down"></span>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="select-item" data-sort-value="best-selling">
+                                <span class="text-value-item">Best selling</span>
                             </div>
-                        </li>
-                        <li class="tf-view-layout-switch sw-layout-3" data-value-layout="tf-col-3">
-                            <div class="item">
-                                <svg class="icon" width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="3" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="3" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="14" r="2.5" stroke="#181818"/>
-                                </svg>
+                            <div class="select-item" data-sort-value="a-z">
+                                <span class="text-value-item">Alphabetically, A-Z</span>
                             </div>
-                        </li>
-                        <li class="tf-view-layout-switch sw-layout-4 active" data-value-layout="tf-col-4">
-                            <div class="item">
-                                <svg class="icon" width="30" height="20" viewBox="0 0 30 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="3" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="27" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="3" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="27" cy="14" r="2.5" stroke="#181818"/>
-                                </svg>
+                            <div class="select-item" data-sort-value="z-a">
+                                <span class="text-value-item">Alphabetically, Z-A</span>
                             </div>
-                        </li>
-                        <li class="tf-view-layout-switch sw-layout-5" data-value-layout="tf-col-5">
-                            <div class="item">
-                                <svg class="icon" width="38" height="20" viewBox="0 0 38 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="3" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="27" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="35" cy="6" r="2.5" stroke="#181818"/>
-                                    <circle cx="3" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="11" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="19" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="27" cy="14" r="2.5" stroke="#181818"/>
-                                    <circle cx="35" cy="14" r="2.5" stroke="#181818"/>
-                                </svg>
+                            <div class="select-item" data-sort-value="price-low-high">
+                                <span class="text-value-item">Price, low to high</span>
                             </div>
-                        </li>
-                    </ul>
-                    <div class="tf-control-sorting">
-                        <p class="d-none d-lg-block text-caption-1">Sort by:</p>
-                        <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
-                            <div class="btn-select">
-                                <span class="text-sort-value">Best selling</span>
-                                <span class="icon icon-arrow-down"></span>
-                            </div>
-                            <div class="dropdown-menu">
-                                <div class="select-item" data-sort-value="best-selling">
-                                    <span class="text-value-item">Best selling</span>
-                                </div>
-                                <div class="select-item" data-sort-value="a-z">
-                                    <span class="text-value-item">Alphabetically, A-Z</span>
-                                </div>
-                                <div class="select-item" data-sort-value="z-a">
-                                    <span class="text-value-item">Alphabetically, Z-A</span>
-                                </div>
-                                <div class="select-item" data-sort-value="price-low-high">
-                                    <span class="text-value-item">Price, low to high</span>
-                                </div>
-                                <div class="select-item" data-sort-value="price-high-low">
-                                    <span class="text-value-item">Price, high to low</span>
-                                </div>
+                            <div class="select-item" data-sort-value="price-high-low">
+                                <span class="text-value-item">Price, high to low</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="wrapper-control-shop">
-                    <div class="meta-filter-shop">
-                        <div id="product-count-grid" class="count-text"></div>
-                        <div id="product-count-list" class="count-text"></div>
-                        <div id="applied-filters"></div>
-                        <button id="remove-all" class="remove-all-filters text-btn-uppercase" style="display: none;">REMOVE ALL <i class="icon icon-close"></i></button>
-                    </div>
+            </div>
+            <div class="wrapper-control-shop">
+                <div class="meta-filter-shop">
+                    <div id="product-count-grid" class="count-text"></div>
+                    <div id="product-count-list" class="count-text"></div>
+                    <div id="applied-filters"></div>
+                    <button id="remove-all" class="remove-all-filters text-btn-uppercase" style="display: none;">REMOVE
+                        ALL <i class="icon icon-close"></i></button>
+                </div>
 
-                    <div class="tf-grid-layout wrapper-shop tf-col-4" id="gridLayout">
-                        <!-- card product 1 -->
+                <div class="tf-grid-layout wrapper-shop tf-col-4" id="gridLayout">
+                    @foreach ($productLists as $productList)
+                        <!--  product card -->
                         <div class="card-product grid" data-availability="Out of stock" data-brand="adidas">
                             <div class="card-product-wrapper">
-                                <a href="product-detail.html" class="product-img">
-                                    <img class="lazyload img-product" data-src="{{asset('frontend')}}/images/products/womens/women-19.jpg" src="{{asset('frontend')}}/images/products/womens/women-19.jpg" alt="image-product">
-                                    <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/products/womens/women-20.jpg" src="{{asset('frontend')}}/images/products/womens/women-20.jpg" alt="image-product">
+                                <a href="{{ route('product.details', $productList->slug) }}" class="product-img">
+                                    <img class="lazyload img-product"
+                                        data-src="{{ asset('storage/' . $productList->image_1) }}"
+                                        src="{{ asset('storage/' . $productList->image_1) }}"
+                                        alt="image-product">
+                                    <img class="lazyload img-hover"
+                                        data-src="{{ asset('storage/' . $productList->image_2) }}"
+                                        src="{{ asset('storage/' . $productList->image_2) }}"
+                                        alt="image-product">
                                 </a>
                                 <div class="list-product-btn">
                                     <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
@@ -133,34 +146,61 @@
                                         <span class="tooltip">Wishlist</span>
                                     </a>
 
-                                    <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
+                                    <a href="#quickView" data-bs-toggle="modal"
+                                        class="box-icon quickview tf-btn-loading">
                                         <span class="icon icon-eye"></span>
                                         <span class="tooltip">Quick View</span>
                                     </a>
                                 </div>
                                 <div class="list-btn-main">
-                                    <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To cart</a>
+                                    <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To
+                                        cart</a>
                                 </div>
                             </div>
                             <div class="card-product-info">
-                                <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                                <span class="price current-price">$59.99</span>
+                                <a href="{{ route('product.details', $productList->slug) }}" class="title link">{{$productList->name}}</a>
+                                <div class="tf-product-info-desc">
+                                    <div class="tf-product-info-price">
+                                        @if ($productList->price)
+                                        <h5 class="price-on-sale font-2">PKR {{$productList->new_price}}</h5>
+                                        @else
+                                        <h5 class="price-on-sale font-2">PKR {{$productList->price}}</h5>
+                                        @endif
+
+
+                                        @if ($productList->sale)
+                                        <h5 class="compare-at-price font-2">PKR {{$productList->price}}</h5>
+                                        @else
+                                        @endif
+                                        <div class="badges-on-sale text-btn-uppercase">
+                                            @if ($productList->sale)
+                                            -{{$productList->sale}}%
+                                            @else
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
+                    @endforeach
 
 
-                        <!-- pagination -->
-                        <ul class="wg-pagination justify-content-center">
-                            <li><a href="#" class="pagination-item text-button">1</a></li>
-                            <li class="active"><div class="pagination-item text-button">2</div></li>
-                            <li><a href="#" class="pagination-item text-button">3</a></li>
-                            <li><a href="#" class="pagination-item text-button"><i class="icon-arrRight"></i></a></li>
-                        </ul>
-                    </div>
+
+                    <!-- pagination -->
+                    <ul class="wg-pagination justify-content-center">
+                        <li><a href="#" class="pagination-item text-button">1</a></li>
+                        <li class="active">
+                            <div class="pagination-item text-button">2</div>
+                        </li>
+                        <li><a href="#" class="pagination-item text-button">3</a></li>
+                        <li><a href="#" class="pagination-item text-button"><i class="icon-arrRight"></i></a></li>
+                    </ul>
                 </div>
             </div>
-        </section>
-        <!-- /Section product -->
+        </div>
+    </section>
+    <!-- /Section product -->
 
 
 
@@ -178,12 +218,16 @@
                     <h6 class="facet-title">Product Categories</h6>
                     <ul class="facet-content">
                         <li><a href="#" class="categories-item">Bags <span class="count-cate">(112)</span></a></li>
-                        <li><a href="#" class="categories-item">Booking <span class="count-cate">(32)</span> </a></li>
-                        <li><a href="#" class="categories-item">Clothing <span class="count-cate">(42)</span></a></li>
-                        <li><a href="#" class="categories-item active">Women <span class="count-cate">(65)</span></a></li>
+                        <li><a href="#" class="categories-item">Booking <span class="count-cate">(32)</span> </a>
+                        </li>
+                        <li><a href="#" class="categories-item">Clothing <span class="count-cate">(42)</span></a>
+                        </li>
+                        <li><a href="#" class="categories-item active">Women <span
+                                    class="count-cate">(65)</span></a></li>
                         <li><a href="#" class="categories-item">Men <span class="count-cate">(13)</span></a></li>
                         <li><a href="#" class="categories-item">Shoes <span class="count-cate">(52)</span></a></li>
-                        <li><a href="#" class="categories-item">Uncategorized <span class="count-cate">(14)</span></a></li>
+                        <li><a href="#" class="categories-item">Uncategorized <span
+                                    class="count-cate">(14)</span></a></li>
                     </ul>
                 </div>
                 <div class="widget-facet facet-price">
@@ -283,6 +327,6 @@
 
 @endsection
 @section('custom-js')
-<script type="text/javascript" src="{{('frontend')}}/js/shop.js"></script>
-<script type="text/javascript" src="{{('frontend')}}/js/nouislider.min.js"></script>
+    <script type="text/javascript" src="{{ 'frontend' }}/js/shop.js"></script>
+    <script type="text/javascript" src="{{ 'frontend' }}/js/nouislider.min.js"></script>
 @endsection

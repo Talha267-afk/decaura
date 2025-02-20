@@ -26,8 +26,8 @@ Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
 
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
-    Route::get('/', [FrontendController::class , 'shop'])->name('shop');
-    Route::get('/details', [FrontendController::class , 'details'])->name('details');
+    Route::get('/{slug?}', [FrontendController::class, 'shop'])->name('shop');
+    Route::get('/details/{slug}', [FrontendController::class , 'details'])->name('details');
 });
 
 

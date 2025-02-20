@@ -124,7 +124,7 @@
                             <!-- end row -->
                         </div>
                         <div>
-                            <button type="submit" class="btn btn-secondary waves-effect waves-light float-right">
+                            <button type="submit" class="mb-3 btn btn-secondary waves-effect waves-light float-right">
                                 Save
                             </button>
                         </div>

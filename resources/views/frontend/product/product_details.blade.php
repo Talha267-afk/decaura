@@ -2,7 +2,7 @@
 @section('title', 'Product Details')
 @section('custom-css')
     <link rel="stylesheet" href="{{ 'frontend' }}/css/photoswipe.css">
-    <link rel="stylesheet" href="{{ 'frontend' }}css/drift-basic.min.css">
+    {{-- <link rel="stylesheet" href="{{ 'frontend' }}/css/drift-basic.min.css"> --}}
 @endsection
 @section('body')
 
@@ -16,11 +16,11 @@
         <div class="container">
             <div class="tf-breadcrumb-wrap">
                 <div class="tf-breadcrumb-list">
-                    <a href="index.html" class="text text-caption-1">Homepage</a>
+                    <a href="{{route('home')}}" class="text text-caption-1">Home</a>
                     <i class="icon icon-arrRight"></i>
                     <a href="#" class="text text-caption-1">Women</a>
                     <i class="icon icon-arrRight"></i>
-                    <span class="text text-caption-1">Leather boots with tall leg</span>
+                    <span class="text text-caption-1">{{$productInfo->name}}</span>
                 </div>
                 <div class="tf-breadcrumb-prev-next">
                     <a href="product-bottom-thumbnails.html" class="tf-breadcrumb-prev">
@@ -39,7 +39,7 @@
     <!-- /breadcrumb -->
 
     <!-- tf-add-cart-success -->
-    <div class="tf-add-cart-success">
+    {{-- <div class="tf-add-cart-success">
         <div class="tf-add-cart-heading">
             <h5>Shopping Cart</h5>
             <i class="icon icon-close tf-add-cart-close"></i>
@@ -59,7 +59,7 @@
         </div>
         <a href="shopping-cart.html" class="tf-btn w-100 btn-fill radius-4"><span class="text text-btn-uppercase">View
                 cart</span></a>
-    </div>
+    </div> --}}
     <!-- /tf-add-cart-success -->
 
 
@@ -79,175 +79,88 @@
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_1)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_1)}}"
                                                     alt="">
                                             </div>
                                         </div>
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
+                                                    data-src=" {{ asset('storage/' . $productInfo->image_2)}} "
+                                                    src="{{ asset('storage/' . $productInfo->image_2)}}"
                                                     alt="">
                                             </div>
                                         </div>
+
+                                        @if ($productInfo->image_3)
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_3)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_3)}}"
                                                     alt="">
                                             </div>
                                         </div>
+                                        @else
+                                        @endif
+                                        @if ($productInfo->image_4)
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_4)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_4)}}"
                                                     alt="">
                                             </div>
                                         </div>
-                                        <div class="swiper-slide stagger-item" data-color="beige">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide stagger-item" data-color="beige">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide stagger-item" data-color="beige">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide stagger-item" data-color="grey">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide stagger-item" data-color="grey">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
+                                        @else
+                                        @endif
                                     </div>
                                 </div>
+
                                 <div dir="ltr" class="swiper tf-product-media-main" id="gallery-swiper-started">
                                     <div class="swiper-wrapper">
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
+                                            <a href="{{ asset('storage/' . $productInfo->image_1)}}"
                                                 target="_blank" class="item" data-pswp-width="600px"
                                                 data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_1)}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_1)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_1)}}"
                                                     alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
+                                            <a href="{{ asset('storage/' . $productInfo->image_2)}}"
                                                 target="_blank" class="item" data-pswp-width="600px"
                                                 data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_2)}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_2)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_2)}}"
                                                     alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
+                                            <a href="{{ asset('storage/' . $productInfo->image_3)}}"
                                                 target="_blank" class="item" data-pswp-width="600px"
                                                 data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_3)}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_3)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_3)}}"
                                                     alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
+                                            <a href="{{ asset('storage/' . $productInfo->image_4)}}"
                                                 target="_blank" class="item" data-pswp-width="600px"
                                                 data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                                    alt="">
-                                            </a>
-                                        </div>
-                                        <div class="swiper-slide" data-color="beige">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
-                                                <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                                    alt="">
-                                            </a>
-                                        </div>
-                                        <div class="swiper-slide" data-color="beige">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
-                                                <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    alt="">
-                                            </a>
-                                        </div>
-                                        <div class="swiper-slide" data-color="beige">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
-                                                <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-7.jpg"
-                                                    alt="">
-                                            </a>
-                                        </div>
-                                        <div class="swiper-slide" data-color="grey">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
-                                                <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-23.jpg"
-                                                    alt="">
-                                            </a>
-                                        </div>
-                                        <div class="swiper-slide" data-color="grey">
-                                            <a href="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
-                                                <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
-                                                    data-src="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
-                                                    src="{{ asset('frontend') }}/images/products/womens/women-24.jpg"
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_4)}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_4)}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_4)}}"
                                                     alt="">
                                             </a>
                                         </div>
@@ -265,7 +178,7 @@
                                 <div class="tf-product-info-heading">
                                     <div class="tf-product-info-name">
                                         <div class="text text-btn-uppercase">Clothing</div>
-                                        <h3 class="name">Stretch Strap Top</h3>
+                                        <h3 class="name">{{$productInfo->name}}</h3>
                                         <div class="sub">
                                             <div class="tf-product-info-rate">
                                                 <div class="list-star">
@@ -285,14 +198,24 @@
                                     </div>
                                     <div class="tf-product-info-desc">
                                         <div class="tf-product-info-price">
-                                            <h5 class="price-on-sale font-2">PKR 79.99</h5>
-                                            <div class="compare-at-price font-2">PKR 98.99</div>
-                                            <div class="badges-on-sale text-btn-uppercase">
-                                                -25%
-                                            </div>
+                                            @if ($productInfo->price)
+                                            <h5 class="price-on-sale font-2">PKR {{$productInfo->new_price}}</h5>
+                                            @else
+                                            <h5 class="price-on-sale font-2">PKR {{$productInfo->price}}</h5>
+                                            @endif
+                                            @if ($productInfo->sale)
+                                        <h5 class="compare-at-price font-2">PKR {{$productInfo->price}}</h5>
+                                        @else
+                                        @endif
+                                        <div class="badges-on-sale text-btn-uppercase">
+                                            @if ($productInfo->sale)
+                                            -{{$productInfo->sale}}%
+                                            @else
+                                            @endif
                                         </div>
-                                        <p>The garments labelled as Committed are products that have been produced using
-                                            sustainable fibres or processes, reducing their environmental impact.</p>
+
+                                        </div>
+                                        <p>{{$productInfo->description}}.</p>
                                         <div class="tf-product-info-liveview">
                                             <i class="icon icon-eye"></i>
                                             <p class="text-caption-1"><span class="liveview-count">28</span> people are
@@ -301,69 +224,28 @@
                                     </div>
                                 </div>
                                 <div class="tf-product-info-choose-option">
-                                    <div class="variant-picker-item">
-                                        <div class="variant-picker-label mb_12">
-                                            Colors:<span
-                                                class="text-title variant-picker-label-value value-currentColor">Gray</span>
-                                        </div>
-                                        <div class="variant-picker-values">
-                                            <input id="values-beige" type="radio" name="color1">
-                                            <label class="hover-tooltip tooltip-bot radius-60 color-btn"
-                                                for="values-beige" data-value="Beige" data-color="beige">
-                                                <span class="btn-checkbox bg-color-beige1"></span>
-                                                <span class="tooltip">Beige</span>
-                                            </label>
-                                            <input id="values-gray" type="radio" name="color1" checked>
-                                            <label class="hover-tooltip tooltip-bot radius-60 color-btn"
-                                                data-price="79.99" for="values-gray" data-value="Gray"
-                                                data-color="gray">
-                                                <span class="btn-checkbox bg-color-gray"></span>
-                                                <span class="tooltip">Gray</span>
-                                            </label>
-                                            <input id="values-grey" type="radio" name="color1">
-                                            <label class="hover-tooltip tooltip-bot radius-60 color-btn"
-                                                data-price="89.99" for="values-grey" data-value="Grey"
-                                                data-color="grey">
-                                                <span class="btn-checkbox bg-color-grey"></span>
-                                                <span class="tooltip">Grey</span>
-                                            </label>
-                                        </div>
-                                    </div>
+
                                     <div class="variant-picker-item">
                                         <div class="d-flex justify-content-between mb_12">
                                             <div class="variant-picker-label">
-                                                Size:<span class="text-title variant-picker-label-value">L</span>
+                                                Size:<span class="text-title variant-picker-label-value">{{$productInfo->size}}</span>
                                             </div>
                                             <a href="#size-guide" data-bs-toggle="modal"
                                                 class="size-guide text-title link">Size Guide</a>
                                         </div>
                                         <div class="variant-picker-values gap12">
-                                            <input type="radio" name="size1" id="values-s">
-                                            <label class="style-text size-btn" for="values-s" data-value="S"
-                                                data-price="79.99">
-                                                <span class="text-title">S</span>
-                                            </label>
-                                            <input type="radio" name="size1" id="values-m">
-                                            <label class="style-text size-btn" for="values-m" data-value="M"
-                                                data-price="79.99">
-                                                <span class="text-title">M</span>
-                                            </label>
-                                            <input type="radio" name="size1" id="values-l" checked>
-                                            <label class="style-text size-btn" for="values-l" data-value="L"
-                                                data-price="89.99">
-                                                <span class="text-title">L</span>
-                                            </label>
-                                            <input type="radio" name="size1" id="values-xl">
-                                            <label class="style-text size-btn" for="values-xl" data-value="XL"
-                                                data-price="89.99">
-                                                <span class="text-title">XL</span>
-                                            </label>
-                                            <input type="radio" name="size1" id="values-xxl">
-                                            <label class="style-text size-btn type-disable" for="values-xxl"
-                                                data-value="XXL" data-price="89.99">
-                                                <span class="text-title">XXL</span>
-                                            </label>
+                                            @foreach ($sizes as $size)
+                                                @php
+                                                    $sizeId = 'size-' . $loop->index;
+                                                @endphp
+                                                <input type="radio" name="size1" id="{{ $sizeId }}" value="{{ $size->size }}">
+                                                <label class="style-text size-btn" for="{{ $sizeId }}" data-value="{{ $size->size }}"
+                                                    data-price="{{ $productInfo->new_price }}">
+                                                    <span class="text-title">{{ $size->size }}</span>
+                                                </label>
+                                            @endforeach
                                         </div>
+
                                     </div>
 
                                     <div class="tf-product-info-quantity">
@@ -420,8 +302,8 @@
                                             <div class="icon">
                                                 <i class="icon-timer"></i>
                                             </div>
-                                            <p class="text-caption-1">Estimated Delivery:&nbsp;&nbsp;<span>12-26
-                                                    days</span> (International), <span>3-6 days</span> (United States)</p>
+                                            <p class="text-caption-1">Estimated Delivery:&nbsp;&nbsp;<span>{{$productInfo->days}}
+                                                    days</p>
                                         </div>
                                         <div class="tf-product-info-return">
                                             <div class="icon">
@@ -466,7 +348,7 @@
                                         </li>
                                         <li>
                                             <p class="text-caption-1">Available:</p>
-                                            <p class="text-caption-1 text-1">Instock</p>
+                                            <p class="text-caption-1 text-1">{{$productInfo->availaiblity}}</p>
                                         </li>
                                         <li>
                                             <p class="text-caption-1">Category:</p>
@@ -573,13 +455,9 @@
                             <div class="widget-content-inner active">
                                 <div class="tab-description">
                                     <div class="right">
-                                        <div class="letter-1 text-btn-uppercase mb_12">Stretch strap top</div>
-                                        <p class="mb_12 text-secondary">Nodding to retro styles, this Hyperbola T-shirt is
-                                            defined by its off-the-shoulder design. It's spun from a green stretch cotton
-                                            jersey and adorned with an embroidered AC logo on the front, a brand's
-                                            signature.</p>
-                                        <p class="text-secondary">Thick knitted fabric. Short design. Straight design.
-                                            Rounded neck. Sleeveless. Straps. Unclosed. Cable knit finish. Co-ord.</p>
+                                        <div class="letter-1 text-btn-uppercase mb_12">{{$productInfo->name}}</div>
+                                        <p class="mb_12 text-secondary">{{$productInfo->description}}.</p>
+
                                     </div>
 
                                 </div>
@@ -1109,8 +987,8 @@
 
 @endsection
 @section('custom-js')
-    <script type="module" src="{{ 'frontend' }}js/model-viewer.min.js"></script>
-    <script type="module" src="{{ 'frontend' }}js/zoom.js"></script>
+    <script type="module" src="{{asset('frontend')}}/js/model-viewer.min.js"></script>
+    {{-- <script type="module" src="{{asset('frontend')}}/js/zoom.js"></script> --}}
     <script>
         $('#askQuestion').on("submit", function(e) {
             e.preventDefault();
@@ -1119,7 +997,7 @@
 
             ajaxCall('{{ route('store') }}', form.serialize(), function(response) {
                 if (response.success) {
-                    redirectTo('{{ route('product.details') }}');
+                    redirectTo('{{ route('product.details' , $productInfo->slug) }}');
                 }
             }, submitButton);
         });

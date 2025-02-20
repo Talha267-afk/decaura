@@ -949,7 +949,7 @@
                         <div id="dropdown-menu-two" class="collapse">
                             <ul class="sub-nav-menu">
                                 @foreach ($categories as $category)
-                                <li><a href="#sub-shop-one" class="sub-nav-link collapsed" data-bs-toggle="collapse"
+                                <li><a href="{{route('product.shop' , $category->slug)}}" class="sub-nav-link collapsed" data-bs-toggle="collapse"
                                     aria-expanded="true" aria-controls="sub-shop-one">
                                     {{$category->category}}
                                 </a>
