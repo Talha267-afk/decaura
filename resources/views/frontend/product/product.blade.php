@@ -127,6 +127,7 @@
 
                 <div class="tf-grid-layout wrapper-shop tf-col-4" id="gridLayout">
                     @foreach ($productLists as $productList)
+
                         <!--  product card -->
                         <div class="card-product grid" data-availability="Out of stock" data-brand="adidas">
                             <div class="card-product-wrapper">

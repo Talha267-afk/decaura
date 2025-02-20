@@ -16,7 +16,7 @@
                             </div>
                             <div class="footer-address">
                                 <p>{{$info->address ?? ''}}</p>
-                                <a href="contact.html" class="tf-btn-default fw-6">GET DIRECTION<i
+                                <a href="{{route('contactUs')}}" class="tf-btn-default fw-6">GET DIRECTION<i
                                         class="icon-arrowUpRight"></i></a>
                             </div>
                             <ul class="footer-info">

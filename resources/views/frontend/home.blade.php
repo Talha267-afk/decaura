@@ -53,7 +53,7 @@
                             <div class="swiper-slide">
                                 <div class="collection-circle hover-img">
                                     <a href="{{ route('product.shop', $category->slug) }}" class="img-style">
-                                        <img class="lazyload" alt="category"
+                                        <img style="height: 240px; object-fit:cover" class="lazyload" alt="category"
                                             data-src="{{ asset('storage/' . $category->image) }}"
                                             src="{{ asset('storage/' . $category->image) }}">
                                     </a>
@@ -253,8 +253,8 @@
                                         </div>
                                     </div>
                                     <div class="card-product-info">
-                                        <a href="{{ route('product.details', $onSale->slug) }}"
-                                            class="title link">V-neck cotton T-shirt</a>
+                                        <a href="{{ route('product.details', $onSale->slug) }}" class="title link">V-neck
+                                            cotton T-shirt</a>
                                         <div class="tf-product-info-price">
                                             @if ($onSale->price)
                                                 <h5 class="price-on-sale font-2">PKR {{ $onSale->new_price }}</h5>

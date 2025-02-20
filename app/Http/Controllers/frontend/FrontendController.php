@@ -48,12 +48,15 @@ class FrontendController extends Controller
     }
 
     public function shop(Request $request, $slug = null) {
-
-        $category = Category::where('slug', $slug)->first();
-        $productLists = Product::where('category_id', optional  ($category)->id)->get();
-
+        if ($slug) {
+            $category = Category::where('slug', $slug)->first();
+            $productLists = Product::where('category_id', $category->id)->get();
+        } else {
+            $productLists = Product::all();
+        }
         return view('frontend.product.product', compact('productLists'));
     }
+
 
 
     //view page function of product details
