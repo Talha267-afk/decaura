@@ -34,13 +34,13 @@
                 <li>
                     <a href="javascript: void(0);" class="waves-effect waves-light">
                         <i class="  fab fa-product-hunt"></i>
-                        <span> Products</span>
+                        <span> Shop</span>
                         <span class="menu-arrow"></span>
                     </a>
                     <ul class="nav-second-level" aria-expanded="false">
                         <li><a href="{{route('admin.category.list')}}">Categories</a></li>
                         <li><a href="{{route('admin.size.list')}}">Sizes</a></li>
-                        <li><a href="">Add Product</a></li>
+                        <li><a href="{{route('admin.product.list')}}">Product</a></li>
 
                     </ul>
                 </li>
@@ -55,7 +55,7 @@
                 <li>
                     <a href="{{route('admin.subscription.list')}}" class="waves-effect waves-light">
                         <i class=" mdi mdi-newspaper"></i>
-                        <span> Subscription </span>
+                        <span> Subscriptions </span>
                     </a>
 
                 </li>

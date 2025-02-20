@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SubscriptionMail;
 use App\Models\Subscription;
+use Illuminate\Support\Facades\Log;
 
 class SubcriptionController extends Controller
 {

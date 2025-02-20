@@ -14,15 +14,16 @@ use App\Http\Controllers\admin\SocialLinkController;
 use App\Http\Controllers\admin\ContactController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\SizeController;
+use App\Http\Controllers\admin\ProductController;
 
 
 
 
+//frontend Routes
 Route::get('/' , [FrontendController::class , 'home'])->name('home');
 Route::get('/contact-us' , [FrontendController::class , 'contactUs'])->name('contactUs');
 Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->name('subscription');
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
-// Route::get('/shop' , [FrontendController::class , 'shop'])->name('shop');
 
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
     Route::get('/', [FrontendController::class , 'shop'])->name('shop');
@@ -94,6 +95,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::post('/store', [SizeController::class, 'store'])->name('store');
             Route::post('/update/{id}', [SizeController::class, 'update'])->name('update');
             Route::delete('/delete/{id}', [SizeController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'Product', 'as' => 'product.'], function () {
+            Route::get('/add', [ProductController::class, 'add'])->name('add');
+            Route::get('/list', [ProductController::class, 'list'])->name('list');
+            Route::post('/store', [ProductController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
+            Route::delete('/delete/{id}', [ProductController::class, 'delete'])->name('delete');
         });
 
     });

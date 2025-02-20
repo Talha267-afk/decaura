@@ -132,10 +132,7 @@
                                         <span class="icon icon-heart"></span>
                                         <span class="tooltip">Wishlist</span>
                                     </a>
-                                    <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare" class="box-icon compare btn-icon-action">
-                                        <span class="icon icon-gitDiff"></span>
-                                        <span class="tooltip">Compare</span>
-                                    </a>
+
                                     <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
                                         <span class="icon icon-eye"></span>
                                         <span class="tooltip">Quick View</span>
@@ -150,7 +147,7 @@
                                 <span class="price current-price">$59.99</span>
                             </div>
                         </div>
-                        
+
 
                         <!-- pagination -->
                         <ul class="wg-pagination justify-content-center">
@@ -288,5 +285,4 @@
 @section('custom-js')
 <script type="text/javascript" src="{{('frontend')}}/js/shop.js"></script>
 <script type="text/javascript" src="{{('frontend')}}/js/nouislider.min.js"></script>
-
 @endsection
