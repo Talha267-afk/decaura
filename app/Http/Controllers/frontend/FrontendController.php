@@ -15,6 +15,7 @@ use App\Models\Size;
 
 class FrontendController extends Controller
 {
+    //view home page function
     public function home()
     {
         $category = Category::first();
@@ -24,22 +25,20 @@ class FrontendController extends Controller
         $categories = Category::get();
 
         $productNewArrival = Product::whereHas('category', function ($query) {
-        $query->where('category', 'New Arrival');
-        })->with('category')->get();
+            $query->where('category', 'New Arrival');
+        })->with('category')->limit(8)->get();
 
         $productBestSeller = Product::whereHas('category', function ($query) {
-        $query->where('category', 'Best Seller');
-        })->with('category')->get();
+            $query->where('category', 'Best Seller');
+        })->with('category')->limit(8)->get();
 
         $productOnSale = Product::whereHas('category', function ($query) {
-        $query->where('category', 'On Sale');
-        })->with('category')->get();
+            $query->where('category', 'On Sale');
+        })->with('category')->limit(8)->get();
 
-
-
-
-        return view('frontend.home', compact('sliders', 'testimonials', 'categories' , 'productCount' , 'productNewArrival' , 'productBestSeller' , 'productOnSale'));
+        return view('frontend.home', compact('sliders', 'testimonials', 'categories', 'productCount', 'productNewArrival', 'productBestSeller', 'productOnSale'));
     }
+
 
     //view page function of contact us
     public function contactUs(){
@@ -56,11 +55,37 @@ class FrontendController extends Controller
 
 
     //view page function of product details
-        public function details($slug){
-            $productInfo = Product::where('slug' , $slug)->with('category')->first();
-            $sizes = Size::get();
+    public function details($slug){
+        $productInfo = Product::where('slug' , $slug)->with('category')->first();
+        $sizes = Size::get();
             return view('frontend.product.product_details' , compact('productInfo' , 'sizes'));
         }
 
+
+    //function to load products on home page
+    public function loadMoreProducts(Request $request)
+{
+    $type = $request->type;
+    $page = $request->page;
+
+    if ($type === 'newArrivals') {
+        $products = Product::whereHas('category', function ($query) {
+            $query->where('category', 'New Arrival');
+        })->with('category')->paginate(8, ['*'], 'page', $page);
+    } elseif ($type === 'bestSeller') {
+        $products = Product::whereHas('category', function ($query) {
+            $query->where('category', 'Best Seller');
+        })->with('category')->paginate(8, ['*'], 'page', $page);
+    } else {
+        $products = Product::whereHas('category', function ($query) {
+            $query->where('category', 'On Sale');
+        })->with('category')->paginate(8, ['*'], 'page', $page);
+    }
+
+    return response()->json([
+        'products' => view('partials.product-card', compact('products'))->render(),
+        'nextPage' => $products->nextPageUrl()
+    ]);
+}
 
 }

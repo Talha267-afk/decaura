@@ -67,6 +67,40 @@
         }
     });
 </script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    $(".load-more").click(function() {
+        let button = $(this);
+        let type = button.data("type");
+        let page = button.data("page");
+
+        $.ajax({
+            url: "{{ route('load.more.products') }}",
+            method: "GET",
+            data: { type: type, page: page },
+            beforeSend: function() {
+                button.text("Loading...");
+            },
+            success: function(response) {
+                if (response.products) {
+                    $("#" + type + "-container").append(response.products);
+                    button.data("page", page + 1);
+                    button.text("Load More");
+
+                    if (!response.nextPage) {
+                        button.hide();
+                    }
+                }
+            },
+            error: function() {
+                button.text("Load More");
+                alert("Error loading more products.");
+            }
+        });
+    });
+});
+</script>
 
 
 
