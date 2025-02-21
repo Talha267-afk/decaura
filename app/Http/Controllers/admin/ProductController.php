@@ -24,7 +24,7 @@ class ProductController extends Controller
 
     //view page function of product
     public function list(){
-        $products = Product::get();
+        $products = Product::with('category')->get();
         return view('admin.product.list' , compact('products'));
     }
 
@@ -44,8 +44,9 @@ class ProductController extends Controller
             'name' => 'required',
             'availaiblity' => 'required',
             'category_id' => 'required',
-            'size' => 'required',
             'price' => 'required|numeric|min:0',
+            'size' => 'required',
+            'sale' => 'nullable|numeric',
             'days' => 'required',
             'stars' => 'required',
             'image_1' => 'required',

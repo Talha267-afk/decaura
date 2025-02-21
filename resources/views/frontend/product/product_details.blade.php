@@ -22,17 +22,6 @@
                     <i class="icon icon-arrRight"></i>
                     <span class="text text-caption-1">{{$productInfo->name}}</span>
                 </div>
-                <div class="tf-breadcrumb-prev-next">
-                    <a href="product-bottom-thumbnails.html" class="tf-breadcrumb-prev">
-                        <i class="icon icon-arrLeft"></i>
-                    </a>
-                    <a href="product-bottom-thumbnails.html" class="tf-breadcrumb-back">
-                        <i class="icon icon-squares-four"></i>
-                    </a>
-                    <a href="product-bottom-thumbnails.html" class="tf-breadcrumb-next">
-                        <i class="icon icon-arrRight"></i>
-                    </a>
-                </div>
             </div>
         </div>
     </div>
@@ -178,16 +167,18 @@
                                 <div class="tf-product-info-heading">
                                     <div class="tf-product-info-name">
                                         <div class="text text-btn-uppercase">Clothing</div>
-                                        <h3 class="name">{{$productInfo->name}}</h3>
+                                        <h3 class="name">{{$productInfo->name ?? ''}}</h3>
                                         <div class="sub">
                                             <div class="tf-product-info-rate">
-                                                <div class="list-star">
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                </div>
+                                                @for ($i = 1; $i <= floor($productInfo->stars); $i++)
+                                                <img src="{{ asset('frontend') }}/images/stars/star.png" style="height: 35px"
+                                                    class="img-fluid">
+                                            @endfor
+
+                                            @if ($productInfo->stars - floor($productInfo->stars) == 0.5)
+                                                <img style="height: 35px"
+                                                    src="{{ asset('frontend') }}/images/stars/half-star.png" class="img-fluid">
+                                            @endif
                                                 <div class="text text-caption-1">(134 reviews)</div>
                                             </div>
                                             <div class="tf-product-info-sold">
@@ -198,7 +189,7 @@
                                     </div>
                                     <div class="tf-product-info-desc">
                                         <div class="tf-product-info-price">
-                                            @if ($productInfo->price)
+                                            @if ($productInfo->sale)
                                             <h5 class="price-on-sale font-2">PKR {{$productInfo->new_price}}</h5>
                                             @else
                                             <h5 class="price-on-sale font-2">PKR {{$productInfo->price}}</h5>
@@ -352,9 +343,7 @@
                                         </li>
                                         <li>
                                             <p class="text-caption-1">Category:</p>
-                                            <p class="text-caption-1"><a href="#" class="text-1 link">Clothes</a>,
-                                                <a href="#" class="text-1 link">women</a>, <a href="#"
-                                                    class="text-1 link">T-shirt</a></p>
+                                            <p class="text-caption-1"><a href="{{route('product.shop' , $productInfo->category->slug)}}" class="text-1 link">{{$productInfo->category->category}}</a>
                                         </li>
                                     </ul>
                                 </div>

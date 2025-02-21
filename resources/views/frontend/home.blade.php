@@ -130,26 +130,26 @@
                                     </div>
                                     <div class="card-product-info">
                                         <a href="{{ route('product.details', $newArrival->slug) }}"
-                                            class="title link">V-neck cotton T-shirt</a>
-                                        <div class="tf-product-info-price">
-                                            @if ($newArrival->price)
-                                                <h5 class="price-on-sale font-2">PKR {{ $newArrival->new_price }}</h5>
-                                            @else
-                                                <h5 class="price-on-sale font-2">PKR {{ $newArrival->price }}</h5>
-                                            @endif
-
-
-                                            @if ($newArrival->sale)
-                                                <h5 class="compare-at-price font-2">PKR {{ $newArrival->price }}</h5>
-                                            @else
-                                            @endif
-                                            <div class="badges-on-sale text-btn-uppercase">
+                                            class="title link">{{$newArrival->name}}</a>
+                                            <div class="tf-product-info-price">
                                                 @if ($newArrival->sale)
-                                                    -{{ $newArrival->sale }}%
+                                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $newArrival->new_price }}</p>
+                                                @else
+                                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $newArrival->price }}</p>
+                                                @endif
+
+
+                                                @if ($newArrival->sale)
+                                                    <h5 class="compare-at-price font-2">PKR {{ $newArrival->price }}</h5>
                                                 @else
                                                 @endif
+                                                <div class="badges-on-sale text-btn-uppercase">
+                                                    @if ($newArrival->sale)
+                                                        -{{ $newArrival->sale }}%
+                                                    @else
+                                                    @endif
+                                                </div>
                                             </div>
-                                        </div>
                                     </div>
                                 </div>
                             @endforeach
@@ -192,26 +192,26 @@
                                     </div>
                                     <div class="card-product-info">
                                         <a href="{{ route('product.details', $bestSeller->slug) }}"
-                                            class="title link">V-neck cotton T-shirt</a>
-                                        <div class="tf-product-info-price">
-                                            @if ($bestSeller->price)
-                                                <h5 class="price-on-sale font-2">PKR {{ $bestSeller->new_price }}</h5>
-                                            @else
-                                                <h5 class="price-on-sale font-2">PKR {{ $bestSeller->price }}</h5>
-                                            @endif
-
-
-                                            @if ($bestSeller->sale)
-                                                <h5 class="compare-at-price font-2">PKR {{ $bestSeller->price }}</h5>
-                                            @else
-                                            @endif
-                                            <div class="badges-on-sale text-btn-uppercase">
+                                            class="title link">{{$bestSeller->name}}</a>
+                                            <div class="tf-product-info-price">
                                                 @if ($bestSeller->sale)
-                                                    -{{ $bestSeller->sale }}%
+                                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $bestSeller->new_price }}</p>
+                                                @else
+                                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $bestSeller->price }}</p>
+                                                @endif
+
+
+                                                @if ($bestSeller->sale)
+                                                    <h5 class="compare-at-price font-2">PKR {{ $bestSeller->price }}</h5>
                                                 @else
                                                 @endif
+                                                <div class="badges-on-sale text-btn-uppercase">
+                                                    @if ($bestSeller->sale)
+                                                        -{{ $bestSeller->sale }}%
+                                                    @else
+                                                    @endif
+                                                </div>
                                             </div>
-                                        </div>
                                     </div>
                                 </div>
                             @endforeach
@@ -253,13 +253,12 @@
                                         </div>
                                     </div>
                                     <div class="card-product-info">
-                                        <a href="{{ route('product.details', $onSale->slug) }}" class="title link">V-neck
-                                            cotton T-shirt</a>
+                                        <a href="{{ route('product.details', $onSale->slug) }}" class="title link">{{ $onSale->name }}</a>
                                         <div class="tf-product-info-price">
-                                            @if ($onSale->price)
-                                                <h5 class="price-on-sale font-2">PKR {{ $onSale->new_price }}</h5>
+                                            @if ($onSale->sale)
+                                                <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $onSale->new_price }}</p>
                                             @else
-                                                <h5 class="price-on-sale font-2">PKR {{ $onSale->price }}</h5>
+                                                <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $onSale->price }}</p>
                                             @endif
 
 

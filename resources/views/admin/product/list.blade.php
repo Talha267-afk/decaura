@@ -36,6 +36,7 @@
                                 <thead>
                                     <tr>
                                         <th>Name</th>
+                                        <th>Category</th>
                                         <th>Availaibility</th>
                                         <th>Price</th>
                                         <th>Image</th>
@@ -47,6 +48,7 @@
                                     @foreach ($products as $product)
                                     <tr>
                                         <td>{{$product->name}}</td>
+                                        <td>{{$product->category->category}}</td>
                                         <td>{{$product->availaiblity}}</td>
                                         <td>{{$product->price}}</td>
                                         <td> <img src="{{ asset('storage/' . $product->image_1) }}"
