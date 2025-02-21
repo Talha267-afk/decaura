@@ -103,9 +103,11 @@
                                 @include('partials.product-card', ['products' => [$newArrival]])
                             @endforeach
                         </div>
-                        <div class="sec-btn text-center">
-                            <button class="load-more offset-5" data-type="newArrivals" data-page="2">Load More</button>
-                        </div>
+                        @if(count($productNewArrival) > 0)
+                            <div class="sec-btn text-center">
+                                <button class="load-more offset-5" data-type="newArrivals" data-page="2">Load More</button>
+                            </div>
+                        @endif
                     </div>
 
                     <div class="tab-pane" id="bestSeller" role="tabpanel">
@@ -114,9 +116,11 @@
                                 @include('partials.product-card', ['products' => [$bestSeller]])
                             @endforeach
                         </div>
-                        <div class="sec-btn text-center">
-                            <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load More</button>
-                        </div>
+                        @if(count($productBestSeller) > 0)
+                            <div class="sec-btn text-center">
+                                <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load More</button>
+                            </div>
+                        @endif
                     </div>
 
                     <div class="tab-pane" id="onSale" role="tabpanel">
@@ -125,11 +129,14 @@
                                 @include('partials.product-card', ['products' => [$onSale]])
                             @endforeach
                         </div>
-                        <div class="sec-btn text-center">
-                            <button class="load-more offset-5" data-type="onSale" data-page="2">Load More</button>
-                        </div>
+                        @if(count($productOnSale) > 0)
+                            <div class="sec-btn text-center">
+                                <button class="load-more offset-5" data-type="onSale" data-page="2">Load More</button>
+                            </div>
+                        @endif
                     </div>
                 </div>
+
 
                 {{-- <div class="tab-content">
                     <div class="tab-pane active show" id="newArrivals" role="tabpanel">
