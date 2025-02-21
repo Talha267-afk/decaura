@@ -6,7 +6,7 @@
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
             <ul class="topbar-left">
                 <li><a class="text-caption-1 text-white"
-                        href="{{ $contactInfo->phone ?? '' }}">{{ $contactInfo->phone ?? '' }}</a></li>
+                    href="tel:{{ $contactInfo->phone ?? '' }}">{{ $contactInfo->phone ?? '' }}</a></li>
                 <li>
                     <a class="text-caption-1 text-white" href="mailto:{{ $contactInfo->email ?? '' }}">
                         {{ $contactInfo->email ?? '' }}

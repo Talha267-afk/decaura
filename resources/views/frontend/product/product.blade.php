@@ -23,11 +23,11 @@
         <div class="container">
             <div class="tf-shop-control">
                 <div class="tf-control-filter">
-                    <a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="filterShop" class="tf-btn-filter"><span
-                            class="icon icon-filter"></span><span class="text">Filters</span></a>
+                    {{-- <a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="filterShop" class="tf-btn-filter"><span
+                            class="icon icon-filter"></span><span class="text">Filters</span></a> --}}
                     <div class="d-none d-lg-flex shop-sale-text">
                         <i class="icon icon-checkCircle"></i>
-                        <p class="text-caption-1">Shop sale items only</p>
+                        <a href="" class="text-caption-1">Shop sale items only</a>
                     </div>
                 </div>
                 <ul class="tf-control-layout">

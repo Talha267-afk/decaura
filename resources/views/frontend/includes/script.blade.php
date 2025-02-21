@@ -59,3 +59,15 @@
 
         var AUTOHIDE = Boolean(0);
     </script>
+<script>
+    document.querySelectorAll(".box-nav-ul .menu-item a").forEach(link => {
+        if (link.href === window.location.href) {
+            document.querySelector(".box-nav-ul .active")?.classList.remove("active");
+            link.parentElement.classList.add("active");
+        }
+    });
+</script>
+
+
+
+

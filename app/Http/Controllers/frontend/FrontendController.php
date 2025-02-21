@@ -57,7 +57,7 @@ class FrontendController extends Controller
 
     //view page function of product details
         public function details($slug){
-            $productInfo = Product::where('slug' , $slug)->first();
+            $productInfo = Product::where('slug' , $slug)->with('category')->first();
             $sizes = Size::get();
             return view('frontend.product.product_details' , compact('productInfo' , 'sizes'));
         }
