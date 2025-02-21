@@ -98,6 +98,41 @@
                 </ul>
                 <div class="tab-content">
                     <div class="tab-pane active show" id="newArrivals" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4" id="newArrivals-container">
+                            @foreach ($productNewArrival as $newArrival)
+                                @include('partials.product-card', ['products' => [$newArrival]])
+                            @endforeach
+                        </div>
+                        <div class="sec-btn text-center">
+                            <button class="load-more offset-5" data-type="newArrivals" data-page="2">Load More</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="bestSeller" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4" id="bestSeller-container">
+                            @foreach ($productBestSeller as $bestSeller)
+                                @include('partials.product-card', ['products' => [$bestSeller]])
+                            @endforeach
+                        </div>
+                        <div class="sec-btn text-center">
+                            <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load More</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="onSale" role="tabpanel">
+                        <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4" id="onSale-container">
+                            @foreach ($productOnSale as $onSale)
+                                @include('partials.product-card', ['products' => [$onSale]])
+                            @endforeach
+                        </div>
+                        <div class="sec-btn text-center">
+                            <button class="load-more offset-5" data-type="onSale" data-page="2">Load More</button>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- <div class="tab-content">
+                    <div class="tab-pane active show" id="newArrivals" role="tabpanel">
                         <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4">
                             <!-- card product 1 -->
                             @foreach ($productNewArrival as $newArrival)
@@ -282,7 +317,7 @@
                             <a href="shop-default-grid.html" class="btn-line">View All Products</a>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </section>

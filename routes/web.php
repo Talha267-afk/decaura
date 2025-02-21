@@ -24,6 +24,8 @@ Route::get('/' , [FrontendController::class , 'home'])->name('home');
 Route::get('/contact-us' , [FrontendController::class , 'contactUs'])->name('contactUs');
 Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->name('subscription');
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
+Route::get('/load-more-products', [FrontendController::class, 'loadMoreProducts'])->name('load.more.products');
+
 
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
     Route::get('/{slug?}', [FrontendController::class, 'shop'])->name('shop');

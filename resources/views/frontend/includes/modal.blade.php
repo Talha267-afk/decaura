@@ -27,38 +27,38 @@
                         </div>
                         <form id="subscriptionAdd">
                             @csrf
-                                <div>
-                                            <div class="form__label-row ">
-                                                <div class="entry__field">
-                                                    <input class="input" type="text" name="email"
-                                                        placeholder="Enter Your Email..."
-                                                        data-required="true"/>
-                                                </div>
-                                            </div>
-                                            </label>
-                                </div>
-                                <div>
-                                </div>
-                                <div>
-                                    <div class="sib-form-block">
-                                        <button
-                                            class=" btn-style-2 radius-12 w-100 justify-content-center"
-                                         type="submit">
-                                            <span class="text text-btn-uppercase">SUBSCRIBE</span>
-                                        </button>
+                            <div>
+                                <div class="form__label-row ">
+                                    <div class="entry__field">
+                                        <input class="input" type="text" name="email"
+                                            placeholder="Enter Your Email..." data-required="true" />
                                     </div>
                                 </div>
-                            </form>
+                                </label>
+                            </div>
+                            <div>
+                            </div>
+                            <div>
+                                <div class="sib-form-block">
+                                    <button class=" btn-style-2 radius-12 w-100 justify-content-center" type="submit">
+                                        <span class="text text-btn-uppercase">SUBSCRIBE</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 @php
                     $links = App\Models\SocialLink::first();
-                    @endphp
+                @endphp
                 <ul class="tf-social-icon style-default justify-content-center">
-                    <li><a href="{{$links->facebook ?? ''}}" class="social-facebook"><i class="icon icon-fb"></i></a></li>
-                    <li><a href="{{$links->twitter ?? ''}}" class="social-twiter"><i class="icon icon-x"></i></a></li>
-                    <li><a href="{{$links->instagram ?? ''}}" class="social-instagram"><i class="icon icon-instagram"></i></a></li>
-                    <li><a href="{{$links->tiktok ?? ''}}" class="social-tiktok"><i class="icon icon-tiktok"></i></a></li>
+                    <li><a href="{{ $links->facebook ?? '' }}" class="social-facebook"><i class="icon icon-fb"></i></a>
+                    </li>
+                    <li><a href="{{ $links->twitter ?? '' }}" class="social-twiter"><i class="icon icon-x"></i></a></li>
+                    <li><a href="{{ $links->instagram ?? '' }}" class="social-instagram"><i
+                                class="icon icon-instagram"></i></a></li>
+                    <li><a href="{{ $links->tiktok ?? '' }}" class="social-tiktok"><i class="icon icon-tiktok"></i></a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -90,804 +90,73 @@
                     </svg>
                 </button>
             </form>
-            <div>
-                <h5 class="mb_16">Feature keywords Today</h5>
-                <ul class="list-tags">
-                    <li><a href="#" class="radius-60 link">Dresses</a></li>
-                    <li><a href="#" class="radius-60 link">Dresses women</a></li>
-                    <li><a href="#" class="radius-60 link">Dresses midi</a></li>
-                    <li><a href="#" class="radius-60 link">Dress summer</a></li>
-                </ul>
-            </div>
+
+            @php
+                $products = App\Models\Product::get();
+                $sizes = App\Models\Size::get();
+
+            @endphp
             <div>
                 <h6 class="mb_16">Recently viewed products</h6>
                 <div class="tf-grid-layout tf-col-2 lg-col-3 xl-col-4 loadmore-item" data-display="4" data-count="4">
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-8.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-8.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-9.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-9.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">S</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
+                    @foreach ($products as $product)
+                        <div class="fl-item card-product card-product-size">
+                            <div class="card-product-wrapper">
+                                <a href="product-detail.html" class="product-img">
+                                    <img class="lazyload img-product"
+                                        data-src="{{ asset('storage/' . $product->image_1) }}"
+                                        src="{{ asset('storage/' . $product->image_1) }}" alt="image-product">
+                                    <img class="lazyload img-hover"
+                                        data-src="{{ asset('storage/' . $product->image_2) }}"
+                                        src="{{ asset('storage/' . $product->image_2) }}" alt="image-product">
                                 </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Ribbed cotton-blend top</a>
-                            <span class="price current-price">$39.99</span>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-171.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-171.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-172.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-172.jpg"
-                                    alt="image-product">
-                            </a>
-
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Faux-leather trousers</a>
-                            <span class="price current-price">$79.99</span>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Orange</span>
-                                    <span class="swatch-value bg-orange"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-171.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-171.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Pink</span>
-                                    <span class="swatch-value bg-dark-pink"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-172.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-172.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-83.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-83.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-84.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-84.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="on-sale-wrap"><span class="on-sale-item">-25%</span></div>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">S</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Belt wrap dress</a>
-                            <div class="price"><span class="old-price">$98.00</span><span
-                                    class="current-price">$129.99</span></div>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Green</span>
-                                    <span class="swatch-value bg-light-green"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-83.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-83.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Grey</span>
-                                    <span class="swatch-value bg-grey"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-94.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-94.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch line">
-                                    <span class="d-none text-capitalize color-filter">White</span>
-                                    <span class="swatch-value bg-white"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-87.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-87.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-102.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-102.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-103.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-103.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="on-sale-wrap"><span class="on-sale-item">-25%</span></div>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">S</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Double-button trench coat</a>
-                            <div class="price"><span class="old-price">$98.00</span><span
-                                    class="current-price">$219.99</span></div>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Grey</span>
-                                    <span class="swatch-value bg-grey-2"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-102.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-102.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Orange</span>
-                                    <span class="swatch-value bg-light-orange"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-111.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-111.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch line">
-                                    <span class="d-none text-capitalize color-filter">White</span>
-                                    <span class="swatch-value bg-white"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-104.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-104.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-11.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-11.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-12.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-12.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To
-                                    cart</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                            <span class="price current-price">$59.99</span>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-14.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-14.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="on-sale-wrap"><span class="on-sale-item">-25%</span></div>
-                            <div class="marquee-product bg-main">
-                                <div class="marquee-wrapper">
-                                    <div class="initial-child-container">
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                    </div>
+                                <div class="variant-wrap size-list">
+                                    <ul class="variant-box">
+                                        @foreach ($sizes as $size)
+                                            <li class="size-item">{{ $size->size }}</li>
+                                        @endforeach
+                                    </ul>
                                 </div>
-                                <div class="marquee-wrapper">
-                                    <div class="initial-child-container">
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <p class="font-2 text-btn-uppercase fw-6 text-white">Hot Sale 25% OFF</p>
-                                        </div>
-                                        <div class="marquee-child-item">
-                                            <span class="icon icon-lightning text-critical"></span>
-                                        </div>
-                                    </div>
+                                <div class="list-product-btn">
+                                    <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                                        <span class="icon icon-heart"></span>
+                                        <span class="tooltip">Wishlist</span>
+                                    </a>
+                                    <a href="#quickView" data-bs-toggle="modal"
+                                        class="box-icon quickview tf-btn-loading">
+                                        <span class="icon icon-eye"></span>
+                                        <span class="tooltip">Quick View</span>
+                                    </a>
+                                </div>
+                                <div class="list-btn-main">
+                                    <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
                                 </div>
                             </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To
-                                    cart</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Polarized sunglasses</a>
-                            <div class="price"><span class="old-price">$98.00</span> <span
-                                    class="current-price">$79.99</span></div>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Beige</span>
-                                    <span class="swatch-value bg-beige"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Light Blue</span>
-                                    <span class="swatch-value bg-light-blue-2"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-12.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-12.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-7.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-7.jpg" alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-8.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-8.jpg" alt="image-product">
-                            </a>
-                            <div class="on-sale-wrap"><span class="on-sale-item">-25%</span></div>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">S</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                </ul>
-                            </div>
-                            <div class="variant-wrap countdown-wrap">
-                                <div class="variant-box">
-                                    <div class="js-countdown" data-timer="1007500" data-labels="D :,H :,M :,S"></div>
-                                </div>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Ramie shirt with pockets </a>
-                            <div class="price"><span class="old-price">$98.00</span> <span
-                                    class="current-price">$89.99</span></div>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active line">
-                                    <span class="d-none text-capitalize color-filter">Green</span>
-                                    <span class="swatch-value bg-light-green"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-7.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-7.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Grey</span>
-                                    <span class="swatch-value bg-light-grey"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-11.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-11.jpg"
-                                        alt="image-product">
-                                </li>
+                            <div class="card-product-info">
+                                <a href="product-detail.html" class="title link">{{ $product->name }}</a>
+                                @if ($product->sale)
+                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR
+                                        {{ $product->new_price }}</p>
+                                @else
+                                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR
+                                        {{ $product->price }}</p>
+                                @endif
 
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-1.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-1.jpg" alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-3.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-3.jpg" alt="image-product">
-                            </a>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To
-                                    cart</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Ribbed cotton-blend top</a>
-                            <span class="price current-price">$69.99</span>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active line">
-                                    <span class="d-none text-capitalize color-filter">Light Blue</span>
-                                    <span class="swatch-value bg-light-blue"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-1.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-1.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Pink</span>
-                                    <span class="swatch-value bg-light-pink"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-13.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Grey</span>
-                                    <span class="swatch-value bg-dark-grey-2"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-9.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-9.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-37.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-37.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-38.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-38.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">XS</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                    <li class="size-item">2XL</li>
-                                    <li class="size-item">3XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Buttoned cotton shirt</a>
-                            <span class="price current-price">$89.99</span>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Light Blue</span>
-                                    <span class="swatch-value bg-light-blue"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-37.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-37.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch line">
-                                    <span class="d-none text-capitalize color-filter">White</span>
-                                    <span class="swatch-value bg-white"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-41.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-41.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-15.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-15.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-16.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-16.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">XS</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                    <li class="size-item">2XL</li>
-                                    <li class="size-item">3XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Chest pocket cotton over shirt</a>
-                            <span class="price current-price">$99.25</span>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active">
-                                    <span class="d-none text-capitalize color-filter">Beige</span>
-                                    <span class="swatch-value bg-beige"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-15.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-15.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Black</span>
-                                    <span class="swatch-value bg-main"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-18.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-18.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Dark Blue</span>
-                                    <span class="swatch-value bg-dark-blue"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/mens/men-17.jpg"
-                                        src="{{ asset('frontend') }}/images/products/mens/men-17.jpg"
-                                        alt="image-product">
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-167.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-167.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/womens/women-168.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-168.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To
-                                    cart</a>
-                            </div>
-                        </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Cotton shopper bag</a>
-                            <span class="price current-price">$199.25</span>
-                            <ul class="list-color-product">
-                                <li class="list-color-item color-swatch active line">
-                                    <span class="d-none text-capitalize color-filter">White</span>
-                                    <span class="swatch-value bg-white"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-167.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-167.jpg"
-                                        alt="image-product">
-                                </li>
-                                <li class="list-color-item color-swatch">
-                                    <span class="d-none text-capitalize color-filter">Beige</span>
-                                    <span class="swatch-value bg-beige"></span>
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-162.jpg"
-                                        src="{{ asset('frontend') }}/images/products/womens/women-162.jpg"
-                                        alt="image-product">
-                                </li>
 
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="fl-item card-product card-product-size">
-                        <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-19.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-19.jpg"
-                                    alt="image-product">
-                                <img class="lazyload img-hover"
-                                    data-src="{{ asset('frontend') }}/images/products/mens/men-20.jpg"
-                                    src="{{ asset('frontend') }}/images/products/mens/men-20.jpg"
-                                    alt="image-product">
-                            </a>
-                            <div class="variant-wrap size-list">
-                                <ul class="variant-box">
-                                    <li class="size-item">XS</li>
-                                    <li class="size-item">M</li>
-                                    <li class="size-item">L</li>
-                                    <li class="size-item">XL</li>
-                                    <li class="size-item">2XL</li>
-                                    <li class="size-item">3XL</li>
-                                </ul>
-                            </div>
-                            <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Wishlist</span>
-                                </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                    class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal"
-                                    class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
-                            </div>
-                            <div class="list-btn-main">
-                                <a href="#quickAdd" data-bs-toggle="modal" class="btn-main-product">Quick Add</a>
+                                @if ($product->sale)
+                                    <p style="text-decoration: line-through; color:grey" class="compare-at-price font-2">PKR {{ $product->price }}</p5>
+                                @else
+                                @endif
+                                <span class="badge badge-danger ms-1">
+                                    @if ($product->sale)
+                                        -{{ $product->sale }}%
+                                    @else
+                                    @endif
+                                </span>
                             </div>
                         </div>
-                        <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">Chest pocket cotton over shirt</a>
-                            <span class="price current-price">$250.00</span>
+                    @endforeach
 
-                        </div>
-                    </div>
                 </div>
             </div>
             <!-- Load Item -->
@@ -949,11 +218,12 @@
                         <div id="dropdown-menu-two" class="collapse">
                             <ul class="sub-nav-menu">
                                 @foreach ($categories as $category)
-                                <li><a href="{{route('product.shop' , $category->slug)}}" class="sub-nav-link collapsed" data-bs-toggle="collapse"
-                                    aria-expanded="true" aria-controls="sub-shop-one">
-                                    {{$category->category}}
-                                </a>
-                            </li>
+                                    <li><a href="{{ route('product.shop', $category->slug) }}"
+                                            class="sub-nav-link collapsed" data-bs-toggle="collapse"
+                                            aria-expanded="true" aria-controls="sub-shop-one">
+                                            {{ $category->category }}
+                                        </a>
+                                    </li>
                                 @endforeach
 
 
@@ -1174,33 +444,27 @@
             <div class="tf-quick-view-image">
                 <div class="wrap-quick-view wrapper-scroll-quickview">
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="beige">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-1.jpg" alt="">
                     </div>
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="beige">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-2.jpg" alt="">
                     </div>
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="gray">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-3.jpg" alt="">
                     </div>
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="gray">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-4.jpg" alt="">
                     </div>
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="grey">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-19.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-19.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-19.jpg" alt="">
                     </div>
                     <div class="quickView-item item-scroll-quickview" data-scroll-quickview="grey">
-                        <img class="lazyload"
-                            data-src="{{ asset('frontend') }}/images/products/womens/women-20.jpg"
+                        <img class="lazyload" data-src="{{ asset('frontend') }}/images/products/womens/women-20.jpg"
                             src="{{ asset('frontend') }}/images/products/womens/women-20.jpg" alt="">
                     </div>
                 </div>
@@ -1353,8 +617,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-1.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
@@ -1370,8 +633,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-2.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
@@ -1388,8 +650,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-3.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
@@ -1406,8 +667,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-4.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
@@ -1423,8 +683,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-5.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-5.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
@@ -1440,8 +699,7 @@
                             <div class="image">
                                 <img class="lazyload"
                                     data-src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                    src="{{ asset('frontend') }}/images/products/womens/women-6.jpg"
-                                    alt="">
+                                    src="{{ asset('frontend') }}/images/products/womens/women-6.jpg" alt="">
                             </div>
                             <div class="content">
                                 <div class="name">
