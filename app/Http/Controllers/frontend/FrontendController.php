@@ -19,7 +19,7 @@ class FrontendController extends Controller
     public function home()
     {
         $category = Category::first();
-        $productCount = Product::where('category_id', optional($category)->id)->count();
+        $productCount = $category ? Product::where('category_id', $category->id)->count(): 0;
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
         $categories = Category::get();
@@ -48,7 +48,7 @@ class FrontendController extends Controller
 
     public function shop(Request $request, $slug = null) {
             $category = Category::where('slug', $slug)->first();
-            $productLists = $category ? Product::where('category_id', $category->id)->get() : Product::all();
+            $productLists = $category ? Product::where('category_id', $category->id)->paginate(12) : Product::paginate(12);
         return view('frontend.product.product', compact('productLists'));
     }
 
@@ -72,11 +72,15 @@ class FrontendController extends Controller
         $products = Product::whereHas('category', function ($query) {
             $query->where('category', 'New Arrival');
         })->with('category')->paginate(8, ['*'], 'page', $page);
-    } elseif ($type === 'bestSeller') {
+
+    } elseif ($type === 'bestSeller')
+    {
         $products = Product::whereHas('category', function ($query) {
             $query->where('category', 'Best Seller');
         })->with('category')->paginate(8, ['*'], 'page', $page);
-    } else {
+
+    } else
+    {
         $products = Product::whereHas('category', function ($query) {
             $query->where('category', 'On Sale');
         })->with('category')->paginate(8, ['*'], 'page', $page);

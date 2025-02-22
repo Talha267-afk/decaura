@@ -18,8 +18,8 @@
 
                 <!-- item-->
                 <a href="{{route('admin.settings')}}" class="dropdown-item notify-item">
-                    <i class="mdi mdi-account-outline"></i>
-                    <span>Settings</span>
+                    <i class="mdi mdi-key"></i>
+                    <span>Change Password</span>
                 </a>
 
 

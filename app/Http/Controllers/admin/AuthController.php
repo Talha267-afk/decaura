@@ -38,31 +38,45 @@ class AuthController extends Controller
     }
 
     //post function of reset_settings
-    public function resetSettings(Request $request) {
-        $request->validate([
-            'email' => 'required|string|max:255',
-            'password' => 'required|string|min:8',
-        ]);
+    public function resetSettings(Request $request)
+{
+    $admin = auth('admin')->user();
+    $request->validate([
+        'email' => ['required', 'string', 'max:255', 'in:' . $admin->email],
+        'password_confirmation' => 'required|min:8',
+        'password' => 'required|min:8|string|confirmed',
 
-        try {
-            $admin = auth('admin')->user();
-            $admin->email = $request->email;
-            $admin->password = Hash::make($request->password);
-            $admin->save();
+    ]);
 
-            auth('admin')->logout();
+    try {
+        $admin = auth('admin')->user();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Admin details updated successfully! Please log in again.',
-            ]);
-        } catch (\Exception $e) {
+        // Check if the provided email matches the current email
+        if ($request->email !== $admin->email) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to update admin details. Please try again.',
-            ], 500);
+                'message' => 'The provided email does not match your current email.',
+            ], 403);
         }
+
+        // Update only the password
+        $admin->password = Hash::make($request->password);
+        $admin->save();
+
+        auth('admin')->logout();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Password updated successfully! Please log in again.',
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Failed to update password. Please try again.',
+        ], 500);
     }
+}
+
 
 
     // logout function
