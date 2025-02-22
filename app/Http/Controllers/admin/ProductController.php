@@ -43,7 +43,7 @@ class ProductController extends Controller
         $request->validate([
             'name' => 'required',
             'availaiblity' => 'required',
-            'category_id' => 'required',
+            'category_id' => 'required|integer|exists:categories,id',
             'price' => 'required|numeric|min:0',
             'size' => 'required',
             'sale' => 'nullable|numeric',

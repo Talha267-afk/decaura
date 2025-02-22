@@ -19,7 +19,7 @@
                                             {{ $slider->description ?? '' }}</div>
                                     </div>
                                     <div class="fade-item fade-item-3 box-btn-slider">
-                                        <a href="shop-default-grid.html" class="tf-btn btn-fill btn-white"><span
+                                        <a href="{{route('product.shop')}}" class="tf-btn btn-fill btn-white"><span
                                                 class="text">{{ $slider->text ?? '' }}</span><i
                                                 class="icon icon-arrowUpRight"></i></a>
                                     </div>
@@ -103,7 +103,7 @@
                                 @include('partials.product-card', ['products' => [$newArrival]])
                             @endforeach
                         </div>
-                        @if(count($productNewArrival) > 0)
+                        @if(count($productNewArrival) > 7)
                             <div class="sec-btn text-center">
                                 <button class="load-more offset-5" data-type="newArrivals" data-page="2">Load More</button>
                             </div>
@@ -116,7 +116,7 @@
                                 @include('partials.product-card', ['products' => [$bestSeller]])
                             @endforeach
                         </div>
-                        @if(count($productBestSeller) > 0)
+                        @if(count($productBestSeller) > 7)
                             <div class="sec-btn text-center">
                                 <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load More</button>
                             </div>
@@ -129,7 +129,7 @@
                                 @include('partials.product-card', ['products' => [$onSale]])
                             @endforeach
                         </div>
-                        @if(count($productOnSale) > 0)
+                        @if(count($productOnSale) > 7)
                             <div class="sec-btn text-center">
                                 <button class="load-more offset-5" data-type="onSale" data-page="2">Load More</button>
                             </div>
@@ -598,4 +598,43 @@
             </div>
         </div>
     </section>
+@endsection
+@section('custom-js')
+<script>
+    $(document).ready(function() {
+        $(".load-more").click(function() {
+            let button = $(this);
+            let type = button.data("type");
+            let page = button.data("page");
+
+            $.ajax({
+                url: "{{ route('load.more.products') }}",
+                method: "GET",
+                data: {
+                    type: type,
+                    page: page
+                },
+                beforeSend: function() {
+                    button.text("Loading...");
+                },
+                success: function(response) {
+                    if (response.products) {
+                        $("#" + type + "-container").append(response.products);
+                        button.data("page", page + 1);
+                        button.text("Load More");
+
+                        if (!response.nextPage) {
+                            button.hide();
+                        }
+                    }
+                },
+                error: function() {
+                    button.text("Load More");
+                    alert("Error loading more products.");
+                }
+            });
+        });
+    });
+</script>
+
 @endsection

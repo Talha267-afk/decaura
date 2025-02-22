@@ -190,13 +190,35 @@
 
                     <!-- pagination -->
                     <ul class="wg-pagination justify-content-center">
-                        <li><a href="#" class="pagination-item text-button">1</a></li>
-                        <li class="active">
-                            <div class="pagination-item text-button">2</div>
-                        </li>
-                        <li><a href="#" class="pagination-item text-button">3</a></li>
-                        <li><a href="#" class="pagination-item text-button"><i class="icon-arrRight"></i></a></li>
+                        @if ($productLists->onFirstPage())
+                            <li class="disabled"><span class="pagination-item text-button">«</span></li>
+                        @else
+                            <li>
+                                <a href="{{ $productLists->previousPageUrl() }}" class="pagination-item text-button">«</a>
+                            </li>
+                        @endif
+
+                        @foreach ($productLists->links()->elements[0] as $page => $url)
+                            @if ($page == $productLists->currentPage())
+                                <li class="active">
+                                    <div class="pagination-item text-button">{{ $page }}</div>
+                                </li>
+                            @else
+                                <li>
+                                    <a href="{{ $url }}" class="pagination-item text-button">{{ $page }}</a>
+                                </li>
+                            @endif
+                        @endforeach
+
+                        @if ($productLists->hasMorePages())
+                            <li>
+                                <a href="{{ $productLists->nextPageUrl() }}" class="pagination-item text-button">»</a>
+                            </li>
+                        @else
+                            <li class="disabled"><span class="pagination-item text-button">»</span></li>
+                        @endif
                     </ul>
+
                 </div>
             </div>
         </div>
