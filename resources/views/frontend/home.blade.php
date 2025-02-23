@@ -1,13 +1,18 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
+<a class="whatsapp-icon"
+   href="https://wa.me/923128810884?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+   target="_blank">
+   <i class="fa-brands fa-whatsapp"></i>
+</a>
+
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
             <div class="swiper-wrapper">
                 @foreach ($sliders as $slider)
                     <div class="swiper-slide">
-
                         <div class="wrap-slider">
                             <img src="{{ asset('storage/' . $slider['image']) }} " alt="fashion-slideshow">
                             <div class="box-content">
@@ -19,7 +24,7 @@
                                             {{ $slider->description ?? '' }}</div>
                                     </div>
                                     <div class="fade-item fade-item-3 box-btn-slider">
-                                        <a href="{{route('product.shop')}}" class="tf-btn btn-fill btn-white"><span
+                                        <a href="{{ route('product.shop') }}" class="tf-btn btn-fill btn-white"><span
                                                 class="text">{{ $slider->text ?? '' }}</span><i
                                                 class="icon icon-arrowUpRight"></i></a>
                                     </div>
@@ -48,12 +53,13 @@
                     data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1"
                     data-pagination-lg="1">
                     <div class="swiper-wrapper">
+
                         <!-- item 1 -->
                         @foreach ($categories as $category)
                             <div class="swiper-slide">
                                 <div class="collection-circle hover-img">
                                     <a href="{{ route('product.shop', $category->slug) }}" class="img-style">
-                                        <img style="height: 240px; object-fit:cover" class="lazyload" alt="category"
+                                        <img class="lazyload category-img" alt="category"
                                             data-src="{{ asset('storage/' . $category->image) }}"
                                             src="{{ asset('storage/' . $category->image) }}">
                                     </a>
@@ -103,7 +109,7 @@
                                 @include('partials.product-card', ['products' => [$newArrival]])
                             @endforeach
                         </div>
-                        @if(count($productNewArrival) > 7)
+                        @if (count($productNewArrival) > 7)
                             <div class="sec-btn text-center">
                                 <button class="load-more offset-5" data-type="newArrivals" data-page="2">Load More</button>
                             </div>
@@ -116,9 +122,10 @@
                                 @include('partials.product-card', ['products' => [$bestSeller]])
                             @endforeach
                         </div>
-                        @if(count($productBestSeller) > 7)
+                        @if (count($productBestSeller) > 7)
                             <div class="sec-btn text-center">
-                                <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load More</button>
+                                <button class="load-more offset-5" data-type="bestSeller" data-page="2">Load
+                                    More</button>
                             </div>
                         @endif
                     </div>
@@ -129,7 +136,7 @@
                                 @include('partials.product-card', ['products' => [$onSale]])
                             @endforeach
                         </div>
-                        @if(count($productOnSale) > 7)
+                        @if (count($productOnSale) > 7)
                             <div class="sec-btn text-center">
                                 <button class="load-more offset-5" data-type="onSale" data-page="2">Load More</button>
                             </div>
@@ -600,41 +607,41 @@
     </section>
 @endsection
 @section('custom-js')
-<script>
-    $(document).ready(function() {
-        $(".load-more").click(function() {
-            let button = $(this);
-            let type = button.data("type");
-            let page = button.data("page");
+    <script>
+        $(document).ready(function() {
+            $(".load-more").click(function() {
+                let button = $(this);
+                let type = button.data("type");
+                let page = button.data("page");
 
-            $.ajax({
-                url: "{{ route('load.more.products') }}",
-                method: "GET",
-                data: {
-                    type: type,
-                    page: page
-                },
-                beforeSend: function() {
-                    button.text("Loading...");
-                },
-                success: function(response) {
-                    if (response.products) {
-                        $("#" + type + "-container").append(response.products);
-                        button.data("page", page + 1);
-                        button.text("Load More");
+                $.ajax({
+                    url: "{{ route('load.more.products') }}",
+                    method: "GET",
+                    data: {
+                        type: type,
+                        page: page
+                    },
+                    beforeSend: function() {
+                        button.text("Loading...");
+                    },
+                    success: function(response) {
+                        if (response.products) {
+                            $("#" + type + "-container").append(response.products);
+                            button.data("page", page + 1);
+                            button.text("Load More");
 
-                        if (!response.nextPage) {
-                            button.hide();
+                            if (!response.nextPage) {
+                                button.hide();
+                            }
                         }
+                    },
+                    error: function() {
+                        button.text("Load More");
+                        alert("Error loading more products.");
                     }
-                },
-                error: function() {
-                    button.text("Load More");
-                    alert("Error loading more products.");
-                }
+                });
             });
         });
-    });
-</script>
+    </script>
 
 @endsection
