@@ -521,7 +521,7 @@
             if (!JSON.parse(showPopup)) {
                 setTimeout(function () {
                     $(".auto-popup").modal("show");
-                }, 3000);
+                }, 1000);
             }
         }
         $(".btn-hide-popup").on("click", function () {
