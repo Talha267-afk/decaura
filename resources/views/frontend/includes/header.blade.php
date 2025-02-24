@@ -1,11 +1,10 @@
 @php
     $contactInfo = App\Models\Contact::first();
+    $saleBar = App\Models\SaleBar::first();
 @endphp
 
 <marquee scrollamount="10" class="py-2" style="font-size:18px;background-color: black;color: white " behavior=""
-    direction="">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate adipisci facere delectus eaque
-    quam optio magnam, iste distinctio consectetur tempore officia fugiat sint. Consequuntur autem sequi cupiditate
-    dignissimos ullam odit.</marquee>
+    direction="">{{$saleBar->title}}</marquee>
 {{-- <div class="tf-topbar bg-main">
     <div class="container">
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
