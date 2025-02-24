@@ -11,6 +11,9 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Size;
 
+use App\Models\Cart;
+
+
 
 
 class FrontendController extends Controller
@@ -18,6 +21,9 @@ class FrontendController extends Controller
     //view home page function
     public function home()
     {
+      
+        $category = Category::first();
+        $productCount = $category ? Product::where('category_id', $category->id)->count(): 0;
 
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
@@ -34,8 +40,8 @@ class FrontendController extends Controller
         $productOnSale = Product::whereHas('category', function ($query) {
             $query->where('on_sale', '1');
         })->with('category')->limit(8)->get();
-
-        return view('frontend.home', compact('sliders', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale'));
+      
+        return view('frontend.home', compact('sliders', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale','productCount'));
     }
 
 
@@ -46,9 +52,13 @@ class FrontendController extends Controller
     }
 
     public function shop(Request $request, $slug = null) {
+
             $category = Category::where('slug', $slug)->first();
             $productLists = $category ? Product::where('category_id', $category->id)->paginate(12) : Product::paginate(12);
-        return view('frontend.product.product', compact('productLists'));
+
+            $cart = auth()->check() ? Cart::where('user_id', auth()->id())->pluck('product_id')->toArray() : [];
+
+        return view('frontend.product.product', compact('productLists','cart'));
     }
 
 
@@ -59,6 +69,8 @@ class FrontendController extends Controller
         $sizes = Size::get();
             return view('frontend.product.product_details' , compact('productInfo' , 'sizes'));
         }
+
+      
 
 
     //function to load products on home page
@@ -90,5 +102,18 @@ class FrontendController extends Controller
         'nextPage' => $products->nextPageUrl()
     ]);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
