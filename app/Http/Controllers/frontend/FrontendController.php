@@ -18,25 +18,24 @@ class FrontendController extends Controller
     //view home page function
     public function home()
     {
-        $category = Category::first();
-        $productCount = $category ? Product::where('category_id', $category->id)->count(): 0;
+
         $sliders = Banner::get();
         $testimonials = Testimonial::get();
         $categories = Category::get();
 
         $productNewArrival = Product::whereHas('category', function ($query) {
-            $query->where('category', 'New Arrival');
+            $query->where('new_arrival', '1');
         })->with('category')->limit(8)->get();
 
         $productBestSeller = Product::whereHas('category', function ($query) {
-            $query->where('category', 'Best Seller');
+            $query->where('best_seller', '1');
         })->with('category')->limit(8)->get();
 
         $productOnSale = Product::whereHas('category', function ($query) {
-            $query->where('category', 'On Sale');
+            $query->where('on_sale', '1');
         })->with('category')->limit(8)->get();
 
-        return view('frontend.home', compact('sliders', 'testimonials', 'categories', 'productCount', 'productNewArrival', 'productBestSeller', 'productOnSale'));
+        return view('frontend.home', compact('sliders', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale'));
     }
 
 
@@ -70,19 +69,19 @@ class FrontendController extends Controller
 
     if ($type === 'newArrivals') {
         $products = Product::whereHas('category', function ($query) {
-            $query->where('category', 'New Arrival');
+            $query->where('new_arrival', '1');
         })->with('category')->paginate(8, ['*'], 'page', $page);
 
     } elseif ($type === 'bestSeller')
     {
         $products = Product::whereHas('category', function ($query) {
-            $query->where('category', 'Best Seller');
+            $query->where('best_seller', '1');
         })->with('category')->paginate(8, ['*'], 'page', $page);
 
     } else
     {
         $products = Product::whereHas('category', function ($query) {
-            $query->where('category', 'On Sale');
+            $query->where('on_sale', '1');
         })->with('category')->paginate(8, ['*'], 'page', $page);
     }
 

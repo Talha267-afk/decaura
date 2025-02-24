@@ -1,7 +1,12 @@
 @php
     $contactInfo = App\Models\Contact::first();
 @endphp
-<div class="tf-topbar bg-main">
+
+<marquee scrollamount="10" class="py-2" style="font-size:18px;background-color: black;color: white " behavior=""
+    direction="">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate adipisci facere delectus eaque
+    quam optio magnam, iste distinctio consectetur tempore officia fugiat sint. Consequuntur autem sequi cupiditate
+    dignissimos ullam odit.</marquee>
+{{-- <div class="tf-topbar bg-main">
     <div class="container">
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
             <ul class="topbar-left">
@@ -15,7 +20,7 @@
             </ul>
         </div>
     </div>
-</div>
+</div> --}}
 <!-- /Top Bar -->
 <!-- Header -->
 <header id="header" class="header-default">
@@ -31,12 +36,54 @@
                     <img src="{{ asset('frontend') }}/images/logo/logo.png" alt="logo" style="height: 50px">
                 </a>
             </div>
+
+            {{-- @php
+                $productNewArrival = App\Models\Category::whereHas('category', function ($query) {
+            $query->where('category', 'New Arrival');
+        })->with('category')->limit(8)->get();
+
+        $productBestSeller = App\Models\Product::whereHas('category', function ($query) {
+            $query->where('category', 'Best Seller');
+        })->with('category')->limit(8)->get();
+
+        $productOnSale = App\Models\Product::whereHas('category', function ($query) {
+            $query->where('category', 'On Sale');
+        })->with('category')->limit(8)->get();
+            @endphp --}}
+            @php
+                $newArrivals = App\Models\Product::where('new_arrival', 1)->get();
+                $bestSellers = App\Models\Product::where('best_seller', 1)->get();
+                $onSales = App\Models\Product::where('on_sale', 1)->get();
+            @endphp
             <div class="col-xl-6 d-none d-xl-block">
                 <nav class="box-navigation text-center">
                     <ul class="box-nav-ul d-flex align-items-center justify-content-center">
                         <li class="menu-item active">
                             <a href="{{ route('home') }}" class="item-link">Home</a>
                         </li>
+                        @if ($newArrivals->isNotEmpty())
+                <li class="menu-item">
+                    <a href="{{ route('product.shop', 'new-arrival') }}" class="item-link">
+                        New Arrival
+                    </a>
+                </li>
+            @endif
+
+            @if ($bestSellers->isNotEmpty())
+                <li class="menu-item">
+                    <a href="{{ route('product.shop', 'best-seller') }}" class="item-link">
+                        Best Seller
+                    </a>
+                </li>
+            @endif
+
+            @if ($onSales->isNotEmpty())
+                <li class="menu-item">
+                    <a href="{{ route('product.shop', 'on-sale') }}" class="item-link">
+                        On Sale
+                    </a>
+                </li>
+            @endif
                         @php
                             $categories = App\Models\Category::get();
                         @endphp

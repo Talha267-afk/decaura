@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->string('new_arrival')->nullable()->after('stars');
+            $table->string('best_seller')->nullable()->after('stars');
+            $table->string('on_sale')->nullable()->after('stars');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropColumn('new_arrival');
+            $table->dropColumn('best_seller');
+            $table->dropColumn('on_sale');
+        });
+    }
+};
