@@ -19,7 +19,7 @@
                                             {{ $slider->description ?? '' }}</div>
                                     </div>
                                     <div class="fade-item fade-item-3 box-btn-slider">
-                                        @if ($slider->text)
+                                        @if ($slider->text ?? '')
                                             <a href="{{ route('product.shop') }}" class="tf-btn btn-fill btn-white">
                                                 <span class="text">{{ $slider->text ?? '' }}</span>
                                                 <i class="icon icon-arrowUpRight"></i>

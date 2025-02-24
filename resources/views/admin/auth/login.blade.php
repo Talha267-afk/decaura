@@ -3,6 +3,7 @@
 
 
 <!-- Mirrored from coderthemes.com/zircos/layouts/vertical/page-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 23 Sep 2024 14:08:37 GMT -->
+
 <head>
     <meta charset="utf-8" />
     <title>Login</title>
@@ -10,7 +11,7 @@
     <meta content="Responsive bootstrap 4 admin template" name="description" />
     <meta content="Coderthemes" name="author" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-   @include('admin.includes.head')
+    @include('admin.includes.head')
 
 </head>
 
@@ -37,16 +38,26 @@
 
                                 <div class="form-group">
                                     <label>E-mail</label>
-                                    <input class="form-control" name="email" type="text" id="username"  placeholder="Enter Your E-mail">
+                                    <input class="form-control" name="email" type="text" id="username"
+                                        placeholder="Enter Your E-mail">
                                 </div>
 
                                 <div class="form-group pb-4">
-                                    <label>Password</label>
-                                    <input class="form-control" name="password" type="password"  id="password" placeholder="Enter Your Password">
+                                    <div class="form-group pb-4">
+                                        <label>Password</label>
+                                        <div class="input-group">
+                                            <input class="form-control" name="password" type="password" id="password" placeholder="Enter Your Password">
+                                            <span class="input-group-text bg-light " id="togglePassword" style="cursor: pointer;">
+                                                <i class="bi bi-eye-slash"></i>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
+
                                 <div class="form-group account-btn text-center ">
                                     <div class="col-12">
-                                        <button class="btn width-md  btn-secondary waves-effect waves-light" type="submit">Log In</button>
+                                        <button class="btn width-md  btn-secondary waves-effect waves-light"
+                                            type="submit">Log In</button>
                                     </div>
                                 </div>
                             </form>
@@ -64,15 +75,30 @@
     </div>
     <!-- end page -->
 
-     <script src="{{asset('admin')}}/assets/js/vendor.min.js"></script>
-     <script src="{{asset('admin')}}/assets/js/app.min.js"></script>
-     <script src="{{asset('admin')}}/assets/js/jquery.growl.js"></script>
-     <script src="{{asset('admin')}}/assets/js/ajax.js"></script>
+    <script src="{{ asset('admin') }}/assets/js/vendor.min.js"></script>
+    <script src="{{ asset('admin') }}/assets/js/app.min.js"></script>
+    <script src="{{ asset('admin') }}/assets/js/jquery.growl.js"></script>
+    <script src="{{ asset('admin') }}/assets/js/ajax.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
 
 
     <script>
+        document.getElementById("togglePassword").addEventListener("click", function() {
+            var passwordField = document.getElementById("password");
+            var icon = this.querySelector("i");
 
-                    $('#authLogin').on("submit", function(e) {
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            } else {
+                passwordField.type = "password";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            }
+        });
+
+        $('#authLogin').on("submit", function(e) {
             e.preventDefault();
             ajaxCall('{{ route('admin.login') }}', $(this).serialize(), function(response) {
                 if (response.success) {

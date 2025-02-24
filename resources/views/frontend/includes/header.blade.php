@@ -8,7 +8,7 @@
     color: #747474 !important;
 }
 </style>
-@if($saleBar->title)
+@if($saleBar->title ?? '')
 <marquee scrollamount="10" class="py-1" style="font-size:18px;background-color: black;color: white " behavior=""
     direction="">{{ $saleBar->title ?? ''}}</marquee>
     @else

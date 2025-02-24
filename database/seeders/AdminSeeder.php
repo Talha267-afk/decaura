@@ -17,7 +17,7 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         Admin::create([
-            'email' => 'admin@decoaura.com',
+            'email' => 'decoaura.pk@gmail.com',
             'password' => Hash::make('decoaura123')
         ]);
     }
