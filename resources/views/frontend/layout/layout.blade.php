@@ -16,6 +16,7 @@
 
 <body class="preload-wrapper popup-loader">
 
+    @include('frontend.includes.wp_button')
     <!-- Scroll Top -->
     @include('frontend.includes.scroll')
 

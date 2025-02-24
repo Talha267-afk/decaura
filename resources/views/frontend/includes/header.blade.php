@@ -2,9 +2,14 @@
     $contactInfo = App\Models\Contact::first();
     $saleBar = App\Models\SaleBar::first();
 @endphp
-
+<style>
+.menu-item .item-link:hover,
+.menu-item.active .item-link {
+    color: #747474 !important;
+}
+</style>
 <marquee scrollamount="10" class="py-2" style="font-size:18px;background-color: black;color: white " behavior=""
-    direction="">{{$saleBar->title}}</marquee>
+    direction="">{{ $saleBar->title }}</marquee>
 {{-- <div class="tf-topbar bg-main">
     <div class="container">
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
@@ -61,28 +66,28 @@
                             <a href="{{ route('home') }}" class="item-link">Home</a>
                         </li>
                         @if ($newArrivals->isNotEmpty())
-                <li class="menu-item">
-                    <a href="{{ route('product.shop', 'new-arrival') }}" class="item-link">
-                        New Arrival
-                    </a>
-                </li>
-            @endif
+                            <li class="menu-item">
+                                <a href="{{ route('product.shop', 'new-arrival') }}" class="item-link">
+                                    New Arrival
+                                </a>
+                            </li>
+                        @endif
 
-            @if ($bestSellers->isNotEmpty())
-                <li class="menu-item">
-                    <a href="{{ route('product.shop', 'best-seller') }}" class="item-link">
-                        Best Seller
-                    </a>
-                </li>
-            @endif
+                        @if ($bestSellers->isNotEmpty())
+                            <li class="menu-item">
+                                <a href="{{ route('product.shop', 'best-seller') }}" class="item-link">
+                                    Best Seller
+                                </a>
+                            </li>
+                        @endif
 
-            @if ($onSales->isNotEmpty())
-                <li class="menu-item">
-                    <a href="{{ route('product.shop', 'on-sale') }}" class="item-link">
-                        On Sale
-                    </a>
-                </li>
-            @endif
+                        @if ($onSales->isNotEmpty())
+                            <li class="menu-item">
+                                <a href="{{ route('product.shop', 'on-sale') }}" class="item-link">
+                                    On Sale
+                                </a>
+                            </li>
+                        @endif
                         @php
                             $categories = App\Models\Category::get();
                         @endphp
