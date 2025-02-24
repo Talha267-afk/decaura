@@ -15,6 +15,8 @@ use App\Http\Controllers\admin\ContactController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\SizeController;
 use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\frontend\AuthController as  FrontendAuthController;
+use App\Http\Controllers\frontend\WishlistController;
 use App\Http\Controllers\admin\SaleBarController;
 
 
@@ -27,11 +29,29 @@ Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
 Route::get('/load-more-products', [FrontendController::class, 'loadMoreProducts'])->name('load.more.products');
 
+Route::view('/login' ,'frontend.auth.login')->name('login');
+Route::view('/signup' , 'frontend.auth.signup')->name('signup');
+Route::view('/forgot-password' , 'frontend.auth.forgot')->name('forgot');
+Route::post('/register' , [FrontendAuthController::class , 'register'])->name('register');
+Route::post('/authenticate' , [FrontendAuthController::class , 'authenticate'])->name('authenticate');uri: 
+Route::get('/logout' , [FrontendAuthController::class , 'logout'])->name('logout');
+
+
 
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
     Route::get('/{slug?}', [FrontendController::class, 'shop'])->name('shop');
     Route::get('/details/{slug}', [FrontendController::class , 'details'])->name('details');
+
 });
+
+Route::get('/wishlist', [WishlistController::class, 'wishlist'])->name('wishlist');
+Route::post('/wishlist-post', [WishlistController::class, 'wishlistPost'])->name('wishlistPost');
+Route::post('/cart', [WishlistController::class, 'cart'])->name('cart');
+
+
+
+
+
 
 
 //Admin Routes

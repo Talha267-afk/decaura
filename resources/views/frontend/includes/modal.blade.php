@@ -39,10 +39,8 @@
                             <div>
                             </div>
                             <div>
-                                <div class="sib-form-block">
-                                    <button class=" btn-style-2 radius-12 w-100 justify-content-center" type="submit">
-                                        <span class="text text-btn-uppercase">SUBSCRIBE</span>
-                                    </button>
+                                <div class="sib-form-block">                                        <button class=" btn-style-2 radius-12 w-100 justify-content-center" type="submit">                                        <span class="text text-btn-uppercase">SUBSCRIBE</span>
+                                     </button>
                                 </div>
                             </div>
                         </form>
@@ -609,7 +607,7 @@
 <div class="modal fullRight fade modal-shopping-cart" id="shoppingCart">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="tf-minicart-recommendations">
+            {{-- <div class="tf-minicart-recommendations">
                 <h6 class="title">You May Also Like</h6>
                 <div class="wrap-recommendations">
                     <div class="list-cart">
@@ -713,13 +711,20 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> --}}
             <div class="d-flex flex-column flex-grow-1 h-100">
                 <div class="header">
                     <h5 class="title">Shopping Cart</h5>
                     <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
                 </div>
+                @php
+                $userId=Auth::id();
+               $CartItems = App\Models\Cart::where('user_id', $userId)
+               ->with('product')
+               ->get();
+           @endphp
                 <div class="wrap">
+                    @if($CartItems->isNotEmpty())
                     <div class="tf-mini-cart-threshold">
                         <div class="tf-progress-bar">
                             <div class="value" style="width: 0%;" data-progress="75">
@@ -730,123 +735,49 @@
                             Congratulations! You've got free shipping!
                         </div>
                     </div>
+                    @endif
                     <div class="tf-mini-cart-wrap">
                         <div class="tf-mini-cart-main">
                             <div class="tf-mini-cart-sroll">
                                 <div class="tf-mini-cart-items">
+                                    @if($CartItems->isNotEmpty())
+                                   
+                                    @foreach($CartItems as $item)                                 
                                     <div class="tf-mini-cart-item file-delete">
                                         <div class="tf-mini-cart-image">
                                             <img class="lazyload"
-                                                data-src="{{ asset('frontend') }}/images/products/womens/women-19.jpg"
-                                                src="{{ asset('frontend') }}/images/products/womens/women-19.jpg"
+                                                data-src="{{ asset('storage/'. $item->product->image_1) }}"
+                                                src="{{ asset('storage/'. $item->product->image_2) }}"
                                                 alt="">
                                         </div>
                                         <div class="tf-mini-cart-info flex-grow-1">
                                             <div
                                                 class="mb_12 d-flex align-items-center justify-content-between flex-wrap gap-12">
                                                 <div class="text-title"><a href="product-detail.html"
-                                                        class="link text-line-clamp-1">Contrasting sheepskin</a></div>
-                                                <div class="text-button tf-btn-remove remove">Remove</div>
+                                                        class="link text-line-clamp-1">{{ $item->product->name }}</a></div>
+                                                <div class="text-button tf-btn-remove remove cart-btn"
+                                                data-product-id="{{ $item->product->id }}">Remove</div>
                                             </div>
                                             <div
                                                 class="d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-secondary-2">XL/Blue</div>
-                                                <div class="text-button">1 X $60.00</div>
+                                                <div class="text-secondary-2">{{ $item->product->size }}</div>
+                                                <div class="text-button">PKR{{ $item->product->price }}</div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="tf-mini-cart-item file-delete">
-                                        <div class="tf-mini-cart-image">
-                                            <img class="lazyload"
-                                                data-src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                                src="{{ asset('frontend') }}/images/products/womens/women-1.jpg"
-                                                alt="">
-                                        </div>
-                                        <div class="tf-mini-cart-info flex-grow-1">
-                                            <div
-                                                class="mb_12 d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-title"><a href="product-detail.html"
-                                                        class="link text-line-clamp-1">Suede leggings</a></div>
-                                                <div class="text-button tf-btn-remove remove">Remove</div>
-                                            </div>
-                                            <div
-                                                class="d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-secondary-2">XL/Blue</div>
-                                                <div class="text-button">1 X $60.00</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tf-mini-cart-item file-delete">
-                                        <div class="tf-mini-cart-image">
-                                            <img class="lazyload"
-                                                data-src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                                src="{{ asset('frontend') }}/images/products/womens/women-2.jpg"
-                                                alt="">
-                                        </div>
-                                        <div class="tf-mini-cart-info flex-grow-1">
-                                            <div
-                                                class="mb_12 d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-title"><a href="product-detail.html"
-                                                        class="link text-line-clamp-1">Faux-leather trousers</a></div>
-                                                <div class="text-button tf-btn-remove remove">Remove</div>
-                                            </div>
-                                            <div
-                                                class="d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-secondary-2">XL/Blue</div>
-                                                <div class="text-button">1 X $60.00</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tf-mini-cart-item file-delete">
-                                        <div class="tf-mini-cart-image">
-                                            <img class="lazyload"
-                                                data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                                src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                                alt="">
-                                        </div>
-                                        <div class="tf-mini-cart-info flex-grow-1">
-                                            <div
-                                                class="mb_12 d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-title"><a href="product-detail.html"
-                                                        class="link text-line-clamp-1">Biker-style leggings</a></div>
-                                                <div class="text-button tf-btn-remove remove">Remove</div>
-                                            </div>
-                                            <div
-                                                class="d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-secondary-2">XL/Blue</div>
-                                                <div class="text-button">1 X $60.00</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tf-mini-cart-item file-delete">
-                                        <div class="tf-mini-cart-image">
-                                            <img class="lazyload"
-                                                data-src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
-                                                src="{{ asset('frontend') }}/images/products/womens/women-4.jpg"
-                                                alt="">
-                                        </div>
-                                        <div class="tf-mini-cart-info flex-grow-1">
-                                            <div
-                                                class="mb_12 d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-title"><a href="product-detail.html"
-                                                        class="link text-line-clamp-1">Jacquard fluid trousers</a>
-                                                </div>
-                                                <div class="text-button tf-btn-remove remove">Remove</div>
-                                            </div>
-                                            <div
-                                                class="d-flex align-items-center justify-content-between flex-wrap gap-12">
-                                                <div class="text-secondary-2">XL/Blue</div>
-                                                <div class="text-button">1 X $60.00</div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @endforeach
+                                    @else
+                                    <h5 class="d-flex justify-content-center">No Cart Added</h5>
+                                    @endif
+
+                                    
 
 
                                 </div>
                             </div>
                         </div>
                         <div class="tf-mini-cart-bottom">
-                            <div class="tf-mini-cart-tool">
+                            {{-- <div class="tf-mini-cart-tool">
                                 <div class="tf-mini-cart-tool-btn btn-add-note">
                                     <svg width="21" height="20" viewBox="0 0 21 20" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -909,7 +840,7 @@
                                     </svg>
                                     <div class="text-caption-1">Coupon</div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="tf-mini-cart-bottom-wrap">
                                 <div class="tf-cart-totals-discounts">
                                     <h5>Subtotal</h5>
