@@ -25,4 +25,9 @@ class Product extends Model
             ]
         ];
     }
+    public function isInWishlist()
+{
+    return Wishlist::where('user_id', auth()->id())->where('product_id', $this->id)->exists();
+}
+
 }

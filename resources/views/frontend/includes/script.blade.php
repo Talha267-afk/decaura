@@ -67,3 +67,67 @@
         }
     });
 </script>
+
+<script>
+    
+$(document).ready(function() {
+    $(".cart-btn").on("click", function() {
+        let button = $(this);
+        let productId = button.data("product-id");
+
+        $.ajax({
+            url: "{{ route('cart') }}",
+            type: "POST",
+            data: {
+                product_id: productId,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(response) {
+                if (response.success === 'true' ) {  
+                    $.growl.notice({ message: "Added to Cart!" }); 
+
+                } else if (response.success === 'false' ) {  
+                    $.growl.warning({ message: "Removed from Cart!" }); 
+
+                }
+            },
+            error: function() {
+                $.growl.error({ message: "Something went wrong!" });
+            }
+        });
+    });
+});
+
+
+
+$(document).ready(function() {
+    $(".wishlist-btn").on("click", function() {
+        let button = $(this);
+        let productId = button.data("product-id");
+
+        $.ajax({
+            url: "{{ route('wishlistPost') }}",
+            type: "POST",
+            data: {
+                product_id: productId,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(response) {
+                if (response.message === "Wishlist Added") {  
+                    button.addClass("selected");  
+                    $.growl.notice({ message: "Added to Wishlist!" }); 
+
+                } else if (response.message === "Wishlist Removed") {  
+                    button.removeClass("selected");  
+                    $.growl.warning({ message: "Removed from Wishlist!" }); 
+
+                }
+            },
+            error: function() {
+                $.growl.error({ message: "Something went wrong!" });
+            }
+        });
+    });
+});
+
+</script>

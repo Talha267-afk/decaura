@@ -39,8 +39,7 @@
                         </li>
                         @php
                             $categories = App\Models\Category::get();
-                        @endphp
-                        <li class="menu-item">
+                        @endphp                        <li class="menu-item">
                             <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
                             <div class="sub-menu">
                                 <div class="container">
@@ -100,16 +99,18 @@
                         </a>
                         <div class="dropdown-account dropdown-login">
                             <div class="sub-top">
-                                <a href="login.html" class="tf-btn btn-reset">Login</a>
+                                @if(Auth::user())
+                                <a href="{{route('logout')}}" class="tf-btn btn-reset">Logout</a>
+                                @else
+                                <a href="{{route('login')}}" class="tf-btn btn-reset">Login</a>
+                                @endif
                                 <p class="text-center text-secondary-2">Don’t have an account? <a
-                                        href="register.html">Register</a></p>
+                                        href="{{ route('register') }}">Register</a></p>
                             </div>
-                            <div class="sub-bot">
-                                <span class="body-text-">Support</span>
-                            </div>
+                            
                         </div>
                     </li>
-                    <li class="nav-wishlist"><a href="wish-list.html" class="nav-icon-item">
+                    <li class="nav-wishlist"><a href="{{ route('wishlist') }}" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -119,6 +120,12 @@
                             </svg>
                         </a>
                     </li>
+                    @php
+                    $user=Auth::id();
+                    $count=App\Models\Cart::where('user_id',$user)->count();
+
+    
+                    @endphp
                     <li class="nav-cart"><a href="#shoppingCart" data-bs-toggle="modal" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +134,7 @@
                                     stroke="#181818" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" />
                             </svg>
-                            <span class="count-box">1</span></a>
+                            <span class="count-box">{{ $count }}</span></a>
                     </li>
                 </ul>
             </div>
