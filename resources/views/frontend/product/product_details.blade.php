@@ -21,7 +21,7 @@
                     <i class="icon icon-arrRight"></i>
                     <a href="#" class="text text-caption-1">Women</a>
                     <i class="icon icon-arrRight"></i>
-                    <span class="text text-caption-1">{{$productInfo->name}}</span>
+                    <span class="text text-caption-1">{{$productInfo->name ?? ''}}</span>
                 </div>
             </div>
         </div>
@@ -53,7 +53,6 @@
     <!-- /tf-add-cart-success -->
 
 
-
     <!-- Product_Main -->
     <section class="flat-spacing">
         <div class="tf-main-product section-image-zoom">
@@ -69,16 +68,16 @@
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_1)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_1)}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_1 ?? '')}}"
+                                                    src="{{ asset('storage/' . $productInfo->image_1 ?? '')}}"
                                                     alt="">
                                             </div>
                                         </div>
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src=" {{ asset('storage/' . $productInfo->image_2)}} "
-                                                    src="{{ asset('storage/' . $productInfo->image_2)}}"
+                                                    data-src=" {{ asset('storage/' . $productInfo->image_2 ?? '')}} "
+                                                    src="{{ asset('storage/' . $productInfo->image_2 ?? '')}}"
                                                     alt="">
                                             </div>
                                         </div>

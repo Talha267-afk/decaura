@@ -1,7 +1,7 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
-    
+
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
@@ -19,7 +19,7 @@
                                             {{ $slider->description ?? '' }}</div>
                                     </div>
                                     <div class="fade-item fade-item-3 box-btn-slider">
-                                        @if ($slider)
+                                        @if ($slider->text)
                                             <a href="{{ route('product.shop') }}" class="tf-btn btn-fill btn-white">
                                                 <span class="text">{{ $slider->text ?? '' }}</span>
                                                 <i class="icon icon-arrowUpRight"></i>

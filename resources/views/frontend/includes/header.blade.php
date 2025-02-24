@@ -8,8 +8,11 @@
     color: #747474 !important;
 }
 </style>
-<marquee scrollamount="10" class="py-2" style="font-size:18px;background-color: black;color: white " behavior=""
-    direction="">{{ $saleBar->title }}</marquee>
+@if($saleBar->title)
+<marquee scrollamount="10" class="py-1" style="font-size:18px;background-color: black;color: white " behavior=""
+    direction="">{{ $saleBar->title ?? ''}}</marquee>
+    @else
+    @endif
 {{-- <div class="tf-topbar bg-main">
     <div class="container">
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
@@ -158,7 +161,7 @@
                                 <p class="text-center text-secondary-2">Don’t have an account? <a
                                         href="{{ route('register') }}">Register</a></p>
                             </div>
-                            
+
                         </div>
                     </li>
                     <li class="nav-wishlist"><a href="{{ route('wishlist') }}" class="nav-icon-item">
@@ -175,7 +178,7 @@
                     $user=Auth::id();
                     $count=App\Models\Cart::where('user_id',$user)->count();
 
-    
+
                     @endphp
                     <li class="nav-cart"><a href="#shoppingCart" data-bs-toggle="modal" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"

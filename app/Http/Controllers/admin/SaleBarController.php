@@ -16,7 +16,7 @@ class SaleBarController extends Controller
     public function store(Request $request){
         try{
             $request->validate([
-                'title' => 'required',
+                'title' => 'nullable',
             ]);
 
             $contactInfo = SaleBar::first();

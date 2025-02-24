@@ -30,7 +30,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Title</label>
-                                            <input value="{{$saleBar->title}}"  name="title" type="text" class="form-control"
+                                            <input value="{{$saleBar->title ?? ''}}"  name="title" type="text" class="form-control"
                                                 placeholder="Enter Sale Bar Title">
                                         </div>
                                     </div>
