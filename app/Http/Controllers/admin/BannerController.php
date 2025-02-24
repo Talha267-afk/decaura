@@ -33,9 +33,9 @@ class BannerController extends Controller
     public function store(Request $request){
         try{
             $request->validate([
-                'title'=>'required',
-                'description'=>'required',
-                'text'=>'required',
+                'title'=>'nullable',
+                'description'=>'nullable',
+                'text'=>'nullable',
                 'image'=>'required|dimensions:width=1920,height=803',
             ],[
                 'image.dimensions' => 'The banner image must be 1920x803 pixels'

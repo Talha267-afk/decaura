@@ -1,12 +1,11 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
-<a class="whatsapp-icon"
-   href="https://wa.me/923128810884?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
-   target="_blank">
-   <i class="fa-brands fa-whatsapp"></i>
-</a>
-
+    <a class="whatsapp-icon"
+        href="https://wa.me/923128810884?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+        target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
@@ -24,9 +23,12 @@
                                             {{ $slider->description ?? '' }}</div>
                                     </div>
                                     <div class="fade-item fade-item-3 box-btn-slider">
-                                        <a href="{{ route('product.shop') }}" class="tf-btn btn-fill btn-white"><span
-                                                class="text">{{ $slider->text ?? '' }}</span><i
-                                                class="icon icon-arrowUpRight"></i></a>
+                                        @if ($slider)
+                                            <a href="{{ route('product.shop') }}" class="tf-btn btn-fill btn-white">
+                                                <span class="text">{{ $slider->text ?? '' }}</span>
+                                                <i class="icon icon-arrowUpRight"></i>
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -59,8 +61,8 @@
                             <div class="swiper-slide">
                                 <div class="collection-circle hover-img">
                                     <a href="{{ route('product.shop', $category->slug) }}" class="img-style">
-                                        <img class="lazyload category-img" alt="category"
-                                            data-src="{{ asset('storage/' . $category->image) }}"
+                                        <img style="height:240px; object-fit: cover" class="lazyload category-img"
+                                            alt="category" data-src="{{ asset('storage/' . $category->image) }}"
                                             src="{{ asset('storage/' . $category->image) }}">
                                     </a>
                                     <div class="collection-content text-center">
@@ -70,7 +72,13 @@
                                                 <i class="icon icon-arrowUpRight"></i>
                                             </a>
                                         </div>
-                                        <div class="count text-secondary">{{ $productCount }}</div>
+                                        @php
+                                            $productCount = App\Models\Product::where(
+                                                'category_id',
+                                                $category->id,
+                                            )->count();
+                                        @endphp
+                                        <div class="count text-secondary">{{ $productCount ?? '' }}</div>
                                     </div>
                                 </div>
                             </div>

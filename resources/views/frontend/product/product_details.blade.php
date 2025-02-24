@@ -172,7 +172,7 @@
                             <div class="tf-product-info-list other-image-zoom">
                                 <div class="tf-product-info-heading">
                                     <div class="tf-product-info-name">
-                                        <div class="text text-btn-uppercase">Clothing</div>
+                                        <div class="text text-btn-uppercase">{{$productInfo->category->category ?? ''}}</div>
                                         <h3 class="name">{{$productInfo->name ?? ''}}</h3>
                                         <div class="sub">
                                             <div class="tf-product-info-rate">
@@ -212,7 +212,6 @@
                                         </div>
 
                                         </div>
-                                        <p>{{$productInfo->description}}.</p>
                                         <div class="tf-product-info-liveview">
                                             <i class="icon icon-eye"></i>
                                             <p class="text-caption-1"><span class="liveview-count">28</span> people are
@@ -433,21 +432,16 @@
                 <div class="col-12">
                     <div class="widget-tabs style-1">
                         <ul class="widget-menu-tab">
-                            <li class="item-title active">
+                            <li class="item-title ">
                                 <span class="inner">Description</span>
                             </li>
-                            <li class="item-title">
+                            <li class="item-title active">
                                 <span class="inner">Customer Reviews</span>
                             </li>
-                            <li class="item-title">
-                                <span class="inner">Shipping & Returns</span>
-                            </li>
-                            <li class="item-title">
-                                <span class="inner">Return Policies</span>
-                            </li>
+
                         </ul>
                         <div class="widget-content-tab">
-                            <div class="widget-content-inner active">
+                            <div class="widget-content-inner ">
                                 <div class="tab-description">
                                     <div class="right">
                                         <div class="letter-1 text-btn-uppercase mb_12">{{$productInfo->name}}</div>
@@ -457,7 +451,7 @@
 
                                 </div>
                             </div>
-                            <div class="widget-content-inner">
+                            <div class="widget-content-inner active">
                                 <div class="tab-reviews write-cancel-review-wrap">
                                     <div class="tab-reviews-heading">
                                         <div class="top">
@@ -666,81 +660,7 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="widget-content-inner">
-                                <div class="tab-shipping">
-                                    <div class="w-100">
-                                        <div class="text-btn-uppercase mb_12">We've got your back</div>
-                                        <p class="mb_12">One delivery fee to most locations (check our Orders & Delivery
-                                            page)</p>
-                                        <p class="">Free returns within 14 days (excludes final sale and
-                                            made-to-order items, face masks and certain products containing hazardous or
-                                            flammable materials, such as fragrances and aerosols)</p>
-                                    </div>
-                                    <div class="w-100">
-                                        <div class="text-btn-uppercase mb_12">Import duties information</div>
-                                        <p>Let us handle the legwork. Delivery duties are included in the item price when
-                                            shipping to all EU countries (excluding the Canary Islands), plus The United
-                                            Kingdom, USA, Canada, China Mainland, Australia, New Zealand, Puerto Rico,
-                                            Switzerland, Singapore, Republic Of Korea, Kuwait, Mexico, Qatar, India, Norway,
-                                            Saudi Arabia, Taiwan Region, Thailand, U.A.E., Japan, Brazil, Isle of Man, San
-                                            Marino, Colombia, Chile, Argentina, Egypt, Lebanon, Hong Kong SAR, Bahrain and
-                                            Turkey. All import duties are included in your order – the price you see is the
-                                            price you pay.</p>
-                                    </div>
-                                    <div class="w-100">
-                                        <div class="text-btn-uppercase mb_12">Estimated delivery</div>
-                                        <p class="mb_6 font-2">Express: May 10 - May 17</p>
-                                        <p class="font-2">Sending from USA</p>
-                                    </div>
-                                    <div class="w-100">
-                                        <div class="text-btn-uppercase mb_12">Need more information?</div>
-                                        <div>
-                                            <a href="#"
-                                                class="link text-secondary text-decoration-underline mb_6 font-2">Orders &
-                                                delivery</a>
-                                        </div>
-                                        <div>
-                                            <a href="#"
-                                                class="link text-secondary text-decoration-underline mb_6 font-2">Returns &
-                                                refunds</a>
-                                        </div>
-                                        <div>
-                                            <a href="#"
-                                                class="link text-secondary text-decoration-underline font-2">Duties &
-                                                taxes</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="widget-content-inner">
-                                <div class="tab-policies">
-                                    <div class="text-btn-uppercase mb_12">Return Policies</div>
-                                    <p class="mb_12 text-secondary">At Modave, we stand behind the quality of our products.
-                                        If you're not completely satisfied with your purchase, we offer hassle-free returns
-                                        within 30 days of delivery.</p>
-                                    <div class="text-btn-uppercase mb_12">Easy Exchanges or Refunds</div>
-                                    <ul class="list-text type-disc mb_12 gap-6">
-                                        <li class="text-secondary font-2">Exchange your item for a different size, color,
-                                            or style, or receive a full refund.</li>
-                                        <li class="text-secondary font-2">All returned items must be unworn, in their
-                                            original packaging, and with tags attached.</li>
-                                    </ul>
-                                    <div class="text-btn-uppercase mb_12">Simple Process</div>
-                                    <ul class="list-text type-number">
-                                        <li class="text-secondary font-2">Initiate your return online or contact our
-                                            customer service team for assistance.</li>
-                                        <li class="text-secondary font-2">Pack your item securely and include the original
-                                            packing slip.</li>
-                                        <li class="text-secondary font-2">Ship your return back to us using our prepaid
-                                            shipping label.</li>
-                                        <li class="text-secondary font-2">Once received, your refund will be processed
-                                            promptly.</li>
-                                    </ul>
-                                    <p class="text-secondary font-2">For any questions or concerns regarding returns, don't
-                                        hesitate to reach out to our dedicated customer service team. Your satisfaction is
-                                        our priority.</p>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>

@@ -74,6 +74,7 @@
                                         <option>Instock</option>
                                         <option>Outstock</option>
                                     </select>
+
                                     <label>Size</label>
                                     <select name="size" class="form-control select2 mb-3">
                                         <option selected>Select Size</option>
@@ -82,12 +83,14 @@
                                         <option >{{ $size->size }}</option>
                                         @endforeach
                                     </select>
+
                                     <div class="form-group">
                                         <label>Price</label>
                                         <div>
                                             <input value="{{$editProduct->price}}" name="price" type="text" class="form-control" placeholder="Enter Product Price" />
                                         </div>
                                     </div>
+
                                     <div class="form-group">
                                         <label>Review Stars</label>
                                         <div>
@@ -95,18 +98,59 @@
                                                 max="5" placeholder="Enter Review Stars" />
                                         </div>
                                     </div>
+
                                     <div class="form-group">
                                         <label>Image 3</label>
                                         <div>
                                             <input value="{{$editProduct->image_3}}" name="image_3" type="file" class="form-control" />
                                         </div>
                                     </div>
+
                                     <div class="form-group">
                                         <label>Image 4</label>
                                         <div>
                                             <input value="{{$editProduct->image_4}}" name="image_4" type="file" class="form-control" />
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <!-- end row -->
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <label>New Arrival</label>
+                                    <select value="{{$editProduct->new_arrival}}" name="new_arrival" class="form-control select2 mb-3">
+                                        @if($editProduct->new_arrival == 1)
+                                        <option value="1" selected>Yes</option>
+                                        @elseif ($editProduct->new_arrival == 0)
+                                        <option value="0" selected>No</option>
+                                        @endif
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Best Seller</label>
+                                    <select value="{{$editProduct->best_seller}}" name="best_seller" class="form-control select2 mb-3">
+                                            @if($editProduct->best_seller == 1)
+                                            <option value="1" selected>Yes</option>
+                                            @elseif ($editProduct->best_seller == 0)
+                                            <option value="0" selected>No</option>
+                                            @endif
+                                            <option value="1">Yes</option>
+                                            <option value="0">No</option>
+                                        </select>
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>On Sale</label>
+                                    <select value="{{$editProduct->on_sale}}" name="on_sale" class="form-control select2 mb-3">
+                                        @if($editProduct->on_sale == 1)
+                                        <option value="1" selected>Yes</option>
+                                        @elseif ($editProduct->on_sale == 0)
+                                        <option value="0" selected>No</option>
+                                        @endif
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="form-group">
@@ -117,7 +161,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- end row -->
                         </div>
                         <div>
                             <button type="submit" class="btn btn-secondary waves-effect waves-light float-right">
@@ -144,9 +187,12 @@
             e.preventDefault();
             const formData = new FormData($(this)[0]);
             ajaxCall('{{ route('admin.product.update' , $editProduct->id) }}', formData, function(response) {
+                // if (response.success) {
+                //     redirectTo('{{ route('admin.product.list') }}');
+                // }
                 if (response.success) {
-                    redirectTo('{{ route('admin.product.list') }}');
-                }
+                        location.reload();
+                    }
             }, $(this).find('button[type="submit"]'));
         });
     </script>
