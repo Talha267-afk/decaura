@@ -1,6 +1,7 @@
 @extends('frontend.layout.layout')
 @section('title', 'Shop')
 @section('body')
+
 <style>
     .wishlist-btn .icon-heart {
     color: white;

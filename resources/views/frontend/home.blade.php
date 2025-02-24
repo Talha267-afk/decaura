@@ -1,11 +1,7 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
-    <a class="whatsapp-icon"
-        href="https://wa.me/923128810884?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
-        target="_blank">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
