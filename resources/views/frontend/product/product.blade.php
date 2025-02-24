@@ -9,17 +9,12 @@
 }
 
 .wishlist-btn.selected .icon-heart {
-    color: red; 
+    color: red;
 }
 
-    
+
 </style>
 
-<a class="whatsapp-icon"
-   href="https://wa.me/923128810884?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
-   target="_blank">
-   <i class="fa-brands fa-whatsapp"></i>
-</a>
 
 
 
@@ -163,27 +158,27 @@
                                         alt="image-product">
                                 </a>
                                 <div class="list-product-btn">
-                                    
-                                   
-                                  
-                                    <a href="javascript:void(0);" 
-   class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}" 
+
+
+
+                                    <a href="javascript:void(0);"
+   class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
    data-product-id="{{ $productList->id }}">
     <span class="icon icon-heart"></span>
     <span class="tooltip">Wishlist</span>
 </a>
 
-                                  
+
                                 </div>
 
-                               
+
                             <div class="list-btn-main cart-btn" data-product-id="{{ $productList->id }}">
                                 <a href="javascript:void(0);" class="btn-main-product toggle-cart">
                                     {{ in_array($productList->id, $cart) ? 'Remove from Cart' : 'Add to Cart' }}
                                 </a>
                             </div>
                             </div>
-                           
+
                             <div class="card-product-info">
                                 <a href="{{ route('product.details', $productList->slug) }}" class="title link">{{$productList->name}}</a>
                                 <div class="tf-product-info-desc">
@@ -377,5 +372,5 @@
 @section('custom-js')
     <script type="text/javascript" src="{{ 'frontend' }}/js/shop.js"></script>
     <script type="text/javascript" src="{{ 'frontend' }}/js/nouislider.min.js"></script>
-   
+
 @endsection
