@@ -57,8 +57,15 @@
                         <i class=" mdi mdi-newspaper"></i>
                         <span> Subscriptions </span>
                     </a>
-
                 </li>
+
+                <li>
+                    <a href="{{route('admin.saleBar.add')}}" class="waves-effect waves-light">
+                        <i class=" mdi mdi-sale"></i>
+                        <span> Sale Bar </span>
+                    </a>
+                </li>
+
                 <li>
                     <a href="{{route('admin.userMessage.list')}}" class="waves-effect waves-light">
                         <i class=" mdi mdi-message-processing-outline"></i>

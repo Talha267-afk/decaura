@@ -17,9 +17,7 @@ use App\Http\Controllers\admin\SizeController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\frontend\AuthController as  FrontendAuthController;
 use App\Http\Controllers\frontend\WishlistController;
-
-
-
+use App\Http\Controllers\admin\SaleBarController;
 
 
 
@@ -129,6 +127,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
             Route::delete('/delete/{id}', [ProductController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'sale-bar', 'as' => 'saleBar.'], function () {
+            Route::get('/add', [SaleBarController::class, 'add'])->name('add');
+            Route::post('/store', [SaleBarController::class , 'store'])->name('store');
         });
 
     });

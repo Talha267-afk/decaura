@@ -49,6 +49,9 @@ class ProductController extends Controller
             'sale' => 'nullable|numeric',
             'days' => 'required',
             'stars' => 'required',
+            'new_arrival' => 'nullable',
+            'best_seller' => 'nullable',
+            'on_sale' => 'nullable',
             'image_1' => 'required',
             'image_2' => 'required',
             'description' => 'required',
@@ -76,6 +79,9 @@ class ProductController extends Controller
             'price',
             'days',
             'stars',
+            'new_arrival',
+            'on_sale',
+            'best_seller',
             'description'
         ]), [
             'new_price' => $finalPrice,
@@ -98,6 +104,7 @@ class ProductController extends Controller
     //update function of category
     public function update($id, Request $request)
     {
+        // dd($request->all());
         try{
             $editProduct = Product::findOrFail($id);
 
@@ -110,6 +117,9 @@ class ProductController extends Controller
                 'price' => 'required|numeric|min:0',
                 'days' => 'required',
                 'stars' => 'required',
+                'new_arrival' => 'nullable',
+                'best_seller' => 'nullable',
+                'on_sale' => 'nullable',
                 'description' => 'required',
 
             ]);
@@ -143,6 +153,9 @@ class ProductController extends Controller
                 'price',
                 'days',
                 'stars',
+                'new_arrival',
+                'best_seller',
+                'on_sale',
                 'description'
             ]), [
                 'new_price' => $finalPrice,
