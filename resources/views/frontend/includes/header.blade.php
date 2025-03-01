@@ -12,11 +12,12 @@
         font-size:18px;
         color: #FFFFFF;
         background-color: #181818;
+        word-spacing: 3px;
+        letter-spacing: 1px;
     }
 </style>
 @if ($saleBar->title ?? '')
-    <marquee scrollamount="10" class="py-1 text-uppercase sale-bar"  behavior=""
-        direction="">{{ $saleBar->title ?? '' }}</marquee>
+    <marquee scrollamount="10" class="py-1 text-uppercase sale-bar">{{ $saleBar->title ?? '' }}</marquee>
 @else
 @endif
 {{-- <div class="tf-topbar bg-main">
