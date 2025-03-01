@@ -249,10 +249,18 @@
                                     </div>
                                     <div>
                                         <div class="tf-product-info-by-btn mb_10">
-                                            <a href="#shoppingCart" data-bs-toggle="modal"
+                                            @if($productInfo->availaiblity == 'Instock')
+                                            <a href="" data-bs-toggle="modal"
                                                 class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Add
                                                     to cart -&nbsp;</span><span
                                                     class="tf-qty-price total-price">$79.99</span></a>
+                                                    @elseif ($productInfo->availaiblity == 'Outstock')
+                                                    <a href="#shoppingCart" data-bs-toggle="modal"
+                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
+                                                    of Stock</span></a>
+                                                    @endif
+
+
                                             <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
                                                 class="box-icon hover-tooltip compare btn-icon-action">
                                                 <span class="icon icon-gitDiff"></span>
@@ -264,7 +272,11 @@
                                                 <span class="tooltip text-caption-2">Wishlist</span>
                                             </a>
                                         </div>
+                                        @if($productInfo->availaiblity == 'Instock')
                                         <a href="#" class="btn-style-3 text-btn-uppercase">Buy it now</a>
+
+                                                    @else
+                                                    @endif
                                     </div>
                                     <div class="tf-product-info-help">
                                         <div class="tf-product-info-extra-link">

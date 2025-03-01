@@ -3,16 +3,22 @@
     $saleBar = App\Models\SaleBar::first();
 @endphp
 <style>
-.menu-item .item-link:hover,
-.menu-item.active .item-link {
-    color: #747474 !important;
-}
+    .menu-item .item-link:hover,
+    .menu-item.active .item-link {
+        color: #747474 !important;
+    }
+    .sale-bar{
+        font-weight:600;
+        font-size:18px;
+        color: #FFFFFF;
+        background-color: #181818;
+    }
 </style>
-@if($saleBar->title ?? '')
-<marquee scrollamount="10" class="py-1" style="font-size:18px;background-color: black;color: white " behavior=""
-    direction="">{{ $saleBar->title ?? ''}}</marquee>
-    @else
-    @endif
+@if ($saleBar->title ?? '')
+    <marquee scrollamount="10" class="py-1 text-uppercase sale-bar"  behavior=""
+        direction="">{{ $saleBar->title ?? '' }}</marquee>
+@else
+@endif
 {{-- <div class="tf-topbar bg-main">
     <div class="container">
         <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
@@ -93,7 +99,7 @@
                         @endif
                         @php
                             $categories = App\Models\Category::get();
-                        @endphp                        <li class="menu-item">
+                        @endphp <li class="menu-item">
                             <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
                             <div class="sub-menu">
                                 <div class="container">
@@ -153,10 +159,10 @@
                         </a>
                         <div class="dropdown-account dropdown-login">
                             <div class="sub-top">
-                                @if(Auth::user())
-                                <a href="{{route('logout')}}" class="tf-btn btn-reset">Logout</a>
+                                @if (Auth::user())
+                                    <a href="{{ route('logout') }}" class="tf-btn btn-reset">Logout</a>
                                 @else
-                                <a href="{{route('login')}}" class="tf-btn btn-reset">Login</a>
+                                    <a href="{{ route('login') }}" class="tf-btn btn-reset">Login</a>
                                 @endif
                                 <p class="text-center text-secondary-2">Don’t have an account? <a
                                         href="{{ route('register') }}">Register</a></p>
@@ -175,9 +181,8 @@
                         </a>
                     </li>
                     @php
-                    $user=Auth::id();
-                    $count=App\Models\Cart::where('user_id',$user)->count();
-
+                        $user = Auth::id();
+                        $count = App\Models\Cart::where('user_id', $user)->count();
 
                     @endphp
                     <li class="nav-cart"><a href="#shoppingCart" data-bs-toggle="modal" class="nav-icon-item">
