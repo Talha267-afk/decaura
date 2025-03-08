@@ -41,6 +41,8 @@
                         <li><a href="{{route('admin.category.list')}}">Categories</a></li>
                         <li><a href="{{route('admin.size.list')}}">Sizes</a></li>
                         <li><a href="{{route('admin.product.list')}}">Product</a></li>
+                        <li><a href="{{route('admin.product.reviewList')}}">Product Reviews</a></li>
+
 
                     </ul>
                 </li>
