@@ -42,7 +42,7 @@ Route::get('/logout' , [FrontendAuthController::class , 'logout'])->name('logout
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
     Route::get('/{slug?}', [FrontendController::class, 'shop'])->name('shop');
     Route::get('/details/{slug}', [FrontendController::class , 'details'])->name('details');
-    Route::post('/review',[CustomerReviewController::class , 'review'])->name('review');
+    Route::post('/review/{id}',[CustomerReviewController::class , 'review'])->name('review');
 
 });
 
