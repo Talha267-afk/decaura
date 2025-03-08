@@ -68,7 +68,7 @@ class FrontendController extends Controller
 
         $productInfo = Product::where('slug', $slug)->with('category')->first();
 
-        $productReviews = CustomerReview::where('product_id', $productInfo->id)->get();
+        $productReviews = CustomerReview::where(['product_id' => $productInfo->id , 'status' => 1])->get();
         $comments = $productReviews->count();
         $totalRatings = $comments;
         $averageRating = $totalRatings > 0 ? round($productReviews->avg('stars'), 1) : 0;
