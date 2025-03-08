@@ -12,7 +12,7 @@ use App\Models\Product;
 class CustomerReviewController extends Controller
 {
     //customer review post function
-    public function review(Request $request){
+    public function review(Request $request , $id){
 
         // dd($request->all());
         $validation = $request->validate([
@@ -24,7 +24,7 @@ class CustomerReviewController extends Controller
             'description' => 'required',
         ]);
 
-        $product = Product::first();
+        $product = Product::find($id);
 
         CustomerReview::create([
             'product_id' => $product->id,

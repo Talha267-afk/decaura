@@ -877,7 +877,7 @@
             const form = $(this);
             const submitButton = form.find('button[type="submit"]');
 
-            ajaxCall('{{ route('product.review') }}', form.serialize(), function(response) {
+            ajaxCall('{{ route('product.review' , $productInfo->id) }}', form.serialize(), function(response) {
                 if (response.success) {
                     form[0].reset();
                 }
