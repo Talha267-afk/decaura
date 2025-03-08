@@ -117,7 +117,7 @@
                                 <div class="col-md-4">
                                     <label>New Arrival</label>
                                     <select name="new_arrival" class="form-control select2 mb-3">
-                                        <option selected>Select</option>
+                                        <option disabled selected>Select</option>
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
@@ -125,7 +125,7 @@
                                 <div class="col-md-4">
                                     <label>Best Seller</label>
                                     <select name="best_seller" class="form-control select2 mb-3">
-                                        <option selected>Select</option>
+                                        <option disabled selected>Select</option>
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
@@ -133,7 +133,7 @@
                                 <div class="col-md-4">
                                     <label>On Sale</label>
                                     <select name="on_sale" class="form-control select2 mb-3">
-                                        <option selected>Select</option>
+                                        <option disabled selected>Select</option>
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
