@@ -17,11 +17,11 @@
         <div class="container">
             <div class="tf-breadcrumb-wrap">
                 <div class="tf-breadcrumb-list">
-                    <a href="{{route('home')}}" class="text text-caption-1">Home</a>
+                    <a href="{{ route('home') }}" class="text text-caption-1">Home</a>
                     <i class="icon icon-arrRight"></i>
                     <a href="#" class="text text-caption-1">Women</a>
                     <i class="icon icon-arrRight"></i>
-                    <span class="text text-caption-1">{{$productInfo->name ?? ''}}</span>
+                    <span class="text text-caption-1">{{ $productInfo->name ?? '' }}</span>
                 </div>
             </div>
         </div>
@@ -68,40 +68,40 @@
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_1 ?? '')}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_1 ?? '')}}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_1 ?? '') }}"
+                                                    src="{{ asset('storage/' . $productInfo->image_1 ?? '') }}"
                                                     alt="">
                                             </div>
                                         </div>
                                         <div class="swiper-slide stagger-item" data-color="gray">
                                             <div class="item">
                                                 <img class="lazyload"
-                                                    data-src=" {{ asset('storage/' . $productInfo->image_2 ?? '')}} "
-                                                    src="{{ asset('storage/' . $productInfo->image_2 ?? '')}}"
+                                                    data-src=" {{ asset('storage/' . $productInfo->image_2 ?? '') }} "
+                                                    src="{{ asset('storage/' . $productInfo->image_2 ?? '') }}"
                                                     alt="">
                                             </div>
                                         </div>
 
                                         @if ($productInfo->image_3)
-                                        <div class="swiper-slide stagger-item" data-color="gray">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                    alt="">
+                                            <div class="swiper-slide stagger-item" data-color="gray">
+                                                <div class="item">
+                                                    <img class="lazyload"
+                                                        data-src="{{ asset('storage/' . $productInfo->image_3) }}"
+                                                        src="{{ asset('storage/' . $productInfo->image_3) }}"
+                                                        alt="">
+                                                </div>
                                             </div>
-                                        </div>
                                         @else
                                         @endif
                                         @if ($productInfo->image_4)
-                                        <div class="swiper-slide stagger-item" data-color="gray">
-                                            <div class="item">
-                                                <img class="lazyload"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                    alt="">
+                                            <div class="swiper-slide stagger-item" data-color="gray">
+                                                <div class="item">
+                                                    <img class="lazyload"
+                                                        data-src="{{ asset('storage/' . $productInfo->image_4) }}"
+                                                        src="{{ asset('storage/' . $productInfo->image_4) }}"
+                                                        alt="">
+                                                </div>
                                             </div>
-                                        </div>
                                         @else
                                         @endif
                                     </div>
@@ -110,47 +110,39 @@
                                 <div dir="ltr" class="swiper tf-product-media-main" id="gallery-swiper-started">
                                     <div class="swiper-wrapper">
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('storage/' . $productInfo->image_1)}}"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
+                                            <a href="{{ asset('storage/' . $productInfo->image_1) }}" target="_blank"
+                                                class="item" data-pswp-width="600px" data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('storage/' . $productInfo->image_1)}}"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_1)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_1)}}"
-                                                    alt="">
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_1) }}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_1) }}"
+                                                    src="{{ asset('storage/' . $productInfo->image_1) }}" alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('storage/' . $productInfo->image_2)}}"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
+                                            <a href="{{ asset('storage/' . $productInfo->image_2) }}" target="_blank"
+                                                class="item" data-pswp-width="600px" data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('storage/' . $productInfo->image_2)}}"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_2)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_2)}}"
-                                                    alt="">
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_2) }}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_2) }}"
+                                                    src="{{ asset('storage/' . $productInfo->image_2) }}" alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
+                                            <a href="{{ asset('storage/' . $productInfo->image_3) }}" target="_blank"
+                                                class="item" data-pswp-width="600px" data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_3)}}"
-                                                    alt="">
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_3) }}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_3) }}"
+                                                    src="{{ asset('storage/' . $productInfo->image_3) }}" alt="">
                                             </a>
                                         </div>
                                         <div class="swiper-slide" data-color="gray">
-                                            <a href="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                target="_blank" class="item" data-pswp-width="600px"
-                                                data-pswp-height="800px">
+                                            <a href="{{ asset('storage/' . $productInfo->image_4) }}" target="_blank"
+                                                class="item" data-pswp-width="600px" data-pswp-height="800px">
                                                 <img class="tf-image-zoom lazyload"
-                                                    data-zoom="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                    data-src="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                    src="{{ asset('storage/' . $productInfo->image_4)}}"
-                                                    alt="">
+                                                    data-zoom="{{ asset('storage/' . $productInfo->image_4) }}"
+                                                    data-src="{{ asset('storage/' . $productInfo->image_4) }}"
+                                                    src="{{ asset('storage/' . $productInfo->image_4) }}" alt="">
                                             </a>
                                         </div>
                                     </div>
@@ -166,19 +158,21 @@
                             <div class="tf-product-info-list other-image-zoom">
                                 <div class="tf-product-info-heading">
                                     <div class="tf-product-info-name">
-                                        <div class="text text-btn-uppercase">{{$productInfo->category->category ?? ''}}</div>
-                                        <h3 class="name">{{$productInfo->name ?? ''}}</h3>
+                                        <div class="text text-btn-uppercase">{{ $productInfo->category->category ?? '' }}
+                                        </div>
+                                        <h3 class="name">{{ $productInfo->name ?? '' }}</h3>
                                         <div class="sub">
                                             <div class="tf-product-info-rate">
                                                 @for ($i = 1; $i <= floor($productInfo->stars); $i++)
-                                                <img src="{{ asset('frontend') }}/images/stars/star.png" style="height: 35px"
-                                                    class="img-fluid">
-                                            @endfor
+                                                    <img src="{{ asset('frontend') }}/images/stars/star.png"
+                                                        style="height: 35px" class="img-fluid">
+                                                @endfor
 
-                                            @if ($productInfo->stars - floor($productInfo->stars) == 0.5)
-                                                <img style="height: 35px"
-                                                    src="{{ asset('frontend') }}/images/stars/half-star.png" class="img-fluid">
-                                            @endif
+                                                @if ($productInfo->stars - floor($productInfo->stars) == 0.5)
+                                                    <img style="height: 35px"
+                                                        src="{{ asset('frontend') }}/images/stars/half-star.png"
+                                                        class="img-fluid">
+                                                @endif
                                                 <div class="text text-caption-1">(134 reviews)</div>
                                             </div>
                                             <div class="tf-product-info-sold">
@@ -190,20 +184,20 @@
                                     <div class="tf-product-info-desc">
                                         <div class="tf-product-info-price">
                                             @if ($productInfo->sale)
-                                            <h5 class="price-on-sale font-2">PKR {{$productInfo->new_price}}</h5>
+                                                <h5 class="price-on-sale font-2">PKR {{ $productInfo->new_price }}</h5>
                                             @else
-                                            <h5 class="price-on-sale font-2">PKR {{$productInfo->price}}</h5>
+                                                <h5 class="price-on-sale font-2">PKR {{ $productInfo->price }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                        <h5 class="compare-at-price font-2">PKR {{$productInfo->price}}</h5>
-                                        @else
-                                        @endif
-                                        <div class="badges-on-sale text-btn-uppercase">
-                                            @if ($productInfo->sale)
-                                            -{{$productInfo->sale}}%
+                                                <h5 class="compare-at-price font-2">PKR {{ $productInfo->price }}</h5>
                                             @else
                                             @endif
-                                        </div>
+                                            <div class="badges-on-sale text-btn-uppercase">
+                                                @if ($productInfo->sale)
+                                                    -{{ $productInfo->sale }}%
+                                                @else
+                                                @endif
+                                            </div>
 
                                         </div>
                                         <div class="tf-product-info-liveview">
@@ -218,7 +212,8 @@
                                     <div class="variant-picker-item">
                                         <div class="d-flex justify-content-between mb_12">
                                             <div class="variant-picker-label">
-                                                Size:<span class="text-title variant-picker-label-value">{{$productInfo->size}}</span>
+                                                Size:<span
+                                                    class="text-title variant-picker-label-value">{{ $productInfo->size }}</span>
                                             </div>
                                             <a href="#size-guide" data-bs-toggle="modal"
                                                 class="size-guide text-title link">Size Guide</a>
@@ -228,8 +223,10 @@
                                                 @php
                                                     $sizeId = 'size-' . $loop->index;
                                                 @endphp
-                                                <input type="radio" name="size1" id="{{ $sizeId }}" value="{{ $size->size }}">
-                                                <label class="style-text size-btn" for="{{ $sizeId }}" data-value="{{ $size->size }}"
+                                                <input type="radio" name="size1" id="{{ $sizeId }}"
+                                                    value="{{ $size->size }}">
+                                                <label class="style-text size-btn" for="{{ $sizeId }}"
+                                                    data-value="{{ $size->size }}"
                                                     data-price="{{ $productInfo->new_price }}">
                                                     <span class="text-title">{{ $size->size }}</span>
                                                 </label>
@@ -249,16 +246,16 @@
                                     </div>
                                     <div>
                                         <div class="tf-product-info-by-btn mb_10">
-                                            @if($productInfo->availaiblity == 'Instock')
-                                            <a href="" data-bs-toggle="modal"
-                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Add
-                                                    to cart -&nbsp;</span><span
-                                                    class="tf-qty-price total-price">$79.99</span></a>
-                                                    @elseif ($productInfo->availaiblity == 'Outstock')
-                                                    <a href="#shoppingCart" data-bs-toggle="modal"
-                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
-                                                    of Stock</span></a>
-                                                    @endif
+                                            @if ($productInfo->availaiblity == 'Instock')
+                                                <a href="" data-bs-toggle="modal"
+                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Add
+                                                        to cart -&nbsp;</span><span
+                                                        class="tf-qty-price total-price">$79.99</span></a>
+                                            @elseif ($productInfo->availaiblity == 'Outstock')
+                                                <a href="#shoppingCart" data-bs-toggle="modal"
+                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
+                                                        of Stock</span></a>
+                                            @endif
 
 
                                             <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
@@ -272,11 +269,10 @@
                                                 <span class="tooltip text-caption-2">Wishlist</span>
                                             </a>
                                         </div>
-                                        @if($productInfo->availaiblity == 'Instock')
-                                        <a href="#" class="btn-style-3 text-btn-uppercase">Buy it now</a>
-
-                                                    @else
-                                                    @endif
+                                        @if ($productInfo->availaiblity == 'Instock')
+                                            <a href="#" class="btn-style-3 text-btn-uppercase">Buy it now</a>
+                                        @else
+                                        @endif
                                     </div>
                                     <div class="tf-product-info-help">
                                         <div class="tf-product-info-extra-link">
@@ -304,7 +300,8 @@
                                             <div class="icon">
                                                 <i class="icon-timer"></i>
                                             </div>
-                                            <p class="text-caption-1">Estimated Delivery:&nbsp;&nbsp;<span>{{$productInfo->days}}
+                                            <p class="text-caption-1">Estimated
+                                                Delivery:&nbsp;&nbsp;<span>{{ $productInfo->days }}
                                                     days</p>
                                         </div>
                                         <div class="tf-product-info-return">
@@ -350,11 +347,13 @@
                                         </li>
                                         <li>
                                             <p class="text-caption-1">Available:</p>
-                                            <p class="text-caption-1 text-1">{{$productInfo->availaiblity}}</p>
+                                            <p class="text-caption-1 text-1">{{ $productInfo->availaiblity }}</p>
                                         </li>
                                         <li>
                                             <p class="text-caption-1">Category:</p>
-                                            <p class="text-caption-1"><a href="{{route('product.shop' , $productInfo->category->slug)}}" class="text-1 link">{{$productInfo->category->category}}</a>
+                                            <p class="text-caption-1"><a
+                                                    href="{{ route('product.shop', $productInfo->category->slug) }}"
+                                                    class="text-1 link">{{ $productInfo->category->category }}</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -450,8 +449,8 @@
                             <div class="widget-content-inner ">
                                 <div class="tab-description">
                                     <div class="right">
-                                        <div class="letter-1 text-btn-uppercase mb_12">{{$productInfo->name}}</div>
-                                        <p class="mb_12 text-secondary">{{$productInfo->description}}.</p>
+                                        <div class="letter-1 text-btn-uppercase mb_12">{{ $productInfo->name }}</div>
+                                        <p class="mb_12 text-secondary">{{ $productInfo->description }}.</p>
 
                                     </div>
 
@@ -462,59 +461,28 @@
                                     <div class="tab-reviews-heading">
                                         <div class="top">
                                             <div class="text-center">
-                                                <div class="number title-display">4.9</div>
+                                                <div class="number title-display">{{ number_format($averageRating, 1) }}</div>
                                                 <div class="list-star">
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <i class="icon icon-star {{ $i <= $averageRating ? 'filled' : '' }}"></i>
+                                                    @endfor
                                                 </div>
-                                                <p>(168 Ratings)</p>
+                                                <p>({{ $totalRatings }} Ratings)</p>
                                             </div>
                                             <div class="rating-score">
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">5</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 94.67%;"></div>
+                                                @foreach ($ratingsCount as $star => $count)
+                                                    <div class="item">
+                                                        <div class="number-1 text-caption-1">{{ $star }}</div>
+                                                        <i class="icon icon-star"></i>
+                                                        <div class="line-bg">
+                                                            <div style="width: {{ $ratingsPercentage[$star] }}%;"></div>
+                                                        </div>
+                                                        <div class="number-2 text-caption-1">{{ $count }}</div>
                                                     </div>
-                                                    <div class="number-2 text-caption-1">59</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">4</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 60%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">46</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">3</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">2</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">1</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
+                                                @endforeach
                                             </div>
                                         </div>
+                                        >
                                         <div>
                                             <div
                                                 class="btn-style-4 text-btn-uppercase letter-1 btn-comment-review btn-cancel-review">
@@ -527,7 +495,7 @@
                                     <div class="reply-comment style-1 cancel-review-wrap">
                                         <div
                                             class="d-flex mb_24 gap-20 align-items-center justify-content-between flex-wrap">
-                                            <h4 class="">03 Comments</h4>
+                                            <h4 class="">{{$comments}} Comments</h4>
                                             <div class="d-flex align-items-center gap-12">
                                                 <div class="text-caption-1">Sort by:</div>
                                                 <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
@@ -550,6 +518,7 @@
                                             </div>
                                         </div>
                                         <div class="reply-comment-wrap">
+                                            @foreach ($productReviews as $productReview)
                                             <div class="reply-comment-item">
                                                 <div class="user">
                                                     <div class="image">
@@ -558,18 +527,13 @@
                                                     </div>
                                                     <div>
                                                         <h6>
-                                                            <a href="#" class="link">Superb quality apparel that
-                                                                exceeds expectations</a>
+                                                            <a href="#" class="link">{{$productReview->title}}</a>
                                                         </h6>
                                                         <div class="day text-secondary-2 text-caption-1">1 days ago
                                                             &nbsp;&nbsp;&nbsp;-</div>
                                                     </div>
                                                 </div>
-                                                <p class="text-secondary">Great theme - we were looking for a theme with
-                                                    lots of built in features and flexibility and this was perfect. We
-                                                    expected to need to employ a developer to add a few finishing touches.
-                                                    But we actually managed to do everything ourselves. We did have one
-                                                    small query and the support given was swift and helpful.</p>
+                                                <p class="text-secondary">{{$productReview->description}}</p>
                                             </div>
                                             <div class="reply-comment-item type-reply">
                                                 <div class="user">
@@ -590,78 +554,61 @@
                                                     a beautiful website without having to hire a developer :) Thank you for
                                                     this fantastic review!</p>
                                             </div>
-                                            <div class="reply-comment-item">
-                                                <div class="user">
-                                                    <div class="image">
-                                                        <img src="{{ asset('frontend') }}/images/avatar/user-default.jpg"
-                                                            alt="">
-                                                    </div>
-                                                    <div>
-                                                        <h6>
-                                                            <a href="#" class="link">Superb quality apparel that
-                                                                exceeds expectations</a>
-                                                        </h6>
-                                                        <div class="day text-secondary-2 text-caption-1">1 days ago
-                                                            &nbsp;&nbsp;&nbsp;-</div>
-                                                    </div>
-                                                </div>
-                                                <p class="text-secondary">Great theme - we were looking for a theme with
-                                                    lots of built in features and flexibility and this was perfect. We
-                                                    expected to need to employ a developer to add a few finishing touches.
-                                                    But we actually managed to do everything ourselves. We did have one
-                                                    small query and the support given was swift and helpful.</p>
-                                            </div>
+                                            @endforeach
+
+
                                         </div>
                                     </div>
-                                    <form class="form-write-review write-review-wrap">
+                                    <form class="form-write-review write-review-wrap" id="customerReview">
+                                        @csrf
                                         <div class="heading">
                                             <h4>Write a review:</h4>
+                                            <input type="hidden" name="stars" value="1">
+
                                             <div class="list-rating-check">
-                                                <input type="radio" id="star5" name="rate" value="5">
-                                                <label for="star5" title="text"></label>
-                                                <input type="radio" id="star4" name="rate" value="4">
-                                                <label for="star4" title="text"></label>
-                                                <input type="radio" id="star3" name="rate" value="3">
-                                                <label for="star3" title="text"></label>
-                                                <input type="radio" id="star2" name="rate" value="2">
-                                                <label for="star2" title="text"></label>
-                                                <input type="radio" id="star1" name="rate" value="1">
-                                                <label for="star1" title="text"></label>
+                                                <input type="radio" id="star5" name="stars" value="5">
+                                                <label for="star5" title="5 stars"></label>
+
+                                                <input type="radio" id="star4" name="stars" value="4">
+                                                <label for="star4" title="4 stars"></label>
+
+                                                <input type="radio" id="star3" name="stars" value="3">
+                                                <label for="star3" title="3 stars"></label>
+
+                                                <input type="radio" id="star2" name="stars" value="2">
+                                                <label for="star2" title="2 stars"></label>
+
+                                                <input type="radio" id="star1" name="stars" value="1">
+                                                <label for="star1" title="1 star"></label>
                                             </div>
                                         </div>
                                         <div class="mb_32">
                                             <div class="mb_8">Review Title</div>
                                             <fieldset class="mb_20">
                                                 <input class="" type="text"
-                                                    placeholder="Give your review a title" name="text" tabindex="2"
-                                                    value="" aria-required="true" required="">
+                                                    placeholder="Give your review a title" name="title" tabindex="2"
+                                                    value="" aria-required="true">
                                             </fieldset>
                                             <div class="mb_8">Review</div>
                                             <fieldset class="d-flex mb_20">
-                                                <textarea class="" rows="4" placeholder="Write your comment here" tabindex="2" aria-required="true"
-                                                    required=""></textarea>
+                                                <textarea name="description" class="" rows="4" placeholder="Write your comment here" tabindex="2"
+                                                    aria-required="true"></textarea>
                                             </fieldset>
                                             <div class="cols mb_20">
                                                 <fieldset class="">
-                                                    <input class="" type="text" placeholder="You Name (Public)"
-                                                        name="text" tabindex="2" value=""
-                                                        aria-required="true" required="">
+                                                    <input name="name" class="" type="text"
+                                                        placeholder="You Name (Public)" name="text" tabindex="2"
+                                                        value="" aria-required="true">
                                                 </fieldset>
                                                 <fieldset class="">
-                                                    <input class="" type="email"
+                                                    <input class="" name="email" type="email"
                                                         placeholder="Your email (private)" name="email" tabindex="2"
-                                                        value="" aria-required="true" required="">
+                                                        value="" aria-required="true">
                                                 </fieldset>
-                                            </div>
-                                            <div class="d-flex align-items-center check-save">
-                                                <input type="checkbox" name="availability" class="tf-check"
-                                                    id="check1">
-                                                <label class="text-secondary text-caption-1" for="check1">Save my name,
-                                                    email, and website in this browser for the next time I comment.</label>
                                             </div>
                                         </div>
                                         <div class="button-submit">
-                                            <button class="text-btn-uppercase" type="submit">Submit Reviews</button>
+                                            <button class="text-btn-uppercase" type="submit">Submit Review</button>
                                         </div>
                                     </form>
                                 </div>
@@ -878,14 +825,14 @@
                 </div>
                 <div class="overflow-y-auto">
                     <ul class="tf-social-icon d-flex gap-10">
-                        <li><a href="#" class="box-icon social-facebook bg_line"><i
-                                    class="icon icon-fb"></i></a></li>
+                        <li><a href="#" class="box-icon social-facebook bg_line"><i class="icon icon-fb"></i></a>
+                        </li>
                         <li><a href="#" class="box-icon social-twiter bg_line"><i class="icon icon-x"></i></a>
                         </li>
                         <li><a href="#" class="box-icon social-instagram bg_line"><i
                                     class="icon icon-instagram"></i></a></li>
-                        <li><a href="#" class="box-icon social-tiktok bg_line"><i
-                                    class="icon icon-tiktok"></i></a></li>
+                        <li><a href="#" class="box-icon social-tiktok bg_line"><i class="icon icon-tiktok"></i></a>
+                        </li>
                         <li><a href="#" class="box-icon social-pinterest bg_line"><i
                                     class="icon icon-pinterest"></i></a></li>
                     </ul>
@@ -908,9 +855,10 @@
 
 @endsection
 @section('custom-js')
-    <script type="module" src="{{asset('frontend')}}/js/model-viewer.min.js"></script>
+    <script type="module" src="{{ asset('frontend') }}/js/model-viewer.min.js"></script>
     {{-- <script type="module" src="{{asset('frontend')}}/js/zoom.js"></script> --}}
     <script>
+        //ask question ajax
         $('#askQuestion').on("submit", function(e) {
             e.preventDefault();
             const form = $(this);
@@ -918,7 +866,20 @@
 
             ajaxCall('{{ route('store') }}', form.serialize(), function(response) {
                 if (response.success) {
-                    redirectTo('{{ route('product.details' , $productInfo->slug) }}');
+                    redirectTo('{{ route('product.details', $productInfo->slug) }}');
+                }
+            }, submitButton);
+        });
+
+        //customer review ajax
+        $('#customerReview').on("submit", function(e) {
+            e.preventDefault();
+            const form = $(this);
+            const submitButton = form.find('button[type="submit"]');
+
+            ajaxCall('{{ route('product.review') }}', form.serialize(), function(response) {
+                if (response.success) {
+                    form[0].reset();
                 }
             }, submitButton);
         });
