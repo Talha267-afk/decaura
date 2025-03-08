@@ -1,7 +1,6 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
-
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
@@ -64,7 +63,7 @@
                                     <div class="collection-content text-center">
                                         <div>
                                             <a href="shop-collection.html" class="cls-title">
-                                                <h6 class="text">{{ $category->category }}</h6>
+                                                <h6 class="text text-capitalize">{{ $category->category }}</h6>
                                                 <i class="icon icon-arrowUpRight"></i>
                                             </a>
                                         </div>
@@ -83,10 +82,14 @@
                     </div>
                     <div class="d-flex d-lg-none sw-pagination-collection sw-dots type-circle justify-content-center"></div>
                 </div>
-                <div class="nav-prev-collection d-none d-lg-flex nav-sw style-line nav-sw-left"><i
-                        class="icon icon-arrLeft"></i></div>
-                <div class="nav-next-collection d-none d-lg-flex nav-sw style-line nav-sw-right"><i
-                        class="icon icon-arrRight"></i></div>
+                @if ($category->count() > 5)
+                    <div class="nav-prev-collection d-none d-lg-flex nav-sw style-line nav-sw-left"><i
+                            class="icon icon-arrLeft"></i></div>
+                    <div class="nav-next-collection d-none d-lg-flex nav-sw style-line nav-sw-right"><i
+                            class="icon icon-arrRight"></i></div>
+                @else
+                @endif
+
             </div>
         </div>
     </section>

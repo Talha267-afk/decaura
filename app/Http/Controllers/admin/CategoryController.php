@@ -33,8 +33,10 @@ class CategoryController extends Controller
         try{
             $request->validate([
                 'category'=>'required',
-                'image'=>'required',
-            ]);
+                'image' => 'required|image|dimensions:ratio=1/1',
+                ], [
+                    'image.dimensions' => 'The image must be a square (same width and height).'
+                ]);
 
             $fileHandler = new FileHandler();
             $imagePath = $fileHandler->upload($request->image, 'public', 'categories');
@@ -66,8 +68,10 @@ class CategoryController extends Controller
             ]);
             if ($request->has('image')) {
                 $request->validate([
-                    'image' => 'required|mimes:jpeg,png,jpg',
-                ]);
+                    'image' => 'required|image|dimensions:ratio=1/1',
+                    ], [
+                        'image.dimensions' => 'The image must be a square (same width and height).'
+                    ]);
                 $fileHandler = new FileHandler();
                 $fileHandler->delete($editCategory->image);
                 $imagePath = $fileHandler->upload($request->image, 'public', 'categories');
