@@ -5,11 +5,18 @@
     {{-- <link rel="stylesheet" href="{{ 'frontend' }}/css/drift-basic.min.css"> --}}
 @endsection
 @section('body')
+<style>
+    .wishlist-btn .icon-heart {
+    color: rgb(141, 33, 33);
+    transition: color 0.3s ease;
+}
+
+.wishlist-btn.selected .icon-heart {
+    color: red;
+}
 
 
-
-
-
+</style>
 
 
     <!-- breadcrumb -->
@@ -184,12 +191,12 @@
                                     <div class="tf-product-info-desc">
                                         <div class="tf-product-info-price">
                                             @if ($productInfo->sale)
-                                                <h5 class="price-on-sale font-2">PKR {{ $productInfo->new_price }}</h5>
+                                                <h5 class="price-on-sale font-2">Rs.{{ $productInfo->new_price }}</h5>
                                             @else
-                                                <h5 class="price-on-sale font-2">PKR {{ $productInfo->price }}</h5>
+                                                <h5 class="price-on-sale font-2">Rs.{{ $productInfo->price }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                                <h5 class="compare-at-price font-2">PKR {{ $productInfo->price }}</h5>
+                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5
                                             @else
                                             @endif
                                             <div class="badges-on-sale text-btn-uppercase">
@@ -239,7 +246,7 @@
                                         <div class="title mb_12">Quantity:</div>
                                         <div class="wg-quantity">
                                             <span class="btn-quantity btn-decrease">-</span>
-                                            <input class="quantity-product" type="text" name="number"
+                                            <input class="quantity-product" type="text" name="quantity"
                                                 value="1">
                                             <span class="btn-quantity btn-increase">+</span>
                                         </div>
@@ -248,29 +255,32 @@
                                         <div class="tf-product-info-by-btn mb_10">
                                             @if ($productInfo->availaiblity == 'Instock')
                                                 <a href="" data-bs-toggle="modal"
-                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Add
-                                                        to cart -&nbsp;</span><span
-                                                        class="tf-qty-price total-price">$79.99</span></a>
+                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart cart-btn"
+                                                    data-product-id="{{ $productInfo->id }}"><span>
+
+
+                                                        {{ collect(session('cart', []))->contains(fn($item) => $item['product_id'] == $productInfo->id) ? 'Remove from Cart' : 'Add to Cart' }}&nbsp;</span><span
+                                                        class="tf-qty-price total-price"></span></a>
                                             @elseif ($productInfo->availaiblity == 'Outstock')
-                                                <a href="#shoppingCart" data-bs-toggle="modal"
+                                                <a href="#shoppingCart"
+
                                                     class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
                                                         of Stock</span></a>
                                             @endif
 
 
-                                            <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                                class="box-icon hover-tooltip compare btn-icon-action">
-                                                <span class="icon icon-gitDiff"></span>
-                                                <span class="tooltip text-caption-2">Compare</span>
-                                            </a>
+                                                        @if(Auth::check())
                                             <a href="javascript:void(0);"
-                                                class="box-icon hover-tooltip text-caption-2 wishlist btn-icon-action">
+                                                class="box-icon hover-tooltip text-caption-2  btn-icon-action wishlist-btn {{ $productInfo->isInWishlist() ? 'selected' : '' }}"
+                                                data-product-id="{{ $productInfo->id }}">
                                                 <span class="icon icon-heart"></span>
                                                 <span class="tooltip text-caption-2">Wishlist</span>
                                             </a>
+                                            @endif
                                         </div>
                                         @if ($productInfo->availaiblity == 'Instock')
-                                            <a href="#" class="btn-style-3 text-btn-uppercase">Buy it now</a>
+                                            <a class="btn-style-3 text-btn-uppercase buyItNow" data-product-id="{{ $productInfo->id }}">Buy it now</a>
+
                                         @else
                                         @endif
                                     </div>
@@ -365,68 +375,7 @@
                 </div>
             </div>
         </div>
-        <div class="tf-sticky-btn-atc">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <form class="form-sticky-atc">
-                            <div class="tf-sticky-atc-product">
-                                <div class="image">
-                                    <img class="lazyload"
-                                        data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                                        alt="" src="{{ asset('frontend') }}/images/products/womens/women-3.jpg">
-                                </div>
-                                <div class="content">
-                                    <div class="text-title">
-                                        Biker-style leggings
-                                    </div>
-                                    <div class="text-caption-1 text-secondary-2">Green, XS, Cotton</div>
-                                    <div class="text-title">$68.00</div>
-                                </div>
-                            </div>
-                            <div class="tf-sticky-atc-infos">
-                                <div class="tf-sticky-atc-size d-flex gap-12 align-items-center">
-                                    <div class="tf-sticky-atc-infos-title text-title">Size:</div>
-                                    <div class="tf-dropdown-sort style-2" data-bs-toggle="dropdown">
-                                        <div class="btn-select">
-                                            <span class="text-sort-value font-2">M</span>
-                                            <span class="icon icon-arrow-down"></span>
-                                        </div>
-                                        <div class="dropdown-menu">
-                                            <div class="select-item">
-                                                <span class="text-value-item">S</span>
-                                            </div>
-                                            <div class="select-item active">
-                                                <span class="text-value-item">M</span>
-                                            </div>
-                                            <div class="select-item">
-                                                <span class="text-value-item">L</span>
-                                            </div>
-                                            <div class="select-item">
-                                                <span class="text-value-item">XL</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tf-sticky-atc-quantity d-flex gap-12 align-items-center">
-                                    <div class="tf-sticky-atc-infos-title text-title">Quantity:</div>
-                                    <div class="wg-quantity style-1">
-                                        <span class="btn-quantity minus-btn">-</span>
-                                        <input type="text" name="number" value="1">
-                                        <span class="btn-quantity plus-btn">+</span>
-                                    </div>
-                                </div>
-                                <div class="tf-sticky-atc-btns">
-                                    <a href="#shoppingCart" data-bs-toggle="modal"
-                                        class="tf-btn w-100 btn-reset radius-4 btn-add-to-cart"><span
-                                            class="text text-btn-uppercase">Add To Cart</span></a>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+
     </section>
     <!-- /Product_Main -->
 
@@ -657,11 +606,7 @@
                                                 <span class="icon icon-heart"></span>
                                                 <span class="tooltip">Wishlist</span>
                                             </a>
-                                            <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare"
-                                                class="box-icon compare btn-icon-action">
-                                                <span class="icon icon-gitDiff"></span>
-                                                <span class="tooltip">Compare</span>
-                                            </a>
+
                                             <a href="#quickView" data-bs-toggle="modal"
                                                 class="box-icon quickview tf-btn-loading">
                                                 <span class="icon icon-eye"></span>
@@ -867,6 +812,7 @@
             ajaxCall('{{ route('store') }}', form.serialize(), function(response) {
                 if (response.success) {
                     redirectTo('{{ route('product.details', $productInfo->slug) }}');
+
                 }
             }, submitButton);
         });
@@ -880,8 +826,45 @@
             ajaxCall('{{ route('product.review' , $productInfo->id) }}', form.serialize(), function(response) {
                 if (response.success) {
                     form[0].reset();
-                }
+                    }
             }, submitButton);
+        });
+
+
+        $(document).ready(function() {
+            $(".buyItNow").on("click", function() {
+                let button = $(this);
+                let productId = button.data("product-id");
+
+                let selectedSize = $("input[name='size1']:checked").val();
+                let quantity = $("input[name='quantity']").val();
+
+                if (!selectedSize) {
+                    $.growl.warning({
+                        message: "Please select a size!"
+                    });
+                    return;
+                }
+
+                $.ajax({
+                    url: "{{ route('cart') }}",
+                    type: "POST",
+                    data: {
+                        product_id: productId,
+                        size: selectedSize,
+                        quantity: quantity,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function(response) {
+                        redirectTo('{{ route('shoppingCart') }}')
+                    },
+                    error: function() {
+                        $.growl.error({
+                            message: "Something went wrong!"
+                        });
+                    }
+                });
+            });
         });
     </script>
 @endsection

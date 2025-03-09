@@ -47,7 +47,7 @@
                                         <div class="form-group">
                                             <label>Sale</label>
                                             <div>
-                                                <input name="sale" type="text" class="form-control"
+                                                <input name="sale" type="integer" class="form-control"
                                                     placeholder="Enter Sale Percentage" />
                                             </div>
                                         </div>
@@ -75,13 +75,14 @@
                                 <div class="col-lg-6 ">
                                     <label>Availaiblity</label>
                                     <select name="availaiblity" class="form-control select2 mb-3">
-                                        <option disabled selected>Select Availaiblity</option>
+                                        <option selected disabled>Select Availaiblity</option>
                                         <option>Instock</option>
                                         <option>Outstock</option>
                                     </select>
                                     <label>Size</label>
                                     <select name="size" class="form-control select2 mb-3">
-                                        <option disabled selected>Select Size</option>
+                                        <option selected disabled>Select Size</option>
+
                                         @foreach ($sizes as $size)
                                             <option>{{ $size->size }}</option>
                                         @endforeach
@@ -89,7 +90,7 @@
                                     <div class="form-group">
                                         <label>Price</label>
                                         <div>
-                                            <input name="price" type="text" class="form-control" placeholder="Enter Product Price" />
+                                            <input name="price" type="integer" class="form-control" placeholder="Enter Product Price" />
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -117,7 +118,8 @@
                                 <div class="col-md-4">
                                     <label>New Arrival</label>
                                     <select name="new_arrival" class="form-control select2 mb-3">
-                                        <option disabled selected>Select</option>
+                                        <option selected disabled>Select</option>
+
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
@@ -125,7 +127,8 @@
                                 <div class="col-md-4">
                                     <label>Best Seller</label>
                                     <select name="best_seller" class="form-control select2 mb-3">
-                                        <option disabled selected>Select</option>
+                                        <option selected disabled>Select</option>
+
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
@@ -133,7 +136,7 @@
                                 <div class="col-md-4">
                                     <label>On Sale</label>
                                     <select name="on_sale" class="form-control select2 mb-3">
-                                        <option disabled selected>Select</option>
+                                        <option selected disabled>Select</option>
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>

@@ -69,26 +69,40 @@
 </script>
 
 <script>
-    
+
+
 $(document).ready(function() {
     $(".cart-btn").on("click", function() {
         let button = $(this);
         let productId = button.data("product-id");
+
+        // Check if it's a remove action
+        let isRemoveAction = button.hasClass("remove");
+
+        let selectedSize = isRemoveAction ? button.data("product-size") : $("input[name='size1']:checked").val();
+        let quantity = isRemoveAction ? 1 : $("input[name='quantity']").val(); // Quantity isn't needed when removing
+
+        // If adding to cart, ensure size is selected
+        if (!selectedSize && !isRemoveAction) {
+            $.growl.warning({ message: "Please select a size!" });
+            return;
+        }
 
         $.ajax({
             url: "{{ route('cart') }}",
             type: "POST",
             data: {
                 product_id: productId,
+                size: selectedSize,
+                quantity: quantity,
                 _token: "{{ csrf_token() }}"
             },
             success: function(response) {
-                if (response.success === 'true' ) {  
-                    $.growl.notice({ message: "Added to Cart!" }); 
-
-                } else if (response.success === 'false' ) {  
-                    $.growl.warning({ message: "Removed from Cart!" }); 
-
+                if (response.success === 'true') {
+                    $.growl.notice({ message: "Added to Cart!" });
+                } else if (response.success === 'false') {
+                    $.growl.warning({ message: "Removed from Cart!" });
+                    button.closest(".cart-item").remove(); // Remove item from UI if needed
                 }
             },
             error: function() {
@@ -97,6 +111,8 @@ $(document).ready(function() {
         });
     });
 });
+
+
 
 
 
@@ -113,13 +129,13 @@ $(document).ready(function() {
                 _token: "{{ csrf_token() }}"
             },
             success: function(response) {
-                if (response.message === "Wishlist Added") {  
-                    button.addClass("selected");  
-                    $.growl.notice({ message: "Added to Wishlist!" }); 
+                if (response.message === "Wishlist Added") {
+                    button.addClass("selected");
+                    $.growl.notice({ message: "Added to Wishlist!" });
 
-                } else if (response.message === "Wishlist Removed") {  
-                    button.removeClass("selected");  
-                    $.growl.warning({ message: "Removed from Wishlist!" }); 
+                } else if (response.message === "Wishlist Removed") {
+                    button.removeClass("selected");
+                    $.growl.warning({ message: "Removed from Wishlist!" });
 
                 }
             },

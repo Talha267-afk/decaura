@@ -1,3 +1,15 @@
+<style>
+    .wishlist-btn .icon-heart {
+        color: rgb(141, 33, 33);
+        transition: color 0.3s ease;
+}
+
+.wishlist-btn.selected .icon-heart {
+    color: red;
+}
+
+
+</style>
 @foreach ($products as $product)
     <div class="card-product wow fadeInUp">
         <div class="card-product-wrapper">
@@ -8,18 +20,37 @@
                     src="{{ asset('storage/' . $product->image_2) }}" alt="image-product">
             </a>
             <div class="list-product-btn">
-                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                @if(Auth::check())
+                <a href="javascript:void(0);" class="box-icon btn-icon-action wishlist-btn {{ $product->isInWishlist() ? 'selected' : '' }}"
+                    data-product-id="{{ $product->id }}">
                     <span class="icon icon-heart"></span>
                     <span class="tooltip">Wishlist</span>
                 </a>
-                <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
+                <a href="javascript:void(0);"
+                                        class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
+                                        data-product-id="{{ $productList->id }}">
+                                         <span class="icon icon-heart"></span>
+                                         <span class="tooltip">Wishlist</span>
+                                     </a>
+                                     @endif
+
+                                     @php
+                                                    $cart = auth()->check() ? App\Models\Cart::where('user_id', auth()->id())->pluck('product_id')->toArray() : [];
+
+                                     @endphp
+                {{-- <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
                     <span class="icon icon-eye"></span>
                     <span class="tooltip">Quick View</span>
+                </a> --}}
+            </div>
+            <div class="list-btn-main" >
+                <a href="{{ route('product.details',$product->slug) }}"  class="btn-main-product">View Product</a>
+            </div>
+            {{-- <div class="list-btn-main cart-btn" data-product-id="{{ $productList->id }}">
+                <a href="javascript:void(0);" class="btn-main-product toggle-cart">
+                    {{ in_array($productList->id, $cart) ? 'Remove from Cart' : 'Add to Cart' }}
                 </a>
-            </div>
-            <div class="list-btn-main">
-                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To Cart</a>
-            </div>
+            </div> --}}
         </div>
         <div class="card-product-info">
             <a href="{{ route('product.details', $product->slug) }}" class="title link">{{ $product->name }}</a>
