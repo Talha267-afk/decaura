@@ -12,6 +12,7 @@ use App\Models\Product;
 use App\Models\Size;
 
 use App\Models\Cart;
+use Auth;
 
 
 
@@ -21,7 +22,8 @@ class FrontendController extends Controller
     //view home page function
     public function home()
     {
-      
+        $cartItems = collect(session('cart', []));
+
         $category = Category::first();
         $productCount = $category ? Product::where('category_id', $category->id)->count(): 0;
 
@@ -40,7 +42,7 @@ class FrontendController extends Controller
         $productOnSale = Product::whereHas('category', function ($query) {
             $query->where('on_sale', '1');
         })->with('category')->limit(8)->get();
-      
+
         return view('frontend.home', compact('sliders', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale','productCount'));
     }
 
@@ -65,12 +67,13 @@ class FrontendController extends Controller
 
     //view page function of product details
     public function details($slug){
+        $cartItems = collect(session('cart', []));
         $productInfo = Product::where('slug' , $slug)->with('category')->first();
         $sizes = Size::get();
-            return view('frontend.product.product_details' , compact('productInfo' , 'sizes'));
+            return view('frontend.product.product_details' , compact('productInfo' , 'sizes','cartItems'));
         }
 
-      
+
 
 
     //function to load products on home page
@@ -104,7 +107,20 @@ class FrontendController extends Controller
 }
 
 
+public function shoppingCart()
+{
+    $cartItems = collect(session('cart', []));
+    return view('frontend.shopping-cart',compact('cartItems'));
+}
 
+
+public function checkout()
+{
+    $cartItems = collect(session('cart', []));
+
+   
+    return view('frontend.checkout',compact('cartItems'));
+}
 
 
 

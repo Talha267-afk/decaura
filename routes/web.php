@@ -17,6 +17,8 @@ use App\Http\Controllers\admin\SizeController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\frontend\AuthController as  FrontendAuthController;
 use App\Http\Controllers\frontend\WishlistController;
+use App\Http\Controllers\frontend\CheckoutController;
+
 use App\Http\Controllers\admin\SaleBarController;
 
 
@@ -33,7 +35,7 @@ Route::view('/login' ,'frontend.auth.login')->name('login');
 Route::view('/signup' , 'frontend.auth.signup')->name('signup');
 Route::view('/forgot-password' , 'frontend.auth.forgot')->name('forgot');
 Route::post('/register' , [FrontendAuthController::class , 'register'])->name('register');
-Route::post('/authenticate' , [FrontendAuthController::class , 'authenticate'])->name('authenticate');uri: 
+Route::post('/authenticate' , [FrontendAuthController::class , 'authenticate'])->name('authenticate');uri:
 Route::get('/logout' , [FrontendAuthController::class , 'logout'])->name('logout');
 
 
@@ -47,6 +49,11 @@ Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
 Route::get('/wishlist', [WishlistController::class, 'wishlist'])->name('wishlist');
 Route::post('/wishlist-post', [WishlistController::class, 'wishlistPost'])->name('wishlistPost');
 Route::post('/cart', [WishlistController::class, 'cart'])->name('cart');
+
+
+Route::get('/shopping-cart', [FrontendController::class, 'shoppingCart'])->name('shoppingCart');
+Route::get('/checkout', [FrontendController::class, 'checkout'])->name('checkout');
+Route::post('/checkoutPost', [CheckoutController::class, 'checkoutPost'])->name('checkoutPost');
 
 
 

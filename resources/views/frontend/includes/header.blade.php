@@ -166,7 +166,7 @@
                                     <a href="{{ route('login') }}" class="tf-btn btn-reset">Login</a>
                                 @endif
                                 <p class="text-center text-secondary-2">Don’t have an account? <a
-                                        href="{{ route('register') }}">Register</a></p>
+                                        href="{{ route('signup') }}">Register</a></p>
                             </div>
 
                         </div>
@@ -182,8 +182,8 @@
                         </a>
                     </li>
                     @php
-                        $user = Auth::id();
-                        $count = App\Models\Cart::where('user_id', $user)->count();
+                       $cartItems = collect(session('cart', []));
+                       $count = $cartItems->count();
 
                     @endphp
                     <li class="nav-cart"><a href="#shoppingCart" data-bs-toggle="modal" class="nav-icon-item">

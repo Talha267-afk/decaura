@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Wishlist;
 use App\Models\Cart;
+use App\Models\Product;
+
 use Auth;
 
 
@@ -56,38 +58,53 @@ public function wishlistPost(Request $request)
     }
 }
 
-
 public function cart(Request $request)
 {
-    $user = Auth::user();
     $product_id = $request->product_id;
-    
+    $size=$request->size;
+    $product = Product::find($product_id);
+    $quantity=$request->quantity;
 
-    if (!$user) {
+    if (!$product) {
         return response()->json([
             'success' => 'false',
-            'message'=>'User Not Found'
+            'message' => 'Product not found'
         ]);
     }
 
-    $cart = Cart::where('user_id', $user->id)->where('product_id', $product_id)->first();
+    $cart = session()->get('cart', []);
 
-    if ($cart) {
-        $cart->delete();
+    if (isset($cart[$product_id])) {
+        unset($cart[$product_id]);
+        session()->put('cart', $cart);
+
         return response()->json([
             'success' => 'false',
-            'message'=>'Cart Removed'
+            'message' => 'Cart Removed'
         ]);
     } else {
-        Cart::create([
-            'user_id' => $user->id,
-            'product_id' => $product_id
-        ]);
+        $cart[$product_id] = [
+            'product_id' => $product->id,
+            'name' => $product->name, 
+            'price' => $product->new_price,
+            'quantity' => $quantity,
+            'image_1' => $product->image_1,
+            'image_2' => $product->image_2,
+            'size' => $size,
+            'slug'=>$product->slug,
+        ];
+
+        session()->put('cart', $cart);
+
         return response()->json([
             'success' => 'true',
-            'message'=>' Added to Cart'
-         ]);
+            'message' => 'Added to Cart'
+        ]);
     }
 }
+
+
+
+
 
 }
