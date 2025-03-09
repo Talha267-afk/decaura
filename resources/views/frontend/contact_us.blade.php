@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="{{ asset('frontend') }}/css/photoswipe.css">
 @endsection
 @section('body')
-   
+
 
     <!-- page-title -->
     <div class="page-title" style="background-image: url({{ asset('frontend') }}/images/section/page-title.jpg);">

@@ -47,7 +47,7 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:0',
             'size' => 'required',
             'sale' => 'nullable|numeric',
-            'days' => 'required',
+            'days' => 'required|numeric',
             'stars' => 'required',
             'new_arrival' => 'nullable',
             'best_seller' => 'nullable',

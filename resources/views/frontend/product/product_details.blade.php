@@ -196,7 +196,7 @@
                                                 <h5 class="price-on-sale font-2">Rs.{{ $productInfo->price }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5>
+                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5
                                             @else
                                             @endif
                                             <div class="badges-on-sale text-btn-uppercase">
@@ -263,6 +263,7 @@
                                                         class="tf-qty-price total-price"></span></a>
                                             @elseif ($productInfo->availaiblity == 'Outstock')
                                                 <a href="#shoppingCart"
+
                                                     class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
                                                         of Stock</span></a>
                                             @endif
@@ -279,6 +280,7 @@
                                         </div>
                                         @if ($productInfo->availaiblity == 'Instock')
                                             <a class="btn-style-3 text-btn-uppercase buyItNow" data-product-id="{{ $productInfo->id }}">Buy it now</a>
+
                                         @else
                                         @endif
                                     </div>
@@ -408,59 +410,28 @@
                                     <div class="tab-reviews-heading">
                                         <div class="top">
                                             <div class="text-center">
-                                                <div class="number title-display">4.9</div>
+                                                <div class="number title-display">{{ number_format($averageRating, 1) }}</div>
                                                 <div class="list-star">
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
-                                                    <i class="icon icon-star"></i>
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <i class="icon icon-star {{ $i <= $averageRating ? 'filled' : '' }}"></i>
+                                                    @endfor
                                                 </div>
-                                                <p>(168 Ratings)</p>
+                                                <p>({{ $totalRatings }} Ratings)</p>
                                             </div>
                                             <div class="rating-score">
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">5</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 94.67%;"></div>
+                                                @foreach ($ratingsCount as $star => $count)
+                                                    <div class="item">
+                                                        <div class="number-1 text-caption-1">{{ $star }}</div>
+                                                        <i class="icon icon-star"></i>
+                                                        <div class="line-bg">
+                                                            <div style="width: {{ $ratingsPercentage[$star] }}%;"></div>
+                                                        </div>
+                                                        <div class="number-2 text-caption-1">{{ $count }}</div>
                                                     </div>
-                                                    <div class="number-2 text-caption-1">59</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">4</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 60%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">46</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">3</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">2</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="number-1 text-caption-1">1</div>
-                                                    <i class="icon icon-star"></i>
-                                                    <div class="line-bg">
-                                                        <div style="width: 0%;"></div>
-                                                    </div>
-                                                    <div class="number-2 text-caption-1">0</div>
-                                                </div>
+                                                @endforeach
                                             </div>
                                         </div>
+                                        >
                                         <div>
                                             <div
                                                 class="btn-style-4 text-btn-uppercase letter-1 btn-comment-review btn-cancel-review">
@@ -473,7 +444,7 @@
                                     <div class="reply-comment style-1 cancel-review-wrap">
                                         <div
                                             class="d-flex mb_24 gap-20 align-items-center justify-content-between flex-wrap">
-                                            <h4 class="">03 Comments</h4>
+                                            <h4 class="">{{$comments}} Comments</h4>
                                             <div class="d-flex align-items-center gap-12">
                                                 <div class="text-caption-1">Sort by:</div>
                                                 <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
@@ -496,6 +467,7 @@
                                             </div>
                                         </div>
                                         <div class="reply-comment-wrap">
+                                            @foreach ($productReviews as $productReview)
                                             <div class="reply-comment-item">
                                                 <div class="user">
                                                     <div class="image">
@@ -504,18 +476,13 @@
                                                     </div>
                                                     <div>
                                                         <h6>
-                                                            <a href="#" class="link">Superb quality apparel that
-                                                                exceeds expectations</a>
+                                                            <a href="#" class="link">{{$productReview->title}}</a>
                                                         </h6>
                                                         <div class="day text-secondary-2 text-caption-1">1 days ago
                                                             &nbsp;&nbsp;&nbsp;-</div>
                                                     </div>
                                                 </div>
-                                                <p class="text-secondary">Great theme - we were looking for a theme with
-                                                    lots of built in features and flexibility and this was perfect. We
-                                                    expected to need to employ a developer to add a few finishing touches.
-                                                    But we actually managed to do everything ourselves. We did have one
-                                                    small query and the support given was swift and helpful.</p>
+                                                <p class="text-secondary">{{$productReview->description}}</p>
                                             </div>
                                             <div class="reply-comment-item type-reply">
                                                 <div class="user">
@@ -536,78 +503,61 @@
                                                     a beautiful website without having to hire a developer :) Thank you for
                                                     this fantastic review!</p>
                                             </div>
-                                            <div class="reply-comment-item">
-                                                <div class="user">
-                                                    <div class="image">
-                                                        <img src="{{ asset('frontend') }}/images/avatar/user-default.jpg"
-                                                            alt="">
-                                                    </div>
-                                                    <div>
-                                                        <h6>
-                                                            <a href="#" class="link">Superb quality apparel that
-                                                                exceeds expectations</a>
-                                                        </h6>
-                                                        <div class="day text-secondary-2 text-caption-1">1 days ago
-                                                            &nbsp;&nbsp;&nbsp;-</div>
-                                                    </div>
-                                                </div>
-                                                <p class="text-secondary">Great theme - we were looking for a theme with
-                                                    lots of built in features and flexibility and this was perfect. We
-                                                    expected to need to employ a developer to add a few finishing touches.
-                                                    But we actually managed to do everything ourselves. We did have one
-                                                    small query and the support given was swift and helpful.</p>
-                                            </div>
+                                            @endforeach
+
+
                                         </div>
                                     </div>
-                                    <form class="form-write-review write-review-wrap">
+                                    <form class="form-write-review write-review-wrap" id="customerReview">
+                                        @csrf
                                         <div class="heading">
                                             <h4>Write a review:</h4>
+                                            <input type="hidden" name="stars" value="1">
+
                                             <div class="list-rating-check">
-                                                <input type="radio" id="star5" name="rate" value="5">
-                                                <label for="star5" title="text"></label>
-                                                <input type="radio" id="star4" name="rate" value="4">
-                                                <label for="star4" title="text"></label>
-                                                <input type="radio" id="star3" name="rate" value="3">
-                                                <label for="star3" title="text"></label>
-                                                <input type="radio" id="star2" name="rate" value="2">
-                                                <label for="star2" title="text"></label>
-                                                <input type="radio" id="star1" name="rate" value="1">
-                                                <label for="star1" title="text"></label>
+                                                <input type="radio" id="star5" name="stars" value="5">
+                                                <label for="star5" title="5 stars"></label>
+
+                                                <input type="radio" id="star4" name="stars" value="4">
+                                                <label for="star4" title="4 stars"></label>
+
+                                                <input type="radio" id="star3" name="stars" value="3">
+                                                <label for="star3" title="3 stars"></label>
+
+                                                <input type="radio" id="star2" name="stars" value="2">
+                                                <label for="star2" title="2 stars"></label>
+
+                                                <input type="radio" id="star1" name="stars" value="1">
+                                                <label for="star1" title="1 star"></label>
                                             </div>
                                         </div>
                                         <div class="mb_32">
                                             <div class="mb_8">Review Title</div>
                                             <fieldset class="mb_20">
                                                 <input class="" type="text"
-                                                    placeholder="Give your review a title" name="text" tabindex="2"
-                                                    value="" aria-required="true" required="">
+                                                    placeholder="Give your review a title" name="title" tabindex="2"
+                                                    value="" aria-required="true">
                                             </fieldset>
                                             <div class="mb_8">Review</div>
                                             <fieldset class="d-flex mb_20">
-                                                <textarea class="" rows="4" placeholder="Write your comment here" tabindex="2" aria-required="true"
-                                                    required=""></textarea>
+                                                <textarea name="description" class="" rows="4" placeholder="Write your comment here" tabindex="2"
+                                                    aria-required="true"></textarea>
                                             </fieldset>
                                             <div class="cols mb_20">
                                                 <fieldset class="">
-                                                    <input class="" type="text" placeholder="You Name (Public)"
-                                                        name="text" tabindex="2" value=""
-                                                        aria-required="true" required="">
+                                                    <input name="name" class="" type="text"
+                                                        placeholder="You Name (Public)" name="text" tabindex="2"
+                                                        value="" aria-required="true">
                                                 </fieldset>
                                                 <fieldset class="">
-                                                    <input class="" type="email"
+                                                    <input class="" name="email" type="email"
                                                         placeholder="Your email (private)" name="email" tabindex="2"
-                                                        value="" aria-required="true" required="">
+                                                        value="" aria-required="true">
                                                 </fieldset>
-                                            </div>
-                                            <div class="d-flex align-items-center check-save">
-                                                <input type="checkbox" name="availability" class="tf-check"
-                                                    id="check1">
-                                                <label class="text-secondary text-caption-1" for="check1">Save my name,
-                                                    email, and website in this browser for the next time I comment.</label>
                                             </div>
                                         </div>
                                         <div class="button-submit">
-                                            <button class="text-btn-uppercase" type="submit">Submit Reviews</button>
+                                            <button class="text-btn-uppercase" type="submit">Submit Review</button>
                                         </div>
                                     </form>
                                 </div>
@@ -853,6 +803,7 @@
     <script type="module" src="{{ asset('frontend') }}/js/model-viewer.min.js"></script>
     {{-- <script type="module" src="{{asset('frontend')}}/js/zoom.js"></script> --}}
     <script>
+        //ask question ajax
         $('#askQuestion').on("submit", function(e) {
             e.preventDefault();
             const form = $(this);
@@ -861,7 +812,21 @@
             ajaxCall('{{ route('store') }}', form.serialize(), function(response) {
                 if (response.success) {
                     redirectTo('{{ route('product.details', $productInfo->slug) }}');
+
                 }
+            }, submitButton);
+        });
+
+        //customer review ajax
+        $('#customerReview').on("submit", function(e) {
+            e.preventDefault();
+            const form = $(this);
+            const submitButton = form.find('button[type="submit"]');
+
+            ajaxCall('{{ route('product.review' , $productInfo->id) }}', form.serialize(), function(response) {
+                if (response.success) {
+                    form[0].reset();
+                    }
             }, submitButton);
         });
 

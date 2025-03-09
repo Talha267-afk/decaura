@@ -38,7 +38,7 @@
 
                                         <label>Category</label>
                                         <select name="category_id" class="form-control select2 mb-3">
-                                            <option selected>Select Category</option>
+                                            <option disabled selected>Select Category</option>
                                             @foreach ($categories as $category)
                                                 <option value="{{ $category->id }}">{{ $category->category }}</option>
                                             @endforeach
@@ -82,6 +82,7 @@
                                     <label>Size</label>
                                     <select name="size" class="form-control select2 mb-3">
                                         <option selected disabled>Select Size</option>
+
                                         @foreach ($sizes as $size)
                                             <option>{{ $size->size }}</option>
                                         @endforeach
@@ -118,6 +119,7 @@
                                     <label>New Arrival</label>
                                     <select name="new_arrival" class="form-control select2 mb-3">
                                         <option selected disabled>Select</option>
+
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
@@ -126,6 +128,7 @@
                                     <label>Best Seller</label>
                                     <select name="best_seller" class="form-control select2 mb-3">
                                         <option selected disabled>Select</option>
+
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>

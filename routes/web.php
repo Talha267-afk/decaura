@@ -18,7 +18,7 @@ use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\frontend\AuthController as  FrontendAuthController;
 use App\Http\Controllers\frontend\WishlistController;
 use App\Http\Controllers\frontend\CheckoutController;
-
+use App\Http\Controllers\frontend\CustomerReviewController;
 use App\Http\Controllers\admin\SaleBarController;
 
 
@@ -43,6 +43,7 @@ Route::get('/logout' , [FrontendAuthController::class , 'logout'])->name('logout
 Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
     Route::get('/{slug?}', [FrontendController::class, 'shop'])->name('shop');
     Route::get('/details/{slug}', [FrontendController::class , 'details'])->name('details');
+    Route::post('/review/{id}',[CustomerReviewController::class , 'review'])->name('review');
 
 });
 
@@ -130,10 +131,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::group(['prefix' => 'Product', 'as' => 'product.'], function () {
             Route::get('/add', [ProductController::class, 'add'])->name('add');
             Route::get('/list', [ProductController::class, 'list'])->name('list');
+            Route::get('/review-list', [CustomerReviewController::class, 'reviewList'])->name('reviewList');
+            Route::post('/toggle', [CustomerReviewController::class, 'toggle'])->name('toggle');
             Route::post('/store', [ProductController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
             Route::delete('/delete/{id}', [ProductController::class, 'delete'])->name('delete');
+            Route::delete('/review-delete/{id}', [CustomerReviewController::class, 'reviewDelete'])->name('reviewDelete');
+
         });
 
         Route::group(['prefix' => 'sale-bar', 'as' => 'saleBar.'], function () {

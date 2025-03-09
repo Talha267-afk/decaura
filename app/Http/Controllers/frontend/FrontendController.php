@@ -10,7 +10,7 @@ use App\Models\Contact;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Size;
-
+use App\Models\CustomerReview;
 use App\Models\Cart;
 use Auth;
 
@@ -23,7 +23,6 @@ class FrontendController extends Controller
     public function home()
     {
         $cartItems = collect(session('cart', []));
-
         $category = Category::first();
         $productCount = $category ? Product::where('category_id', $category->id)->count(): 0;
 
@@ -66,12 +65,35 @@ class FrontendController extends Controller
 
 
     //view page function of product details
-    public function details($slug){
-        $cartItems = collect(session('cart', []));
-        $productInfo = Product::where('slug' , $slug)->with('category')->first();
-        $sizes = Size::get();
-            return view('frontend.product.product_details' , compact('productInfo' , 'sizes','cartItems'));
+
+    public function details($slug) {
+              $cartItems = collect(session('cart', []));
+
+
+        $productInfo = Product::where('slug', $slug)->with('category')->first();
+
+        $productReviews = CustomerReview::where(['product_id' => $productInfo->id , 'status' => 1])->get();
+        $comments = $productReviews->count();
+        $totalRatings = $comments;
+        $averageRating = $totalRatings > 0 ? round($productReviews->avg('stars'), 1) : 0;
+
+        $ratingsCount = [
+            5 => $productReviews->where('stars', 5)->count(),
+            4 => $productReviews->where('stars', 4)->count(),
+            3 => $productReviews->where('stars', 3)->count(),
+            2 => $productReviews->where('stars', 2)->count(),
+            1 => $productReviews->where('stars', 1)->count(),
+        ];
+
+        $ratingsPercentage = [];
+        foreach ($ratingsCount as $star => $count) {
+            $ratingsPercentage[$star] = $totalRatings > 0 ? ($count / $totalRatings) * 100 : 0;
         }
+
+        $sizes = Size::all();
+
+        return view('frontend.product.product_details', compact('productInfo', 'sizes', 'comments', 'productReviews', 'averageRating', 'ratingsPercentage', 'totalRatings', 'ratingsCount','$cartItems'));
+    }
 
 
 
