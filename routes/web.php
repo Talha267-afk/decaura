@@ -20,6 +20,8 @@ use App\Http\Controllers\frontend\WishlistController;
 use App\Http\Controllers\frontend\CheckoutController;
 use App\Http\Controllers\frontend\CustomerReviewController;
 use App\Http\Controllers\admin\SaleBarController;
+use App\Http\Controllers\admin\OrderController;
+
 
 
 
@@ -72,6 +74,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
         Route::post('/reset_settings', [AuthController::class, 'resetSettings'])->name('resetSettings');
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+        Route::group(['prefix' => 'order', 'as' => 'order.'], function () {
+            Route::get('/list' , [OrderController::class , 'list'])->name('list');
+            Route::get('/view/{id}' , [OrderController::class , 'view'])->name('view');
+            Route::post('/status' , [OrderController::class , 'status'])->name('status');
+        });
+
 
         Route::group(['prefix' => 'banner', 'as' => 'banner.'], function () {
             Route::get('/add', [BannerController::class, 'add'])->name('add');
@@ -145,6 +155,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::get('/add', [SaleBarController::class, 'add'])->name('add');
             Route::post('/store', [SaleBarController::class , 'store'])->name('store');
         });
+
+
 
     });
 });
