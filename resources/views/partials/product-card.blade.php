@@ -27,8 +27,8 @@
                     <span class="tooltip">Wishlist</span>
                 </a>
                 <a href="javascript:void(0);"
-                                        class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
-                                        data-product-id="{{ $productList->id }}">
+                                        class="box-icon btn-icon-action wishlist-btn {{ $product->isInWishlist() ? 'selected' : '' }}"
+                                        data-product-id="{{ $product->id }}">
                                          <span class="icon icon-heart"></span>
                                          <span class="tooltip">Wishlist</span>
                                      </a>

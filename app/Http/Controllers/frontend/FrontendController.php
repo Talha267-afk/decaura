@@ -92,7 +92,7 @@ class FrontendController extends Controller
 
         $sizes = Size::all();
 
-        return view('frontend.product.product_details', compact('productInfo', 'sizes', 'comments', 'productReviews', 'averageRating', 'ratingsPercentage', 'totalRatings', 'ratingsCount','$cartItems'));
+        return view('frontend.product.product_details', compact('productInfo', 'sizes', 'comments', 'productReviews', 'averageRating', 'ratingsPercentage', 'totalRatings', 'ratingsCount','cartItems'));
     }
 
 
@@ -140,7 +140,7 @@ public function checkout()
 {
     $cartItems = collect(session('cart', []));
 
-   
+
     return view('frontend.checkout',compact('cartItems'));
 }
 

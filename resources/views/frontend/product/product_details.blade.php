@@ -196,7 +196,7 @@
                                                 <h5 class="price-on-sale font-2">Rs.{{ $productInfo->price }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5
+                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5>
                                             @else
                                             @endif
                                             <div class="badges-on-sale text-btn-uppercase">
@@ -254,19 +254,20 @@
                                     <div>
                                         <div class="tf-product-info-by-btn mb_10">
                                             @if ($productInfo->availaiblity == 'Instock')
-                                                <a href="" data-bs-toggle="modal"
-                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart cart-btn"
-                                                    data-product-id="{{ $productInfo->id }}"><span>
+                                            <a href="" data-bs-toggle="modal"
+                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart cart-btn"
+                                                data-product-id="{{ $productInfo->id }}"><span>
 
 
-                                                        {{ collect(session('cart', []))->contains(fn($item) => $item['product_id'] == $productInfo->id) ? 'Remove from Cart' : 'Add to Cart' }}&nbsp;</span><span
-                                                        class="tf-qty-price total-price"></span></a>
-                                            @elseif ($productInfo->availaiblity == 'Outstock')
-                                                <a href="#shoppingCart"
+                                                    {{ collect(session('cart', []))->contains(fn($item) => $item['product_id'] == $productInfo->id) ? 'Remove from Cart' : 'Add to Cart' }}&nbsp;</span><span
+                                                    class="tf-qty-price total-price"></span></a>
+                                        @elseif ($productInfo->availaiblity == 'Outstock')
+                                            <a href="#shoppingCart"
+                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
+                                                    of Stock</span>
+                                                </a>
+                                        @endif
 
-                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
-                                                        of Stock</span></a>
-                                            @endif
 
 
                                                         @if(Auth::check())
@@ -284,6 +285,7 @@
                                         @else
                                         @endif
                                     </div>
+
                                     <div class="tf-product-info-help">
                                         <div class="tf-product-info-extra-link">
                                             <a href="#delivery_return" data-bs-toggle="modal"
@@ -431,7 +433,7 @@
                                                 @endforeach
                                             </div>
                                         </div>
-                                        >
+                                        
                                         <div>
                                             <div
                                                 class="btn-style-4 text-btn-uppercase letter-1 btn-comment-review btn-cancel-review">
