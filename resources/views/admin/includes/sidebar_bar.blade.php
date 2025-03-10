@@ -46,7 +46,12 @@
 
                     </ul>
                 </li>
-
+                <li>
+                    <a href="{{route('admin.order.list')}}" class="waves-effect waves-light">
+                        <i class="  mdi mdi-border-all"></i>
+                        <span> Orders </span>
+                    </a>
+                </li>
                 <li>
                     <a href="{{route('admin.contactInfo.add')}}" class="waves-effect waves-light">
                         <i class=" typcn typcn-contacts"></i>
