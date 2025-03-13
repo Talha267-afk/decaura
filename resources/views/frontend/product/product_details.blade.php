@@ -5,34 +5,19 @@
     {{-- <link rel="stylesheet" href="{{ 'frontend' }}/css/drift-basic.min.css"> --}}
 @endsection
 @section('body')
-<style>
-    .wishlist-btn .icon-heart {
-    color: rgb(141, 33, 33);
-    transition: color 0.3s ease;
-}
+    <style>
+        .wishlist-btn .icon-heart {
+            color: rgb(141, 33, 33);
+            transition: color 0.3s ease;
+        }
 
-.wishlist-btn.selected .icon-heart {
-    color: red;
-}
-
-
-</style>
+        .wishlist-btn.selected .icon-heart {
+            color: red;
+        }
+    </style>
 
 
-    <!-- breadcrumb -->
-    <div class="tf-breadcrumb">
-        <div class="container">
-            <div class="tf-breadcrumb-wrap">
-                <div class="tf-breadcrumb-list">
-                    <a href="{{ route('home') }}" class="text text-caption-1">Home</a>
-                    <i class="icon icon-arrRight"></i>
-                    <a href="#" class="text text-caption-1">Women</a>
-                    <i class="icon icon-arrRight"></i>
-                    <span class="text text-caption-1">{{ $productInfo->name ?? '' }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
+
     <!-- /breadcrumb -->
 
     <!-- tf-add-cart-success -->
@@ -190,13 +175,23 @@
                                     </div>
                                     <div class="tf-product-info-desc">
                                         <div class="tf-product-info-price">
+                                            @php
+                                                $newPrice = json_decode($productInfo->new_price, true);
+                                                $price = json_decode($productInfo->price, true);
+                                                $secondValue = collect($price)->first();
+                                                $size = json_decode($productInfo->size, true);
+                                                $newSize = collect($size)->first();
+
+                                            @endphp
+
                                             @if ($productInfo->sale)
-                                                <h5 class="price-on-sale font-2">Rs.{{ $productInfo->new_price }}</h5>
+                                                <h5 class="price-on-sale font-2">Rs.<span
+                                                        id="dynamic-price">{{ $newPrice[0] }}</span></h5>
                                             @else
-                                                <h5 class="price-on-sale font-2">Rs.{{ $productInfo->price }}</h5>
+                                                <h5 class="price-on-sale font-2">Rs.{{ $secondValue }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                                <h5 class="compare-at-price font-2">Rs.{{ $productInfo->price }}</h5>
+                                                <h5 class="compare-at-price font-2">Rs.{{ $secondValue }}</h5>
                                             @else
                                             @endif
                                             <div class="badges-on-sale text-btn-uppercase">
@@ -220,24 +215,32 @@
                                         <div class="d-flex justify-content-between mb_12">
                                             <div class="variant-picker-label">
                                                 Size:<span
-                                                    class="text-title variant-picker-label-value">{{ $productInfo->size }}</span>
+                                                    class="text-title variant-picker-label-value">{{ $newSize }}</span>
                                             </div>
                                             <a href="#size-guide" data-bs-toggle="modal"
                                                 class="size-guide text-title link">Size Guide</a>
                                         </div>
                                         <div class="variant-picker-values gap12">
-                                            @foreach ($sizes as $size)
+
+
+                                            @foreach ($sizes as $index => $size)
                                                 @php
-                                                    $sizeId = 'size-' . $loop->index;
+                                                    $sizeId = 'size-' . $index;
                                                 @endphp
                                                 <input type="radio" name="size1" id="{{ $sizeId }}"
                                                     value="{{ $size->size }}">
                                                 <label class="style-text size-btn" for="{{ $sizeId }}"
                                                     data-value="{{ $size->size }}"
-                                                    data-price="{{ $productInfo->new_price }}">
+                                                    data-price="{{ $newPrice[$index] }}">
                                                     <span class="text-title">{{ $size->size }}</span>
                                                 </label>
                                             @endforeach
+                                            <input type="hidden" id="selectedPrice" name="selected_price"
+                                                value="">
+
+
+
+
                                         </div>
 
                                     </div>
@@ -254,34 +257,37 @@
                                     <div>
                                         <div class="tf-product-info-by-btn mb_10">
                                             @if ($productInfo->availaiblity == 'Instock')
-                                            <a href="" data-bs-toggle="modal"
-                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart cart-btn"
-                                                data-product-id="{{ $productInfo->id }}"><span>
-
-
-                                                    {{ collect(session('cart', []))->contains(fn($item) => $item['product_id'] == $productInfo->id) ? 'Remove from Cart' : 'Add to Cart' }}&nbsp;</span><span
-                                                    class="tf-qty-price total-price"></span></a>
-                                        @elseif ($productInfo->availaiblity == 'Outstock')
-                                            <a href="#shoppingCart"
-                                                class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
-                                                    of Stock</span>
+                                                <a href="#" data-bs-toggle="modal"
+                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart cart-btn"
+                                                    data-product-id="{{ $productInfo->id }}" data-size=""
+                                                    data-price="">
+                                                    <span>
+                                                        {{ collect(session('cart', []))->contains(fn($item) => $item['product_id'] == $productInfo->id) ? 'Remove from Cart' : 'Add to Cart' }}
+                                                    </span>
+                                                    <span class="tf-qty-price total-price"></span>
                                                 </a>
-                                        @endif
+                                            @elseif ($productInfo->availaiblity == 'Outstock')
+                                                <a href="#shoppingCart"
+                                                    class="btn-style-2 flex-grow-1 text-btn-uppercase fw-6 btn-add-to-cart"><span>Out
+                                                        of Stock</span>
+                                                </a>
+                                            @endif
 
 
 
-                                                        @if(Auth::check())
-                                            <a href="javascript:void(0);"
-                                                class="box-icon hover-tooltip text-caption-2  btn-icon-action wishlist-btn {{ $productInfo->isInWishlist() ? 'selected' : '' }}"
-                                                data-product-id="{{ $productInfo->id }}">
-                                                <span class="icon icon-heart"></span>
-                                                <span class="tooltip text-caption-2">Wishlist</span>
-                                            </a>
+                                            @if (Auth::check())
+                                                <a href="javascript:void(0);"
+                                                    class="box-icon hover-tooltip text-caption-2  btn-icon-action wishlist-btn {{ $productInfo->isInWishlist() ? 'selected' : '' }}"
+                                                    data-product-id="{{ $productInfo->id }}">
+                                                    <span class="icon icon-heart"></span>
+                                                    <span class="tooltip text-caption-2">Wishlist</span>
+                                                </a>
                                             @endif
                                         </div>
                                         @if ($productInfo->availaiblity == 'Instock')
-                                            <a class="btn-style-3 text-btn-uppercase buyItNow" data-product-id="{{ $productInfo->id }}">Buy it now</a>
-
+                                            <a class="btn-style-3 text-btn-uppercase buyItNow"
+                                                data-product-id="{{ $productInfo->id }}" data-size=""
+                                                data-price="">Buy it now</a>
                                         @else
                                         @endif
                                     </div>
@@ -412,10 +418,12 @@
                                     <div class="tab-reviews-heading">
                                         <div class="top">
                                             <div class="text-center">
-                                                <div class="number title-display">{{ number_format($averageRating, 1) }}</div>
+                                                <div class="number title-display">{{ number_format($averageRating, 1) }}
+                                                </div>
                                                 <div class="list-star">
                                                     @for ($i = 1; $i <= 5; $i++)
-                                                        <i class="icon icon-star {{ $i <= $averageRating ? 'filled' : '' }}"></i>
+                                                        <i
+                                                            class="icon icon-star {{ $i <= $averageRating ? 'filled' : '' }}"></i>
                                                     @endfor
                                                 </div>
                                                 <p>({{ $totalRatings }} Ratings)</p>
@@ -433,7 +441,7 @@
                                                 @endforeach
                                             </div>
                                         </div>
-                                        
+
                                         <div>
                                             <div
                                                 class="btn-style-4 text-btn-uppercase letter-1 btn-comment-review btn-cancel-review">
@@ -446,7 +454,7 @@
                                     <div class="reply-comment style-1 cancel-review-wrap">
                                         <div
                                             class="d-flex mb_24 gap-20 align-items-center justify-content-between flex-wrap">
-                                            <h4 class="">{{$comments}} Comments</h4>
+                                            <h4 class="">{{ $comments }} Comments</h4>
                                             <div class="d-flex align-items-center gap-12">
                                                 <div class="text-caption-1">Sort by:</div>
                                                 <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
@@ -470,41 +478,44 @@
                                         </div>
                                         <div class="reply-comment-wrap">
                                             @foreach ($productReviews as $productReview)
-                                            <div class="reply-comment-item">
-                                                <div class="user">
-                                                    <div class="image">
-                                                        <img src="{{ asset('frontend') }}/images/avatar/user-default.jpg"
-                                                            alt="">
+                                                <div class="reply-comment-item">
+                                                    <div class="user">
+                                                        <div class="image">
+                                                            <img src="{{ asset('frontend') }}/images/avatar/user-default.jpg"
+                                                                alt="">
+                                                        </div>
+                                                        <div>
+                                                            <h6>
+                                                                <a href="#"
+                                                                    class="link">{{ $productReview->title }}</a>
+                                                            </h6>
+                                                            <div class="day text-secondary-2 text-caption-1">1 days ago
+                                                                &nbsp;&nbsp;&nbsp;-</div>
+                                                        </div>
                                                     </div>
-                                                    <div>
-                                                        <h6>
-                                                            <a href="#" class="link">{{$productReview->title}}</a>
-                                                        </h6>
-                                                        <div class="day text-secondary-2 text-caption-1">1 days ago
-                                                            &nbsp;&nbsp;&nbsp;-</div>
-                                                    </div>
+                                                    <p class="text-secondary">{{ $productReview->description }}</p>
                                                 </div>
-                                                <p class="text-secondary">{{$productReview->description}}</p>
-                                            </div>
-                                            <div class="reply-comment-item type-reply">
-                                                <div class="user">
-                                                    <div class="image">
-                                                        <img src="{{ asset('frontend') }}/images/avatar/user-modave.jpg"
-                                                            alt="">
+                                                <div class="reply-comment-item type-reply">
+                                                    <div class="user">
+                                                        <div class="image">
+                                                            <img src="{{ asset('frontend') }}/images/avatar/user-modave.jpg"
+                                                                alt="">
+                                                        </div>
+                                                        <div>
+                                                            <h6>
+                                                                <a href="#" class="link">Reply from Modave</a>
+                                                            </h6>
+                                                            <div class="day text-secondary-2 text-caption-1">1 days ago
+                                                                &nbsp;&nbsp;&nbsp;-</div>
+                                                        </div>
                                                     </div>
-                                                    <div>
-                                                        <h6>
-                                                            <a href="#" class="link">Reply from Modave</a>
-                                                        </h6>
-                                                        <div class="day text-secondary-2 text-caption-1">1 days ago
-                                                            &nbsp;&nbsp;&nbsp;-</div>
-                                                    </div>
+                                                    <p class="text-secondary">We love to hear it! Part of what we love most
+                                                        about Modave is how much it empowers store owners like yourself to
+                                                        build
+                                                        a beautiful website without having to hire a developer :) Thank you
+                                                        for
+                                                        this fantastic review!</p>
                                                 </div>
-                                                <p class="text-secondary">We love to hear it! Part of what we love most
-                                                    about Modave is how much it empowers store owners like yourself to build
-                                                    a beautiful website without having to hire a developer :) Thank you for
-                                                    this fantastic review!</p>
-                                            </div>
                                             @endforeach
 
 
@@ -803,7 +814,15 @@
 @endsection
 @section('custom-js')
     <script type="module" src="{{ asset('frontend') }}/js/model-viewer.min.js"></script>
-    {{-- <script type="module" src="{{asset('frontend')}}/js/zoom.js"></script> --}}
+    <script>
+        $(document).ready(function() {
+            $('.size-btn').click(function() {
+                var newPrice = $(this).data('price');
+                $('#dynamic-price').text(newPrice);
+            });
+        });
+    </script>
+
     <script>
         //ask question ajax
         $('#askQuestion').on("submit", function(e) {
@@ -825,10 +844,10 @@
             const form = $(this);
             const submitButton = form.find('button[type="submit"]');
 
-            ajaxCall('{{ route('product.review' , $productInfo->id) }}', form.serialize(), function(response) {
+            ajaxCall('{{ route('product.review', $productInfo->id) }}', form.serialize(), function(response) {
                 if (response.success) {
                     form[0].reset();
-                    }
+                }
             }, submitButton);
         });
 
@@ -840,6 +859,7 @@
 
                 let selectedSize = $("input[name='size1']:checked").val();
                 let quantity = $("input[name='quantity']").val();
+                let selectedPrice = $(".buyItNow").attr("data-price");
 
                 if (!selectedSize) {
                     $.growl.warning({
@@ -855,6 +875,7 @@
                         product_id: productId,
                         size: selectedSize,
                         quantity: quantity,
+                        price: selectedPrice,
                         _token: "{{ csrf_token() }}"
                     },
                     success: function(response) {
@@ -866,6 +887,101 @@
                         });
                     }
                 });
+            });
+        });
+        //         $(document).ready(function() {
+        //     $(".buyItNow, .cart-btn").on("click", function(event) {
+        //         event.preventDefault(); // Prevent default anchor behavior
+
+        //         let button = $(this);
+        //         let productId = button.data("product-id");
+
+        //         // Buy It Now functionality
+        //         if (button.hasClass("buyItNow")) {
+        //             let selectedSize = $("input[name='size1']:checked").val();
+        //             let quantity = $("input[name='quantity']").val();
+        //             let selectedPrice = $(".buyItNow").attr("data-price");
+
+        //             if (!selectedSize) {
+        //                 $.growl.warning({ message: "Please select a size!" });
+        //                 return;
+        //             }
+
+        //             $.ajax({
+        //                 url: "{{ route('cart') }}",
+        //                 type: "POST",
+        //                 data: {
+        //                     product_id: productId,
+        //                     size: selectedSize,
+        //                     quantity: quantity,
+        //                     price: selectedPrice, // Now storing price
+        //                     _token: "{{ csrf_token() }}"
+        //                 },
+        //                 success: function(response) {
+        //                     window.location.href = "{{ route('shoppingCart') }}"; // Redirect to shopping cart
+        //                 },
+        //                 error: function() {
+        //                     $.growl.error({ message: "Something went wrong!" });
+        //                 }
+        //             });
+        //         }
+
+        //         // Add to Cart / Remove from Cart functionality
+        //         else if (button.hasClass("cart-btn")) {
+        //             let isRemoveAction = button.hasClass("remove");
+
+        //             let selectedSize = isRemoveAction ? button.data("product-size") : $("input[name='size1']:checked").val();
+        //             let quantity = isRemoveAction ? 1 : $("input[name='quantity']").val();
+        //             let selectedPrice = button.attr('data-price');
+
+        //             if (!selectedSize && !isRemoveAction) {
+        //                 $.growl.warning({ message: "Please select a size!" });
+        //                 return;
+        //             }
+
+        //             $.ajax({
+        //                 url: "{{ route('cart') }}",
+        //                 type: "POST",
+        //                 data: {
+        //                     product_id: productId,
+        //                     size: selectedSize,
+        //                     quantity: quantity,
+        //                     price: selectedPrice,
+        //                     _token: "{{ csrf_token() }}"
+        //                 },
+        //                 success: function(response) {
+        //                     if (response.success === 'true') {
+        //                         $.growl.notice({ message: "Added to Cart!" });
+        //                     } else if (response.success === 'false') {
+        //                         $.growl.warning({ message: "Removed from Cart!" });
+        //                         button.closest(".cart-item").remove();
+        //                     }
+        //                 },
+        //                 error: function() {
+        //                     $.growl.error({ message: "Something went wrong!" });
+        //                 }
+        //             });
+        //         }
+        //     });
+        // });
+
+
+
+
+        $(document).ready(function() {
+            $(".size-btn").on("click", function() {
+                let selectedPrice = $(this).data("price");
+
+                // Update hidden input
+                $("#selectedPrice").val(selectedPrice);
+
+                // Update Add to Cart button
+                $(".btn-add-to-cart").attr("data-price", selectedPrice);
+                $(".btn-add-to-cart .total-price").text("Rs" + selectedPrice);
+
+                // Update Buy It Now button
+                $(".buyItNow").attr("data-price", selectedPrice);
+
             });
         });
     </script>

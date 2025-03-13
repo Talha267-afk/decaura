@@ -23,12 +23,12 @@ class WishlistController extends Controller
         ->get();
         return view('frontend.product.wishlist',compact('wishlistItems'));
     }
-    
+
 public function wishlistPost(Request $request)
 {
     $user = Auth::user();
     $product_id = $request->product_id;
-    
+
 
     if (!$user) {
         return response()->json([
@@ -64,6 +64,7 @@ public function cart(Request $request)
     $size=$request->size;
     $product = Product::find($product_id);
     $quantity=$request->quantity;
+    $price=$request->price;
 
     if (!$product) {
         return response()->json([
@@ -85,8 +86,8 @@ public function cart(Request $request)
     } else {
         $cart[$product_id] = [
             'product_id' => $product->id,
-            'name' => $product->name, 
-            'price' => $product->new_price,
+            'name' => $product->name,
+            'price' => $price,
             'quantity' => $quantity,
             'image_1' => $product->image_1,
             'image_2' => $product->image_2,

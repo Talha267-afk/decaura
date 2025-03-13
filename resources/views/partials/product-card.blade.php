@@ -26,7 +26,7 @@
                     <span class="icon icon-heart"></span>
                     <span class="tooltip">Wishlist</span>
                 </a>
-               
+
                                      @endif
 
                                      @php
@@ -50,9 +50,18 @@
         <div class="card-product-info">
             <a href="{{ route('product.details', $product->slug) }}" class="title link">{{ $product->name }}</a>
             <div class="tf-product-info-price">
+                @php
+                         $newPrice = json_decode($product->new_price, true);
+                                $firstValue = collect($newPrice)->first();
+                         $price = json_decode($product->price, true);
+                         $secondValue=collect($price)->first();
+
+
+                @endphp
+
                 @if ($product->sale)
-                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $product->new_price }}</p>
-                    <h5 class="compare-at-price font-2">PKR {{ $product->price }}</h5>
+                    <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $firstValue }}</p>
+                    <h5 class="compare-at-price font-2">PKR {{ $secondValue }}</h5>
                     <div class="badges-on-sale text-btn-uppercase">-{{ $product->sale }}%</div>
                 @else
                     <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2">PKR {{ $product->price }}</p>

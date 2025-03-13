@@ -44,6 +44,7 @@ class CheckoutController extends Controller
                 'address'=>$request->address,
                 'product_id'=>$product_ids,
                 'size'=>$size,
+                'total_price'=>$request->total_price
             ]);
 
 

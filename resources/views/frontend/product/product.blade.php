@@ -3,9 +3,9 @@
 @section('body')
 
 <style>
-    .wishlist-btn .icon-heart {
-    color: white;
-    transition: color 0.3s ease;
+   .wishlist-btn .icon-heart {
+        color: rgb(141, 33, 33);
+        transition: color 0.3s ease;
 }
 
 .wishlist-btn.selected .icon-heart {
@@ -159,7 +159,7 @@
                                 </a>
                                 <div class="list-product-btn">
 
-
+                                    @if(Auth::check())
 
                                     <a href="javascript:void(0);"
                                         class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
@@ -167,14 +167,15 @@
                                          <span class="icon icon-heart"></span>
                                          <span class="tooltip">Wishlist</span>
                                      </a>
+                                     @endif
 
 
                                 </div>
 
 
-                            <div class="list-btn-main cart-btn" data-product-id="{{ $productList->id }}">
-                                <a href="javascript:void(0);" class="btn-main-product toggle-cart">
-                                    {{ in_array($productList->id, $cart) ? 'Remove from Cart' : 'Add to Cart' }}
+                            <div class="list-btn-main" >
+                                <a href="{{ route('product.details',$productList->slug) }}" class="btn-main-product toggle-cart">
+                                    View Product
                                 </a>
                             </div>
                             </div>
@@ -183,15 +184,23 @@
                                 <a href="{{ route('product.details', $productList->slug) }}" class="title link">{{$productList->name}}</a>
                                 <div class="tf-product-info-desc">
                                     <div class="tf-product-info-price">
+                                        @php
+                                        $newPrice = json_decode($productList->new_price, true);
+                                               $firstValue = collect($newPrice)->first();
+                                        $price = json_decode($productList->price, true);
+                                        $secondValue=collect($price)->first();
+
+
+                               @endphp
                                         @if ($productList->price)
-                                        <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2 ">PKR {{$productList->new_price}}</p>
+                                        <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2 ">PKR {{$firstValue}}</p>
                                         @else
-                                        <p class="price-on-sale font-2">PKR {{$productList->price}}</p>
+                                        <p class="price-on-sale font-2">PKR {{$secondValue}}</p>
                                         @endif
 
 
                                         @if ($productList->sale)
-                                        <p class="compare-at-price font-2">PKR {{$productList->price}}</>
+                                        <p class="compare-at-price font-2">PKR {{$secondValue}}</>
                                         @else
                                         @endif
                                         <div class="badges-on-sale text-btn-uppercase">
