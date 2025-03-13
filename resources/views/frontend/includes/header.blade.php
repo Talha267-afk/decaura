@@ -136,7 +136,7 @@
             </div>
             <div class="col-xl-3 col-md-4 col-3">
                 <ul class="nav-icon d-flex justify-content-end align-items-center">
-                    <li class="nav-search"><a href="#search" data-bs-toggle="modal" class="nav-icon-item">
+                    {{-- <li class="nav-search"><a href="#search" data-bs-toggle="modal" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -145,7 +145,8 @@
                                 <path d="M21.35 21.0004L17 16.6504" stroke="#181818" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                        </a></li>
+                        </a>
+                    </li> --}}
                     <li class="nav-account">
                         <a href="#" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -171,6 +172,7 @@
 
                         </div>
                     </li>
+                    @if(Auth::check())
                     <li class="nav-wishlist"><a href="{{ route('wishlist') }}" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -181,6 +183,7 @@
                             </svg>
                         </a>
                     </li>
+                    @endif
                     @php
                        $cartItems = collect(session('cart', []));
                        $count = $cartItems->count();

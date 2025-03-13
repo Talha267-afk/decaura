@@ -29,7 +29,6 @@
                                 <div class="col-lg-6 ">
                                     <form id="addProduct">
                                         @csrf
-                                        {{-- @dd($viewProduct) --}}
                                         <div class="form-group">
                                             <label>First Name</label>
                                             <input disabled value="{{$viewProduct->first_name ?? ''}}"  type="text" name="name" class="form-control" />
@@ -39,8 +38,13 @@
                                             <input disabled  value="{{$viewProduct->email ?? ''}}" type="text" name="name" class="form-control" />
                                         </div>
                                         <div class="form-group">
+                                            @php
+                                            $productNames = App\Models\Product::whereIn('id', $viewProduct->product_id)->pluck('name')->toArray();
+                                            $productNamesString = implode(', ', $productNames);
+                                        @endphp
+
                                             <label>Product Name</label>
-                                            <input disabled value="{{ is_array($viewProduct->product_id) ? implode(', ', $viewProduct->product_id) : $viewProduct->product_id }}"
+                                            <input disabled value="{{ $productNamesString }}"
                                                    type="text" name="name" class="form-control" />
                                         </div>
                                         <div class="form-group">
@@ -51,6 +55,10 @@
                                         <div class="form-group">
                                             <label>Street</label>
                                             <input  disabled value="{{$viewProduct->street ?? ''}}" type="text" name="name" class="form-control" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Total Price</label>
+                                            <input  disabled value="{{$viewProduct->total_price    ?? ''}}" type="text" name="name" class="form-control" />
                                         </div>
                                 </div>
                                 <div class="col-lg-6 ">

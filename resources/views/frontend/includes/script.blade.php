@@ -81,6 +81,8 @@ $(document).ready(function() {
 
         let selectedSize = isRemoveAction ? button.data("product-size") : $("input[name='size1']:checked").val();
         let quantity = isRemoveAction ? 1 : $("input[name='quantity']").val(); // Quantity isn't needed when removing
+        let selectedPrice = this.getAttribute('data-price');
+
 
         // If adding to cart, ensure size is selected
         if (!selectedSize && !isRemoveAction) {
@@ -95,6 +97,7 @@ $(document).ready(function() {
                 product_id: productId,
                 size: selectedSize,
                 quantity: quantity,
+                price: selectedPrice,
                 _token: "{{ csrf_token() }}"
             },
             success: function(response) {
@@ -111,6 +114,7 @@ $(document).ready(function() {
         });
     });
 });
+
 
 
 

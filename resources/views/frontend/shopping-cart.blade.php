@@ -52,6 +52,7 @@
                                $subTotal = $cartItems->sum(function ($item) {
                                    return $item['price'] * $item['quantity'];
                                });
+                            //    @dd($cartItems);
                                @endphp
 
                             @foreach ($cartItems as $item)
@@ -93,7 +94,7 @@
                                     <div class="cart-price text-button price-on-sale">Rs.{{ $totalPrice }}</div>
                                 </td>
                                 <td data-cart-title="Remove" class="remove-cart">
-                                    <div class="text-button tf-btn-remove remove cart-btn" data-product-id="{{ $item['product_id'] }}"
+                                    <div class="text-button tf-btn-remove remove cart-btn " data-product-id="{{ $item['product_id'] }}"
                                         style="color: red; cursor: pointer;">
                                         Remove
 

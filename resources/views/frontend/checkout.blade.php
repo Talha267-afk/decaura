@@ -1,62 +1,71 @@
 @extends('frontend.layout.layout')
 @section('body')
-<div class="page-title" style="background-image: url({{asset('frontend/images')}}/section/page-title.jpg);">
-    <div class="container">
-        <h3 class="heading text-center">Check Out</h3>
-        <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-            <li><a class="link" href="index.html">Homepage</a></li>
-            <li><i class="icon-arrRight"></i></li>
-            <li><a class="link" href="shop-default-grid.html">Shop</a></li>
-            <li><i class="icon-arrRight"></i></li>
-            <li>View Cart</li>
-        </ul>
+    <div class="page-title" style="background-image: url({{ asset('frontend/images') }}/section/page-title.jpg);">
+        <div class="container">
+            <h3 class="heading text-center">Check Out</h3>
+            <ul class="breadcrumbs d-flex align-items-center justify-content-center">
+                <li><a class="link" href="index.html">Homepage</a></li>
+                <li><i class="icon-arrRight"></i></li>
+                <li><a class="link" href="shop-default-grid.html">Shop</a></li>
+                <li><i class="icon-arrRight"></i></li>
+                <li>View Cart</li>
+            </ul>
+        </div>
     </div>
-</div>
-<!-- /page-title -->
-<!-- Section checkout -->
-<section>
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-6">
-                <div class="flat-spacing tf-page-checkout">
-                    @if(!Auth::user())
-                    <div class="wrap">
-                        <div class="title-login">
-                            <p>Already have an account?</p>
-                            <a href="{{ route('login') }}" class="text-button">Login here</a>
+    <!-- /page-title -->
+    <!-- Section checkout -->
+    @php
+    $cartItems = collect(session('cart', []));
+
+    $subTotal = $cartItems->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+@endphp
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="flat-spacing tf-page-checkout">
+                        @if (!Auth::user())
+                            <div class="wrap">
+                                <div class="title-login">
+                                    <p>Already have an account?</p>
+                                    <a href="{{ route('login') }}" class="text-button">Login here</a>
+                                </div>
+                                <form class="login-box">
+                                    <div class="grid-2">
+                                        <input type="text" placeholder="Your name/Email">
+                                        <input type="password" placeholder="Password">
+                                    </div>
+                                    <button class="tf-btn" type="submit"><span class="text">Login</span></button>
+                                </form>
+                            </div>
+                        @endif
+                        <div class="wrap">
+                            <h5 class="title">Information</h5>
+                            <form class="info-box" id="checkout">
+                                @csrf
+                                <input type="hidden" name="total_price" value="{{ $subTotal ?? '' }}">
+                                <div class="grid-2">
+                                    <input type="text" placeholder="First Name*" name="first_name">
+                                    <input type="text" placeholder="Last Name*" name="last_name">
+                                </div>
+                                <div class="grid-2">
+                                    <input type="email" placeholder="Email Address*" name="email">
+                                    <input type="number" placeholder="Phone Number*" name="number">
+                                </div>
+
+                                <div class="grid-2">
+                                    <input type="text" placeholder="Town/City*" name="city">
+                                    <input type="text" placeholder="Street,..." name="street">
+                                </div>
+
+                                <textarea placeholder="Address..." name="address"></textarea>
+                                <button type="submit" class="tf-btn btn-reset">Proceed to Checkout</button>
+                            </form>
                         </div>
-                        <form class="login-box">
-                            <div class="grid-2">
-                                <input type="text" placeholder="Your name/Email">
-                                <input type="password" placeholder="Password">
-                            </div>
-                            <button class="tf-btn" type="submit"><span class="text">Login</span></button>
-                        </form>
-                    </div>
-                    @endif
-                    <div class="wrap">
-                        <h5 class="title">Information</h5>
-                        <form class="info-box" id="checkout">
-                            @csrf
-                            <div class="grid-2">
-                                <input type="text" placeholder="First Name*" name="first_name">
-                                <input type="text" placeholder="Last Name*" name="last_name">
-                            </div>
-                            <div class="grid-2">
-                                <input type="email" placeholder="Email Address*" name="email">
-                                <input type="number" placeholder="Phone Number*" name="number">
-                            </div>
-
-                            <div class="grid-2">
-                                <input type="text" placeholder="Town/City*" name="city">
-                                <input type="text" placeholder="Street,..." name="street">
-                            </div>
-
-                            <textarea placeholder="Address..." name="address"></textarea>
-                            <button type="submit" class="tf-btn btn-reset">Proceed to Checkout</button>
-                        </form>
-                    </div>
-                    {{-- <div class="wrap">
+                        {{-- <div class="wrap">
                         <h5 class="title">Choose payment Option:</h5>
                         <form class="form-payment">
                             <div class="payment-box" id="payment-box">
@@ -103,44 +112,42 @@
                             <button class="tf-btn btn-reset">Payment</button>
                         </form>
                     </div> --}}
+                    </div>
                 </div>
-            </div>
-            <div class="col-xl-1">
-                <div class="line-separation"></div>
-            </div>
-            <div class="col-xl-5">
-                <div class="flat-spacing flat-sidebar-checkout">
-                    <div class="sidebar-checkout-content">
-                        <h5 class="title">Shopping Cart</h5>
-                        <div class="list-product">
-                            @php
-                            $cartItems = collect(session('cart', []));
+                <div class="col-xl-1">
+                    <div class="line-separation"></div>
+                </div>
+                <div class="col-xl-5">
+                    <div class="flat-spacing flat-sidebar-checkout">
+                        <div class="sidebar-checkout-content">
+                            <h5 class="title">Shopping Cart</h5>
+                            <div class="list-product">
 
-$subTotal = $cartItems->sum(function ($item) {
-return $item['price'] * $item['quantity'];
-});
-
-                        @endphp
-                            @foreach($cartItems as $item)
-                            <div class="item-product">
-                                <a href="product-detail.html" class="img-product">
-                                    <img src="{{asset('storage/'. $item['image_1'])}}" alt="img-product">
-                                </a>
-                                <div class="content-box">
-                                    <div class="info">
-                                        <a href="product-detail.html" class="name-product link text-title">{{ $item['name'] }}</a>
-                                        <div class="variant text-caption-1 text-secondary"><span class="size">Size:</span><span class="color">{{ $item['size'] }}</span></div>
+                                @foreach ($cartItems as $item)
+                                    <div class="item-product">
+                                        <a href="product-detail.html" class="img-product">
+                                            <img src="{{ asset('storage/' . $item['image_1']) }}" alt="img-product">
+                                        </a>
+                                        <div class="content-box">
+                                            <div class="info">
+                                                <a href="product-detail.html"
+                                                    class="name-product link text-title">{{ $item['name'] }}</a>
+                                                <div class="variant text-caption-1 text-secondary"><span
+                                                        class="size">Size:</span><span
+                                                        class="color">{{ $item['size'] }}</span></div>
+                                            </div>
+                                            @php
+                                                $quantity = $item['quantity'];
+                                                $price = $item['price'];
+                                                $totalPrice = $quantity * $price;
+                                            @endphp
+                                            <div class="total-price text-button"><span
+                                                    class="count">{{ $item['quantity'] }}</span>X<span
+                                                    class="price">Rs.{{ $totalPrice }}</span></div>
+                                        </div>
                                     </div>
-                                    @php
-                                            $quantity=$item['quantity'];
-                                $price=$item['price'];
-                                $totalPrice=$quantity*$price;
-                                    @endphp
-                                    <div class="total-price text-button"><span class="count">{{ $item['quantity'] }}</span>X<span class="price">Rs.{{ $totalPrice }}</span></div>
-                                </div>
-                            </div>
-                            @endforeach
-                            {{-- <div class="item-product">
+                                @endforeach
+                                {{-- <div class="item-product">
                                 <a href="product-detail.html" class="img-product">
                                     <img src="{{asset('frontend/images')}}/products/womens/women-1.jpg" alt="img-product">
                                 </a>
@@ -164,8 +171,8 @@ return $item['price'] * $item['quantity'];
                                     <div class="total-price text-button"><span class="count">1</span>X<span class="price">$60.00</span></div>
                                 </div>
                             </div> --}}
-                        </div>
-                        {{-- <div class="sec-discount">
+                            </div>
+                            {{-- <div class="sec-discount">
                             <div dir="ltr" class="swiper tf-sw-categories" data-preview="2.25" data-tablet="3" data-mobile-sm="2.5" data-mobile="1.2" data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide">
@@ -228,45 +235,44 @@ return $item['price'] * $item['quantity'];
                             </div>
                             <p>Discount code is only used for orders with a total value of products over $500.00</p>
                         </div> --}}
-                        <div class="sec-total-price">
-                            <div class="top">
-                                <div class="item d-flex align-items-center justify-content-between text-button">
-                                    <span>Shipping</span>
-                                    <span>Free</span>
+                            <div class="sec-total-price">
+                                <div class="top">
+                                    <div class="item d-flex align-items-center justify-content-between text-button">
+                                        <span>Shipping</span>
+                                        <span>Free</span>
+                                    </div>
+                                    <div class="item d-flex align-items-center justify-content-between text-button">
+                                        <span>Discounts</span>
+                                        <span>-$80.00</span>
+                                    </div>
                                 </div>
-                                <div class="item d-flex align-items-center justify-content-between text-button">
-                                    <span>Discounts</span>
-                                    <span>-$80.00</span>
+                                <div class="bottom">
+                                    <h5 class="d-flex justify-content-between">
+                                        <span>Total</span>
+                                        <span class="total-price-checkout">Rs.{{ $subTotal }}</span>
+                                    </h5>
                                 </div>
-                            </div>
-                            <div class="bottom">
-                                <h5 class="d-flex justify-content-between">
-                                    <span>Total</span>
-                                    <span class="total-price-checkout">Rs.{{ $subTotal }}</span>
-                                </h5>
                             </div>
                         </div>
                     </div>
                 </div>
+
+
+
             </div>
-
-
-
         </div>
-    </div>
-</section>
-
+    </section>
 @endsection
 @section('custom-js')
-<script>
-      $('#checkout').on("submit", function(e) {
-        e.preventDefault();
-        ajaxCall('{{ route('checkoutPost') }}', $(this).serialize(), function(response) {
-            if (response.success) {
+    <script>
+        $('#checkout').on("submit", function(e) {
+            e.preventDefault();
+            ajaxCall('{{ route('checkoutPost') }}', $(this).serialize(), function(response) {
+                if (response.success) {
 
-                redirectTo('{{ route('home') }}');
-            }
-        }, $(this).find('button[type="submit"]'));
-    });
+                    redirectTo('{{ route('home') }}');
+                }
+            }, $(this).find('button[type="submit"]'));
+        });
     </script>
 @endsection

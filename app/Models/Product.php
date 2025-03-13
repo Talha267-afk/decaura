@@ -25,6 +25,10 @@ class Product extends Model
             ]
         ];
     }
+    protected $casts=[
+        'size'=>'array',
+        'price'=>'array'
+    ];
     public function isInWishlist()
 {
     return Wishlist::where('user_id', auth()->id())->where('product_id', $this->id)->exists();

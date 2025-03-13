@@ -1,6 +1,11 @@
 @extends('admin.layout.layout')
 @section('title', 'Add Products')
 @section('body')
+@section('custom-css')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.1.0/dist/css/multi-select-tag.css">
+<link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+
+@endsection
     <div class="content-page">
         <div class="content">
 
@@ -80,17 +85,15 @@
                                         <option>Outstock</option>
                                     </select>
                                     <label>Size</label>
-                                    <select name="size" class="form-control select2 mb-3">
-                                        <option selected disabled>Select Size</option>
-
+                                    <select name="size[]" class="form-control select2 mb-3" id="size" multiple>
                                         @foreach ($sizes as $size)
-                                            <option>{{ $size->size }}</option>
+                                            <option value="{{ $size->size }}">{{ $size->size }}</option>
                                         @endforeach
                                     </select>
                                     <div class="form-group">
                                         <label>Price</label>
                                         <div>
-                                            <input name="price" type="integer" class="form-control" placeholder="Enter Product Price" />
+                                            <input name="price" type="integer" class="form-control" placeholder="Enter Product Price"  autofocus/>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -169,6 +172,10 @@
     </div>
 @endsection
 @section('custom-js')
+<script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.1.0/dist/js/multi-select-tag.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+
     <script>
         $('#addProduct').on("submit", function(e) {
             e.preventDefault();
@@ -179,5 +186,14 @@
                 }
             }, $(this).find('button[type="submit"]'));
         });
+    </script>
+    <script>
+        new MultiSelectTag('size')
+    </script>
+    <script>
+        var input = document.querySelector('input[name=price]');
+
+// initialize Tagify on the above input node reference
+new Tagify(input)
     </script>
 @endsection

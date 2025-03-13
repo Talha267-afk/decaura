@@ -37,15 +37,16 @@ class ProductController extends Controller
     }
 
     //post funtion to add products
-    public function store(Request $request)
+
+public function store(Request $request)
 {
     try {
         $request->validate([
             'name' => 'required',
             'availaiblity' => 'required',
             'category_id' => 'required|integer|exists:categories,id',
-            'price' => 'required|numeric|min:0',
-            'size' => 'required',
+            'price' => 'required',
+            'size' => 'required|array',
             'sale' => 'nullable|numeric',
             'days' => 'required|numeric',
             'stars' => 'required',
@@ -57,9 +58,25 @@ class ProductController extends Controller
             'description' => 'required',
         ]);
 
-        $price = $request->price;
-        $sale = $request->sale;
-        $finalPrice = $price - ($price * ($sale / 100));
+        $pricesArray = json_decode($request->price, true);
+
+        if (!is_array($pricesArray)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid price format',
+            ]);
+        }
+
+        $sale = $request->sale ?? 0;
+
+        $prices = array_column($pricesArray, 'value');
+        $newPrices = array_map(function ($price) use ($sale) {
+            return round($price - ($price * ($sale / 100)), 2);
+        }, $prices);
+
+        $sizes = json_encode($request->size);
+        $prices = json_encode($prices);
+        $newPrices = json_encode($newPrices);
 
         $fileHandler = new FileHandler();
         $imagePaths = [];
@@ -74,9 +91,7 @@ class ProductController extends Controller
             'name',
             'availaiblity',
             'category_id',
-            'size',
             'sale',
-            'price',
             'days',
             'stars',
             'new_arrival',
@@ -84,7 +99,9 @@ class ProductController extends Controller
             'best_seller',
             'description'
         ]), [
-            'new_price' => $finalPrice,
+            'size' => $sizes,
+            'price' => $prices,
+            'new_price' => $newPrices, 
         ], $imagePaths));
 
         return response()->json([
@@ -98,6 +115,8 @@ class ProductController extends Controller
         ]);
     }
 }
+
+
 
 
 

@@ -65,7 +65,7 @@
 <!-- /auto popup  -->
 
 <!-- search -->
-<div class="modal fade modal-search" id="search">
+{{-- <div class="modal fade modal-search" id="search">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="d-flex justify-content-between align-items-center">
@@ -164,7 +164,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 <!-- /search -->
 
 
@@ -719,7 +719,6 @@
                 </div>
                 @php
     $cartItems = collect(session('cart', []));
-   
            @endphp
                 <div class="wrap">
                     @if($cartItems->isNotEmpty())
@@ -740,8 +739,17 @@
                                 <div class="tf-mini-cart-items">
                                     @if($cartItems->isNotEmpty())
 
+                                    @php
+                                     $grandTotal = 0;
+                                   @endphp
                                     @foreach($cartItems as $item)
-                                    <div class="tf-mini-cart-item file-delete">
+                                    @php
+                                    $quantity = $item['quantity'];
+                                    $price = $item['price'];
+                                    $totalPrice = $quantity * $price;
+                                    $grandTotal += $totalPrice;
+                                @endphp
+                                     <div class="tf-mini-cart-item file-delete">
                                         <div class="tf-mini-cart-image">
                                             <img class="lazyload"
                                                 data-src="{{ asset('storage/'. $item['image_1']) }}"
@@ -760,12 +768,7 @@
                                             <div
                                                 class="d-flex align-items-center justify-content-between flex-wrap gap-12">
                                                 <div class="text-secondary-2">{{ $item['size'] }}</div>
-                                                @php
-                                                    $quantity=$item['quantity'];
-                                                    $price=$item['price'];
-                                                    $totalPrice=$quantity*$price;
-                                              
-                                                @endphp
+                                               
                                                 <div class="text-button">{{ $item['quantity'] }}X{{ $item['price'] }}PKR</div>
                                             </div>
                                         </div>
@@ -778,11 +781,11 @@
                             </div>
                         </div>
                         <div class="tf-mini-cart-bottom">
-                            
+
                             <div class="tf-mini-cart-bottom-wrap">
                                 <div class="tf-cart-totals-discounts">
                                     <h5>Subtotal</h5>
-                                    <h5 class="tf-totals-total-value">Rs. 0</h5>
+                                    <h5 class="tf-totals-total-value">Rs.{{ number_format($grandTotal, 2) }}</h5>
                                 </div>
                                 <div class="tf-cart-checkbox">
                                     <div class="tf-checkbox-wrapp">
@@ -793,7 +796,7 @@
                                         </div>
                                     </div>
                                     <label for="CartDrawer-Form_agree">
-                                        I agree with 
+                                        I agree with
                                         <a href="#" title="Terms of Service">Terms & Conditions</a>
                                     </label>
                                 </div>
