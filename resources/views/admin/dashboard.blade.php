@@ -32,7 +32,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Products</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$products}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$products ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 30.4k</p> --}}
                             </div>
                         </div>
@@ -48,7 +48,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Categories</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$categories}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$categories ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 1250</p> --}}
                             </div>
 
@@ -81,7 +81,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Orders</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$orders}}</span><i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$orders ?? ''}}</span><i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 40.33k</p> --}}
                             </div>
                         </div>
@@ -99,7 +99,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Accepted Orders</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$acceptedOrders}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$acceptedOrders ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 956</p> --}}
                             </div>
 
@@ -116,7 +116,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Rejected Orders</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$rejectedOrders}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$rejectedOrders ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 956</p> --}}
                             </div>
                         </div>
@@ -128,11 +128,11 @@
                     <div class="card widget-box-three">
                         <div class="card-body">
                             <div class="float-right mt-2">
-                                <i class="fas fa-times-circle display-3 m-0"></i>
+                                <i class="fas fa-hourglass-half display-3 m-0"></i>
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Pending Orders</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$pendingOrders}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$pendingOrders ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 956</p> --}}
                             </div>
                         </div>
@@ -148,7 +148,7 @@
                             </div>
                             <div class="overflow-hidden">
                                 <p class="text-uppercase font-weight-medium text-truncate mb-2">Rejistered Users</p>
-                                <h2 class="mb-0"><span data-plugin="counterup">{{$user}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
+                                <h2 class="mb-0"><span data-plugin="counterup">{{$user ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 956</p> --}}
                             </div>
                         </div>
