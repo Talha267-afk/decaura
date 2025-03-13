@@ -41,7 +41,6 @@
                         <li><a href="{{route('admin.category.list')}}">Categories</a></li>
                         <li><a href="{{route('admin.size.list')}}">Sizes</a></li>
                         <li><a href="{{route('admin.product.list')}}">Product</a></li>
-                        <li><a href="{{route('admin.product.reviewList')}}">Product Reviews</a></li>
 
 
                     </ul>
@@ -80,6 +79,13 @@
                     </a>
 
                 </li>
+                <li>
+                    <a href="{{route('admin.product.reviewList')}}" class="waves-effect waves-light">
+                    <i class=" mdi mdi-message-processing-outline"></i>
+                    <span>Product Reviews</span>
+                </a>
+                </li>
+
 
 
 
@@ -92,15 +98,7 @@
 
         <div class="clearfix"></div>
 
-        <div class="help-box">
-            <h5 class="text-muted mt-0">For Help ?</h5>
-            <p class=""><span class="text-info">Email:</span>
-                <br /> support@support.com
-            </p>
-            <p class="mb-0"><span class="text-info">Call:</span>
-                <br /> (+123) 123 456 789
-            </p>
-        </div>
+
 
     </div>
     <!-- Sidebar -left -->

@@ -147,7 +147,7 @@
                                 <i class="fas fa-user-plus display-3 m-0"></i>
                             </div>
                             <div class="overflow-hidden">
-                                <p class="text-uppercase font-weight-medium text-truncate mb-2">Rejistered Users</p>
+                                <p class="text-uppercase font-weight-medium text-truncate mb-2">Registered Users</p>
                                 <h2 class="mb-0"><span data-plugin="counterup">{{$user ?? ''}}</span> <i class="mdi mdi-arrow-up text-success font-24"></i></h2>
                                 {{-- <p class="text-muted mt-2 m-0"><span class="font-weight-medium">Last:</span> 956</p> --}}
                             </div>

@@ -59,11 +59,11 @@
 
                             <tr class="tf-cart-item file-delete">
                                 <td class="tf-cart-item_product">
-                                    <a href="{{ route('product.details',$item['product_id']) }}" class="img-box">
+                                    <a href="{{ route('product.details',$item['slug']) }}" class="img-box">
                                         <img src="{{asset('storage/' . $item['image_1'])}}" alt="product">
                                     </a>
                                     <div class="cart-info">
-                                        <a href="{{ route('product.details',$item['product_id']) }}" class="cart-title link">{{ $item['name'] }}</a>
+                                        <a href="{{ route('product.details',$item['slug']) }}" class="cart-title link">{{ $item['name'] }}</a>
 
                                     </div>
                                 </td>
@@ -79,9 +79,7 @@
                                 <td data-cart-title="Total" class="tf-cart-item_total text-center">
                                     <div class="cart-total text-button total-price">{{ $item['size'] }}</div>
                                 </td>
-                                {{-- <td data-cart-title="Remove" class="remove-cart">
-                                    <span class="remove icon icon-close"></span>
-                                </td> --}}
+                               
 
                                    @php
                                 $quantity=$item['quantity'];
@@ -132,20 +130,7 @@
                                         <span class="price">Rs.0</span>
                                     </label>
                                 </fieldset>
-                                <fieldset class="ship-item">
-                                    <input type="radio" name="ship-check" class="tf-check-rounded" id="local">
-                                    <label for="local">
-                                        <span>Local:</span>
-                                        <span class="price">Rs.0</span>
-                                    </label>
-                                </fieldset>
-                                <fieldset class="ship-item">
-                                    <input type="radio" name="ship-check" class="tf-check-rounded" id="rate">
-                                    <label for="rate">
-                                        <span>Flat Rate:</span>
-                                        <span class="price">Rs.0</span>
-                                    </label>
-                                </fieldset>
+                               
                             </div>
                         </div>
                         <h5 class="total-order d-flex justify-content-between align-items-center">
