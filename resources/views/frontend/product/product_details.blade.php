@@ -18,31 +18,6 @@
 
 
 
-    <!-- /breadcrumb -->
-
-    <!-- tf-add-cart-success -->
-    {{-- <div class="tf-add-cart-success">
-        <div class="tf-add-cart-heading">
-            <h5>Shopping Cart</h5>
-            <i class="icon icon-close tf-add-cart-close"></i>
-        </div>
-        <div class="tf-add-cart-product">
-            <div class="image">
-                <img class=" ls-is-cached lazyloaded" data-src="{{ asset('frontend') }}/images/products/womens/women-3.jpg"
-                    alt="" src="{{ asset('frontend') }}/images/products/womens/women-3.jpg">
-            </div>
-            <div class="content">
-                <div class="text-title">
-                    <a class="link" href="product-detail.html">Biker-style leggings</a>
-                </div>
-                <div class="text-caption-1 text-secondary-2">Green, XS, Cotton</div>
-                <div class="text-title">$68.00</div>
-            </div>
-        </div>
-        <a href="shopping-cart.html" class="tf-btn w-100 btn-fill radius-4"><span class="text text-btn-uppercase">View
-                cart</span></a>
-    </div> --}}
-    <!-- /tf-add-cart-success -->
 
 
     <!-- Product_Main -->
@@ -165,7 +140,7 @@
                                                         src="{{ asset('frontend') }}/images/stars/half-star.png"
                                                         class="img-fluid">
                                                 @endif
-                                                <div class="text text-caption-1">(134 reviews)</div>
+                                                <div class="text text-caption-1">({{ $comments }} reviews)</div>
                                             </div>
                                             <div class="tf-product-info-sold">
                                                 <i class="icon icon-lightning"></i>
@@ -888,82 +863,7 @@
                     }
                 });
             });
-        });
-        //         $(document).ready(function() {
-        //     $(".buyItNow, .cart-btn").on("click", function(event) {
-        //         event.preventDefault(); // Prevent default anchor behavior
-
-        //         let button = $(this);
-        //         let productId = button.data("product-id");
-
-        //         // Buy It Now functionality
-        //         if (button.hasClass("buyItNow")) {
-        //             let selectedSize = $("input[name='size1']:checked").val();
-        //             let quantity = $("input[name='quantity']").val();
-        //             let selectedPrice = $(".buyItNow").attr("data-price");
-
-        //             if (!selectedSize) {
-        //                 $.growl.warning({ message: "Please select a size!" });
-        //                 return;
-        //             }
-
-        //             $.ajax({
-        //                 url: "{{ route('cart') }}",
-        //                 type: "POST",
-        //                 data: {
-        //                     product_id: productId,
-        //                     size: selectedSize,
-        //                     quantity: quantity,
-        //                     price: selectedPrice, // Now storing price
-        //                     _token: "{{ csrf_token() }}"
-        //                 },
-        //                 success: function(response) {
-        //                     window.location.href = "{{ route('shoppingCart') }}"; // Redirect to shopping cart
-        //                 },
-        //                 error: function() {
-        //                     $.growl.error({ message: "Something went wrong!" });
-        //                 }
-        //             });
-        //         }
-
-        //         // Add to Cart / Remove from Cart functionality
-        //         else if (button.hasClass("cart-btn")) {
-        //             let isRemoveAction = button.hasClass("remove");
-
-        //             let selectedSize = isRemoveAction ? button.data("product-size") : $("input[name='size1']:checked").val();
-        //             let quantity = isRemoveAction ? 1 : $("input[name='quantity']").val();
-        //             let selectedPrice = button.attr('data-price');
-
-        //             if (!selectedSize && !isRemoveAction) {
-        //                 $.growl.warning({ message: "Please select a size!" });
-        //                 return;
-        //             }
-
-        //             $.ajax({
-        //                 url: "{{ route('cart') }}",
-        //                 type: "POST",
-        //                 data: {
-        //                     product_id: productId,
-        //                     size: selectedSize,
-        //                     quantity: quantity,
-        //                     price: selectedPrice,
-        //                     _token: "{{ csrf_token() }}"
-        //                 },
-        //                 success: function(response) {
-        //                     if (response.success === 'true') {
-        //                         $.growl.notice({ message: "Added to Cart!" });
-        //                     } else if (response.success === 'false') {
-        //                         $.growl.warning({ message: "Removed from Cart!" });
-        //                         button.closest(".cart-item").remove();
-        //                     }
-        //                 },
-        //                 error: function() {
-        //                     $.growl.error({ message: "Something went wrong!" });
-        //                 }
-        //             });
-        //         }
-        //     });
-        // });
+        }); 
 
 
 
@@ -972,14 +872,11 @@
             $(".size-btn").on("click", function() {
                 let selectedPrice = $(this).data("price");
 
-                // Update hidden input
                 $("#selectedPrice").val(selectedPrice);
 
-                // Update Add to Cart button
                 $(".btn-add-to-cart").attr("data-price", selectedPrice);
                 $(".btn-add-to-cart .total-price").text("Rs" + selectedPrice);
 
-                // Update Buy It Now button
                 $(".buyItNow").attr("data-price", selectedPrice);
 
             });

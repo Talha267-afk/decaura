@@ -38,7 +38,6 @@
                                         <th>Name</th>
                                         <th>Category</th>
                                         <th>Availaibility</th>
-                                        <th>Price</th>
                                         <th>Image</th>
                                         <th>Action</th>
                                     </tr>
@@ -50,7 +49,6 @@
                                         <td>{{$product->name}}</td>
                                         <td>{{$product->category->category}}</td>
                                         <td>{{$product->availaiblity}}</td>
-                                        <td>{{$product->price}}</td>
                                         <td> <img src="{{ asset('storage/' . $product->image_1) }}"
                                             style="border-radius: 15px; width:30px;height:30px" alt=""></td>
                                         <td>

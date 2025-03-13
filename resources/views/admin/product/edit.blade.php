@@ -1,6 +1,12 @@
 @extends('admin.layout.layout')
 @section('title', 'Edit Products')
 @section('body')
+@section('custom-css')
+<link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+
+@endsection
     <div class="content-page">
         <div class="content">
             <!-- Start Content-->
@@ -76,18 +82,15 @@
                                     </select>
 
                                     <label>Size</label>
-                                    <select name="size" class="form-control select2 mb-3">
-                                        <option selected>Select Size</option>
+                                    <select name="size[]" class="form-control select2 mb-3" id="size" multiple>
                                         @foreach ($sizes as $size)
-                                        <option selected>{{$editProduct->size}}</option>
-                                        <option >{{ $size->size }}</option>
+                                            <option value="{{ $size->size }}" selected>{{ $size->size }}</option>
                                         @endforeach
                                     </select>
-
                                     <div class="form-group">
                                         <label>Price</label>
                                         <div>
-                                            <input value="{{$editProduct->price}}" name="price" type="text" class="form-control" placeholder="Enter Product Price" />
+                                            <input name="price" value="{{ $editProduct->price }}" type="integer" class="form-control" placeholder="Enter Product Price"  autofocus/>
                                         </div>
                                     </div>
 
@@ -182,16 +185,28 @@
     </div>
 @endsection
 @section('custom-js')
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#size').select2({
+            placeholder: "Select sizes",
+            allowClear: true
+        });
+    });
+    
+            var input = document.querySelector('input[name=price]');
+    new Tagify(input)
+        </script>
     <script>
         $('#editProduct').on("submit", function(e) {
             e.preventDefault();
             const formData = new FormData($(this)[0]);
             ajaxCall('{{ route('admin.product.update' , $editProduct->id) }}', formData, function(response) {
-                // if (response.success) {
-                //     redirectTo('{{ route('admin.product.list') }}');
-                // }
+             
                 if (response.success) {
-                        location.reload();
+                        redirectTo('{{route('admin.product.list') }}');
                     }
             }, $(this).find('button[type="submit"]'));
         });

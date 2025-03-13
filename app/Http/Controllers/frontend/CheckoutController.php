@@ -46,6 +46,7 @@ class CheckoutController extends Controller
                 'size'=>$size,
                 'total_price'=>$request->total_price
             ]);
+            session()->forget('cart');
 
 
 

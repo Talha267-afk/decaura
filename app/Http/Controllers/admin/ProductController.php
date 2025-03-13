@@ -133,7 +133,7 @@ public function store(Request $request)
                 'availaiblity' => 'required',
                 'category_id' => 'required',
                 'size' => 'required',
-                'price' => 'required|numeric|min:0',
+                'price' => 'required',
                 'days' => 'required',
                 'stars' => 'required',
                 'new_arrival' => 'nullable',
@@ -143,9 +143,25 @@ public function store(Request $request)
 
             ]);
 
-            $price = $request->price;
-            $sale = $request->sale;
-            $finalPrice = $price - ($price * ($sale / 100));
+            $pricesArray = json_decode($request->price, true);
+
+            if (!is_array($pricesArray)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid price format',
+                ]);
+            }
+    
+            $sale = $request->sale ?? 0;
+    
+            $prices = array_column($pricesArray, 'value');
+            $newPrices = array_map(function ($price) use ($sale) {
+                return round($price - ($price * ($sale / 100)), 2);
+            }, $prices);
+    
+            $sizes = json_encode($request->size);
+            $prices = json_encode($prices);
+            $newPrices = json_encode($newPrices);
 
             $fileHandler = new FileHandler();
             $imagePaths = [];
@@ -177,8 +193,10 @@ public function store(Request $request)
                 'on_sale',
                 'description'
             ]), [
-                'new_price' => $finalPrice,
-            ], $imagePaths));
+                'size' => $sizes,
+                'price' => $prices,
+                'new_price' => $newPrices, 
+                ], $imagePaths));
 
             return response()->json([
                 'success' => true,

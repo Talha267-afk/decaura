@@ -2,8 +2,9 @@
 @section('title', 'Add Products')
 @section('body')
 @section('custom-css')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.1.0/dist/css/multi-select-tag.css">
 <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
 
 @endsection
     <div class="content-page">
@@ -52,7 +53,7 @@
                                         <div class="form-group">
                                             <label>Sale</label>
                                             <div>
-                                                <input name="sale" type="integer" class="form-control"
+                                                <input name="sale" type="number" class="form-control"
                                                     placeholder="Enter Sale Percentage" />
                                             </div>
                                         </div>
@@ -175,6 +176,8 @@
 <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.1.0/dist/js/multi-select-tag.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+
 
     <script>
         $('#addProduct').on("submit", function(e) {
@@ -188,12 +191,14 @@
         });
     </script>
     <script>
-        new MultiSelectTag('size')
-    </script>
-    <script>
-        var input = document.querySelector('input[name=price]');
+$(document).ready(function() {
+    $('#size').select2({
+        placeholder: "Select sizes",
+        allowClear: true
+    });
+});
 
-// initialize Tagify on the above input node reference
+        var input = document.querySelector('input[name=price]');
 new Tagify(input)
     </script>
 @endsection
