@@ -8,6 +8,8 @@
 <script type="text/javascript" src="{{ asset('frontend') }}/js/wow.min.js"></script>
 <script type="text/javascript" src="{{ asset('frontend') }}/js/multiple-modal.js"></script>
 <script type="text/javascript" src="{{ asset('frontend') }}/js/main.js"></script>
+<script type="text/javascript" src="{{ asset('frontend') }}/js/popup.js"></script>
+
 <script src="{{ asset('admin') }}/assets/js/jquery.growl.js"></script>
 <script src="{{ asset('admin') }}/assets/js/ajax.js"></script>
 {{-- <script src="{{asset('frontend')}}/js/sibforms.js"></script> --}}
