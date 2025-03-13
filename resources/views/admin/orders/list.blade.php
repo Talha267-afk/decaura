@@ -63,7 +63,7 @@
 
                                             </td>
                                             <td>
-                                                @if($order->status ===0)
+                                                @if($order->status == 0)
                                                 <button class="btn btn-success btn-sm updateStatus"
                                                     data-id="{{ $order->id }}" data-status="1">
                                                     <i class="fas fa-check"></i>
