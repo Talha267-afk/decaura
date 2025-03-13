@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
 <head>
@@ -9,44 +8,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="description" content="Themesflat Modave, Multipurpose eCommerce Template">
 
-  @include('frontend.includes.head')
-  @yield('custom-css')
+    @include('frontend.includes.head')
+    @yield('custom-css')
 
 </head>
 
 <body class="preload-wrapper popup-loader">
 
     @include('frontend.includes.wp_button')
-    <!-- Scroll Top -->
     @include('frontend.includes.scroll')
-
-    <!-- preload -->
     @include('frontend.includes.loader')
-    <!-- /preload -->
 
     <div id="wrapper">
-        <!-- Top Bar-->
         @include('frontend.includes.header')
-        <!-- /Header -->
-        <!-- Slider -->
         @yield('body')
-        <!-- /Iconbox -->
-        <!-- Footer -->
-       @include('frontend.includes.footer')
-        <!-- /Footer -->
-
-
-
+        @include('frontend.includes.footer')
     </div>
 
-    <!-- auto popup  -->
     @include('frontend.includes.modal')
-    <!-- /quickAdd -->
 
-    <!-- Javascript -->
+   <!-- Fake Sales Popup -->
+<div class="sales-popup" id="salesPopup">
+    <button class="close-btn" id="closePopup">&times;</button> <!-- Small Close Button -->
+    <img id="salesPopupImg" src="" alt="Product Image">
+    <div class="sales-popup-content">
+        <p><span class="buyer-name" id="buyerName"></span> just purchased a <span id="salesPopupText"></span>!</p>
+        <small id="timeAgo"></small>
+    </div>
+</div>
+
     @include('frontend.includes.script')
     @yield('custom-js')
+
+    <script>
+        var productImages = {!! json_encode([
+            asset('frontend/images/products/popup/1.jpg'),
+            asset('frontend/images/products/popup/2.jpg'),
+            asset('frontend/images/products/popup/3.jpg'),
+            asset('frontend/images/products/popup/4.jpg'),
+            asset('frontend/images/products/popup/5.jpg')
+        ]) !!};
+    </script>
 </body>
-
-
 </html>

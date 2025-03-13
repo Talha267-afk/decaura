@@ -12,6 +12,8 @@
   <link rel="shortcut icon" href="{{asset('frontend')}}/images/logo/favicon.png">
   <link rel="apple-touch-icon-precomposed" href="{{asset('frontend')}}/images/logo/favicon.png">
   <link href="{{asset('frontend')}}/css/wp-button.css" rel="stylesheet" type="text/css" id="app-stylesheet" />
+  <link href="{{asset('frontend')}}/css/popup.css" rel="stylesheet" type="text/css" id="app-stylesheet" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 
