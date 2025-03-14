@@ -64,18 +64,24 @@
                                             </td>
                                             <td>
                                                 @if($order->status == 0)
-                                                <button class="btn btn-success btn-sm updateStatus"
+                                                <button class="btn btn-success  updateStatus"
                                                     data-id="{{ $order->id }}" data-status="1">
                                                     <i class="fas fa-check"></i>
                                                 </button>
 
-                                                <button class="btn btn-danger btn-sm updateStatus"
+                                                <button class="btn btn-danger  updateStatus"
                                                     data-id="{{ $order->id }}" data-status="2">
                                                     <i class="fas fa-times"></i>
                                                 </button>
                                                 @endif
+                                                @if ($order->status != 0)
                                                 <a href="{{ route('admin.order.view', $order->id) }}"
-                                                    class="btn btn-dark btn-sm"><i class="fas fa-eye"></i></a>
+                                                    class="btn btn-dark "><i class="fas fa-eye"></i></a>
+                                                    <button onclick="deleteOrder('{{$order->id}}' , $(this))" href="" class="btn btn-danger ">
+                                                        <i class="mdi mdi-trash-can-outline"></i>
+                                                    </button>
+                                                @endif
+
                                             </td>
                                         </tr>
                                     @endforeach
@@ -114,6 +120,30 @@
                 }, button);
             });
         });
+
+        $('#datatable').DataTable();
+
+function deleteOrder(id) {
+   Swal.fire({
+       title: 'Are you sure?',
+       text: "You won't be able to revert this!",
+       icon: 'warning',
+       showCancelButton: true,
+       confirmButtonColor: '#3085d6',
+       cancelButtonColor: '#d33',
+       confirmButtonText: 'Yes, delete it!'
+   }).then((result) => {
+       if (result.isConfirmed) {
+           ajaxCall('{{ route('admin.order.delete', '') }}/' + id, {
+               _token: '{{ csrf_token() }}'
+           }, function(response) {
+               if (response.success) {
+                   location.reload();
+               }
+           }, false, 'DELETE');
+       }
+   });
+}
     </script>
 
 @endsection

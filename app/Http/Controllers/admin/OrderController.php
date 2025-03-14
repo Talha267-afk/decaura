@@ -34,4 +34,26 @@ class OrderController extends Controller
             'message' => 'Status Updated'
         ]);
     }
+
+    //order delete function
+    public function delete($id)
+    {
+        try{
+            $orderDelete = Checkout::find($id);
+
+        if ($orderDelete) {
+            $orderDelete->delete();
+            return response()->json([
+                'success' => true,
+                'message' => 'Order Deleted'
+            ]);
+        }
+        }
+        catch(Throwable $t){
+            return response()->json([
+                'success' => false,
+                'message' => $t->getMessage()
+            ]);
+        }
+    }
 }
