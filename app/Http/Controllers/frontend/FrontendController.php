@@ -42,7 +42,7 @@ class FrontendController extends Controller
             $query->where('on_sale', '1');
         })->with('category')->limit(8)->get();
 
-        return view('frontend.home', compact('sliders', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale','productCount'));
+        return view('frontend.home', compact('sliders','category', 'categories' , 'testimonials' , 'productNewArrival', 'productBestSeller', 'productOnSale','productCount'));
     }
 
 
@@ -139,9 +139,12 @@ public function shoppingCart()
 public function checkout()
 {
     $cartItems = collect(session('cart', []));
-
-
     return view('frontend.checkout',compact('cartItems'));
+}
+
+//view page function of terms and conditions
+public function termsAndConditions(){
+    return view('frontend.terms');
 }
 
 
