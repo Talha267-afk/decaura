@@ -50,23 +50,23 @@
                                 <div class="tf-collapse-content">
                                     <ul class="footer-menu-list">
                                         <li class="text-caption-1">
-                                            <a href="about-us.html" class="footer-menu_item">About Us</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">About Us</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Our Stories</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Our Stories</a>
                                         </li>
                                         <li class="text-caption-1">
                                             <a href="#" class="footer-menu_item">Size Guide</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="contact.html" class="footer-menu_item">Contact us</a>
+                                            <a href="{{Route('contactUs')}}" class="footer-menu_item">Contact us</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Career</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Career</a>
                                         </li>
-                                        <li class="text-caption-1">
+                                        {{-- <li class="text-caption-1">
                                             <a href="my-account.html" class="footer-menu_item">My Account</a>
-                                        </li>
+                                        </li> --}}
                                     </ul>
                                 </div>
                             </div>
@@ -77,22 +77,22 @@
                                 <div class="tf-collapse-content">
                                     <ul class="footer-menu-list">
                                         <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Shipping</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Shipping</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Return & Refund</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Return & Refund</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Privacy Policy</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Privacy Policy</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="term-of-use.html" class="footer-menu_item">Terms & Conditions</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Terms & Conditions</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="FAQs.html" class="footer-menu_item">Orders FAQs</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Orders FAQs</a>
                                         </li>
                                         <li class="text-caption-1">
-                                            <a href="wish-list.html" class="footer-menu_item">My Wishlist</a>
+                                            <a href="{{Route('wishlist')}}" class="footer-menu_item">My Wishlist</a>
                                         </li>
                                     </ul>
                                 </div>

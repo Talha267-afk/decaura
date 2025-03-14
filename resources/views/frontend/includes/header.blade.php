@@ -127,7 +127,7 @@
                             <a href="{{ route('product.shop') }}" class="item-link">Shop</a>
                         </li>
                         <li class="menu-item">
-                            <a href="{{ route('contactUs') }}" class="item-link">Contact</a>
+                            <a href="{{ route('contactUs') }}" class="item-link">Contact Us</a>
                         </li>
 
 

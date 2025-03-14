@@ -66,8 +66,8 @@
 }
 .close-btn {
     position: absolute;
-    top: 5px;
-    right: 5px;
+    top: 1px;
+    right: 1px;
     background: none;
     border: none;
     font-size: 18px;
@@ -82,5 +82,16 @@
     border-radius: 50%;
     transition: background 0.2s ease-in-out;
 }
+@media (max-width: 480px) {
+    .sales-popup {
+        width: 400px;
+    }
+    .close-btn {
+        top: 0px;
+        right: 0px;
+    }
+
+}
+
 
 

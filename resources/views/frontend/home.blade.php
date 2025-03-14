@@ -82,7 +82,7 @@
                     </div>
                     <div class="d-flex d-lg-none sw-pagination-collection sw-dots type-circle justify-content-center"></div>
                 </div>
-                @if ($category->count() > 5)
+                @if ($categories->count() > 5)
                     <div class="nav-prev-collection d-none d-lg-flex nav-sw style-line nav-sw-left"><i
                             class="icon icon-arrLeft"></i></div>
                     <div class="nav-next-collection d-none d-lg-flex nav-sw style-line nav-sw-right"><i
