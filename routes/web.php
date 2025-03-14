@@ -82,6 +82,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::get('/list' , [OrderController::class , 'list'])->name('list');
             Route::get('/view/{id}' , [OrderController::class , 'view'])->name('view');
             Route::post('/status' , [OrderController::class , 'status'])->name('status');
+            Route::delete('/delete/{id}' , [OrderController::class , 'delete'])->name('delete');
+
         });
 
 
