@@ -2,44 +2,47 @@
 @section('title', 'Shop')
 @section('body')
 
-<style>
-   .wishlist-btn .icon-heart {
-        color: rgb(141, 33, 33);
-        transition: color 0.3s ease;
-}
+    <style>
+        .wishlist-btn .icon-heart {
+            color: rgb(141, 33, 33);
+            transition: color 0.3s ease;
+        }
 
-.wishlist-btn.selected .icon-heart {
-    color: red;
-}
+        .wishlist-btn.selected .icon-heart {
+            color: red;
+        }
+
+        .bg-img {
+            color: white;
+        }
+    </style>
+    <div class="page-title" style="background-image: url({{ asset('frontend') }}/images/section/page-title.jpg);">
+        <div class="container-full">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="heading text-center bg-img">Shop</h3>
+                    <ul class="breadcrumbs d-flex align-items-center justify-content-center">
+                        <li>
+                            <a class="link bg-img" href="{{ route('home') }}">Home</a>
+                        </li>
 
 
-</style>
-
-
-
-
-
-
-
-
-    <!-- page-title -->
-    <div class="page-title">
-        <div class="container">
-            <h3 class="heading text-center">Women</h3>
-            <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-                <li><a class="link" href="index.html">Homepage</a></li>
-                <li><i class="icon-arrRight"></i>Women</li>
-            </ul>
+                        <li>
+                            <i class="icon-arrRight"></i>
+                        </li>
+                        <li>
+                            Shop
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
-    <!-- /page-title -->
     <!-- Section product -->
     <section class="flat-spacing">
         <div class="container">
             <div class="tf-shop-control">
                 <div class="tf-control-filter">
-                    {{-- <a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="filterShop" class="tf-btn-filter"><span
-                            class="icon icon-filter"></span><span class="text">Filters</span></a> --}}
                     <div class="d-none d-lg-flex shop-sale-text">
                         <i class="icon icon-checkCircle"></i>
                         <a href="" class="text-caption-1">Shop sale items only</a>
@@ -105,32 +108,6 @@
                         </div>
                     </li>
                 </ul>
-                <div class="tf-control-sorting">
-                    <p class="d-none d-lg-block text-caption-1">Sort by:</p>
-                    <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
-                        <div class="btn-select">
-                            <span class="text-sort-value">Best selling</span>
-                            <span class="icon icon-arrow-down"></span>
-                        </div>
-                        <div class="dropdown-menu">
-                            <div class="select-item" data-sort-value="best-selling">
-                                <span class="text-value-item">Best selling</span>
-                            </div>
-                            <div class="select-item" data-sort-value="a-z">
-                                <span class="text-value-item">Alphabetically, A-Z</span>
-                            </div>
-                            <div class="select-item" data-sort-value="z-a">
-                                <span class="text-value-item">Alphabetically, Z-A</span>
-                            </div>
-                            <div class="select-item" data-sort-value="price-low-high">
-                                <span class="text-value-item">Price, low to high</span>
-                            </div>
-                            <div class="select-item" data-sort-value="price-high-low">
-                                <span class="text-value-item">Price, high to low</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="wrapper-control-shop">
                 <div class="meta-filter-shop">
@@ -143,69 +120,67 @@
 
                 <div class="tf-grid-layout wrapper-shop tf-col-4" id="gridLayout">
                     @foreach ($productLists as $productList)
-
                         <!--  product card -->
                         <div class="card-product grid" data-availability="Out of stock" data-brand="adidas">
                             <div class="card-product-wrapper">
                                 <a href="{{ route('product.details', $productList->slug) }}" class="product-img">
                                     <img class="lazyload img-product"
                                         data-src="{{ asset('storage/' . $productList->image_1) }}"
-                                        src="{{ asset('storage/' . $productList->image_1) }}"
-                                        alt="image-product">
+                                        src="{{ asset('storage/' . $productList->image_1) }}" alt="image-product">
                                     <img class="lazyload img-hover"
                                         data-src="{{ asset('storage/' . $productList->image_2) }}"
-                                        src="{{ asset('storage/' . $productList->image_2) }}"
-                                        alt="image-product">
+                                        src="{{ asset('storage/' . $productList->image_2) }}" alt="image-product">
                                 </a>
                                 <div class="list-product-btn">
 
-                                    @if(Auth::check())
-
-                                    <a href="javascript:void(0);"
-                                        class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
-                                        data-product-id="{{ $productList->id }}">
-                                         <span class="icon icon-heart"></span>
-                                         <span class="tooltip">Wishlist</span>
-                                     </a>
-                                     @endif
+                                    @if (Auth::check())
+                                        <a href="javascript:void(0);"
+                                            class="box-icon btn-icon-action wishlist-btn {{ $productList->isInWishlist() ? 'selected' : '' }}"
+                                            data-product-id="{{ $productList->id }}">
+                                            <span class="icon icon-heart"></span>
+                                            <span class="tooltip">Wishlist</span>
+                                        </a>
+                                    @endif
 
 
                                 </div>
 
 
-                            <div class="list-btn-main" >
-                                <a href="{{ route('product.details',$productList->slug) }}" class="btn-main-product toggle-cart">
-                                    View Product
-                                </a>
-                            </div>
+                                <div class="list-btn-main">
+                                    <a href="{{ route('product.details', $productList->slug) }}"
+                                        class="btn-main-product toggle-cart">
+                                        View Product
+                                    </a>
+                                </div>
                             </div>
 
                             <div class="card-product-info">
-                                <a href="{{ route('product.details', $productList->slug) }}" class="title link">{{$productList->name}}</a>
+                                <a href="{{ route('product.details', $productList->slug) }}"
+                                    class="title link">{{ $productList->name }}</a>
                                 <div class="tf-product-info-desc">
                                     <div class="tf-product-info-price">
                                         @php
-                                        $newPrice = json_decode($productList->new_price, true);
-                                               $firstValue = collect($newPrice)->first();
-                                        $price = json_decode($productList->price, true);
-                                        $secondValue=collect($price)->first();
+                                            $newPrice = json_decode($productList->new_price, true);
+                                            $firstValue = collect($newPrice)->first();
+                                            $price = json_decode($productList->price, true);
+                                            $secondValue = collect($price)->first();
 
-
-                               @endphp
+                                        @endphp
                                         @if ($productList->price)
-                                        <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2 ">PKR {{$firstValue}}</p>
+                                            <p style="font-size: 17px; font-weight:600" class="price-on-sale font-2 ">PKR
+                                                {{ $firstValue }}</p>
                                         @else
-                                        <p class="price-on-sale font-2">PKR {{$secondValue}}</p>
+                                            <p class="price-on-sale font-2">PKR {{ $secondValue }}</p>
                                         @endif
 
 
                                         @if ($productList->sale)
-                                        <p class="compare-at-price font-2">PKR {{$secondValue}}</>
-                                        @else
+                                            <p class="compare-at-price font-2">PKR {{ $secondValue }}</>
+                                            @else
                                         @endif
                                         <div class="badges-on-sale text-btn-uppercase">
                                             @if ($productList->sale)
-                                            -{{$productList->sale}}%
+                                                -{{ $productList->sale }}%
                                             @else
                                             @endif
                                         </div>
@@ -223,7 +198,8 @@
                             <li class="disabled"><span class="pagination-item text-button">«</span></li>
                         @else
                             <li>
-                                <a href="{{ $productLists->previousPageUrl() }}" class="pagination-item text-button">«</a>
+                                <a href="{{ $productLists->previousPageUrl() }}"
+                                    class="pagination-item text-button">«</a>
                             </li>
                         @endif
 
@@ -234,7 +210,8 @@
                                 </li>
                             @else
                                 <li>
-                                    <a href="{{ $url }}" class="pagination-item text-button">{{ $page }}</a>
+                                    <a href="{{ $url }}"
+                                        class="pagination-item text-button">{{ $page }}</a>
                                 </li>
                             @endif
                         @endforeach

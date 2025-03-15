@@ -157,7 +157,7 @@
                 <!-- end col -->
             </div>
             <!-- end row -->
-
+{{-- 
             <div class="row">
                 <div class="col-xl-4">
                     <div class="card-box">
@@ -197,7 +197,7 @@
                 </div>
                 <!-- end col -->
 
-            </div>
+            </div> --}}
             <!-- end row -->
 
 

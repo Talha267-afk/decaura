@@ -430,26 +430,7 @@
                                         <div
                                             class="d-flex mb_24 gap-20 align-items-center justify-content-between flex-wrap">
                                             <h4 class="">{{ $comments }} Comments</h4>
-                                            <div class="d-flex align-items-center gap-12">
-                                                <div class="text-caption-1">Sort by:</div>
-                                                <div class="tf-dropdown-sort" data-bs-toggle="dropdown">
-                                                    <div class="btn-select">
-                                                        <span class="text-sort-value">Most Recent</span>
-                                                        <span class="icon icon-arrow-down"></span>
-                                                    </div>
-                                                    <div class="dropdown-menu">
-                                                        <div class="select-item active">
-                                                            <span class="text-value-item">Most Recent</span>
-                                                        </div>
-                                                        <div class="select-item">
-                                                            <span class="text-value-item">Oldest</span>
-                                                        </div>
-                                                        <div class="select-item">
-                                                            <span class="text-value-item">Most Popular</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            
                                         </div>
                                         <div class="reply-comment-wrap">
                                             @foreach ($productReviews as $productReview)
@@ -470,7 +451,7 @@
                                                     </div>
                                                     <p class="text-secondary">{{ $productReview->description }}</p>
                                                 </div>
-                                                <div class="reply-comment-item type-reply">
+                                                {{-- <div class="reply-comment-item type-reply">
                                                     <div class="user">
                                                         <div class="image">
                                                             <img src="{{ asset('frontend') }}/images/avatar/user-modave.jpg"
@@ -490,7 +471,7 @@
                                                         a beautiful website without having to hire a developer :) Thank you
                                                         for
                                                         this fantastic review!</p>
-                                                </div>
+                                                </div> --}}
                                             @endforeach
 
 
@@ -863,7 +844,7 @@
                     }
                 });
             });
-        }); 
+        });
 
 
 
