@@ -3,19 +3,23 @@
 @section('custom-css')
     <link rel="stylesheet" href="{{ asset('frontend') }}/css/drift-basic.min.css">
     <link rel="stylesheet" href="{{ asset('frontend') }}/css/photoswipe.css">
+    <style>
+        .bg-img{
+            color: white;
+        }
+
+    </style>
 @endsection
 @section('body')
-
-
     <!-- page-title -->
     <div class="page-title" style="background-image: url({{ asset('frontend') }}/images/section/page-title.jpg);">
         <div class="container-full">
             <div class="row">
                 <div class="col-12">
-                    <h3 class="heading text-center">Contact Us</h3>
+                    <h3 class="heading text-center bg-img">Contact Us</h3>
                     <ul class="breadcrumbs d-flex align-items-center justify-content-center">
                         <li>
-                            <a class="link" href="{{ route('home') }}">Home</a>
+                            <a class="link bg-img" href="{{ route('home') }}">Home</a>
                         </li>
 
 

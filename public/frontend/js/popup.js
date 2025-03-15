@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Show new popup every 20 seconds
-    setInterval(showSalesPopup, 20000);
+    setInterval(showSalesPopup, 60000);
 
     // Show first popup immediately
     showSalesPopup();
