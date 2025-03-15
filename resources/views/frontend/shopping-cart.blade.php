@@ -79,7 +79,7 @@
                                 <td data-cart-title="Total" class="tf-cart-item_total text-center">
                                     <div class="cart-total text-button total-price">{{ $item['size'] }}</div>
                                 </td>
-                               
+
 
                                    @php
                                 $quantity=$item['quantity'];
@@ -130,7 +130,7 @@
                                         <span class="price">Rs.0</span>
                                     </label>
                                 </fieldset>
-                               
+
                             </div>
                         </div>
                         <h5 class="total-order d-flex justify-content-between align-items-center">
@@ -141,7 +141,7 @@
                             <fieldset class="check-agree">
                                 <input type="checkbox" id="check-agree" class="tf-check-rounded" checked>
                                 <label for="check-agree">
-                                    I agree with the <a href="term-of-use.html">terms and conditions</a>
+                                    I agree with the <a href="{{ route('terms.and.conditions') }}">terms and conditions</a>
                                 </label>
                             </fieldset>
                             <a href="{{ route('checkout') }}" class="tf-btn btn-reset">Process To Checkout</a>

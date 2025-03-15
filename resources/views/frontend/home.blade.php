@@ -62,7 +62,7 @@
                                     </a>
                                     <div class="collection-content text-center">
                                         <div>
-                                            <a href="shop-collection.html" class="cls-title">
+                                            <a href="{{ route('product.shop', $category->slug) }}" class="cls-title">
                                                 <h6 class="text text-capitalize">{{ $category->category }}</h6>
                                                 <i class="icon icon-arrowUpRight"></i>
                                             </a>

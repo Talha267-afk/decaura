@@ -21,6 +21,7 @@ class WishlistController extends Controller
         $wishlistItems = Wishlist::where('user_id', $userId)
         ->with('product')
         ->get();
+        // dd($wishlistItems);
         return view('frontend.product.wishlist',compact('wishlistItems'));
     }
 

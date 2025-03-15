@@ -56,6 +56,10 @@
                                             <label>Street</label>
                                             <input  disabled value="{{$viewProduct->street ?? ''}}" type="text" name="name" class="form-control" />
                                         </div>
+                                        <div class="form-group">
+                                            <label>Total Price</label>
+                                            <input  disabled value="{{$viewProduct->total_price    ?? ''}}" type="text" name="name" class="form-control" />
+                                        </div>
 
                                 </div>
                                 <div class="col-lg-6 ">
@@ -68,6 +72,10 @@
                                         <input  disabled value="{{$viewProduct->number ?? ''}}" type="text" name="name" class="form-control" />
                                     </div>
                                     <div class="form-group">
+                                        <label>Quantity</label>
+                                        <input disabled value="{{$viewProduct->quantity ?? ''}}"  type="text" name="name" class="form-control" />
+                                    </div>
+                                    <div class="form-group">
                                         <label>Order Id</label>
                                         <input disabled value="{{$viewProduct->order_id ?? ''}}"  type="text" name="name" class="form-control" />
                                     </div>
@@ -75,10 +83,7 @@
                                         <label>City</label>
                                         <input disabled value="{{$viewProduct->city ?? ''}}"  type="text" name="name" class="form-control" />
                                     </div>
-                                    <div class="form-group">
-                                        <label>Total Price</label>
-                                        <input  disabled value="{{$viewProduct->total_price    ?? ''}}" type="text" name="name" class="form-control" />
-                                    </div>
+
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="form-group">

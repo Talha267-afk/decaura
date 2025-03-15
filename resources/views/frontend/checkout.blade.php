@@ -20,7 +20,7 @@
     $subTotal = $cartItems->sum(function ($item) {
         return $item['price'] * $item['quantity'];
     });
-
+    $quantity = $cartItems->pluck('quantity')->all(); // Extract all 'quantity' values as an array
 @endphp
     <section>
         <div class="container">
@@ -47,6 +47,7 @@
                             <form class="info-box" id="checkout">
                                 @csrf
                                 <input type="hidden" name="total_price" value="{{ $subTotal ?? '' }}">
+                                    <input type="hidden" name="quantity" value="{{ implode(',', $quantity) }}">
                                 <div class="grid-2">
                                     <input type="text" placeholder="First Name*" name="first_name">
                                     <input type="text" placeholder="Last Name*" name="last_name">
@@ -143,7 +144,7 @@
                                             @endphp
                                             <div class="total-price text-button"><span
                                                     class="count">{{ $item['quantity'] }}</span>X<span
-                                                    class="price">Rs.{{ $totalPrice }}</span></div>
+                                                    class="price">Rs.{{ $price }}</span></div>
                                         </div>
                                     </div>
                                 @endforeach

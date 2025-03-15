@@ -74,13 +74,11 @@
                                                     <i class="fas fa-times"></i>
                                                 </button>
                                                 @endif
-                                                @if ($order->status != 0)
                                                 <a href="{{ route('admin.order.view', $order->id) }}"
                                                     class="btn btn-dark "><i class="fas fa-eye"></i></a>
                                                     <button onclick="deleteOrder('{{$order->id}}' , $(this))" href="" class="btn btn-danger ">
                                                         <i class="mdi mdi-trash-can-outline"></i>
                                                     </button>
-                                                @endif
 
                                             </td>
                                         </tr>

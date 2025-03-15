@@ -101,7 +101,7 @@ public function store(Request $request)
         ]), [
             'size' => $sizes,
             'price' => $prices,
-            'new_price' => $newPrices, 
+            'new_price' => $newPrices,
         ], $imagePaths));
 
         return response()->json([
@@ -151,14 +151,14 @@ public function store(Request $request)
                     'message' => 'Invalid price format',
                 ]);
             }
-    
+
             $sale = $request->sale ?? 0;
-    
+
             $prices = array_column($pricesArray, 'value');
             $newPrices = array_map(function ($price) use ($sale) {
                 return round($price - ($price * ($sale / 100)), 2);
             }, $prices);
-    
+
             $sizes = json_encode($request->size);
             $prices = json_encode($prices);
             $newPrices = json_encode($newPrices);
@@ -195,7 +195,7 @@ public function store(Request $request)
             ]), [
                 'size' => $sizes,
                 'price' => $prices,
-                'new_price' => $newPrices, 
+                'new_price' => $newPrices,
                 ], $imagePaths));
 
             return response()->json([
