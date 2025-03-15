@@ -27,6 +27,7 @@ class CheckoutController extends Controller
             $cartItems = collect(session('cart', []));
             $product_ids = $cartItems->pluck('product_id')->toArray();
             $size = $cartItems->pluck('size')->toArray();
+            $quantity=$request->quantity;
 
 
             do {
@@ -44,7 +45,8 @@ class CheckoutController extends Controller
                 'address'=>$request->address,
                 'product_id'=>$product_ids,
                 'size'=>$size,
-                'total_price'=>$request->total_price
+                'total_price'=>$request->total_price,
+                'quantity'=>$quantity
             ]);
             session()->forget('cart');
 

@@ -91,9 +91,11 @@
                                         <li class="text-caption-1">
                                             <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Orders FAQs</a>
                                         </li>
+                                        @if(Auth::check())
                                         <li class="text-caption-1">
                                             <a href="{{Route('wishlist')}}" class="footer-menu_item">My Wishlist</a>
                                         </li>
+                                        @endif
                                     </ul>
                                 </div>
                             </div>

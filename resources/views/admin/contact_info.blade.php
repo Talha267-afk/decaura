@@ -34,7 +34,7 @@
                                                 placeholder="Enter your E-mail">
                                         </div>
                                         <div class="form-group">
-                                            <label>Twitter Link</label>
+                                            <label>Phone No</label>
                                             <input value="{{$contact->phone ?? ''}}"  name="phone" type="text" class="form-control"
                                                 placeholder="Enter Your Phone No.">
                                         </div>

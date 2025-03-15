@@ -82,11 +82,20 @@
                                     </select>
 
                                     <label>Size</label>
-                                    <select name="size[]" class="form-control select2 mb-3" id="size" multiple>
-                                        @foreach ($sizes as $size)
-                                            <option value="{{ $size->size }}" selected>{{ $size->size }}</option>
-                                        @endforeach
-                                    </select>
+                                    @php
+    $selectedSizes = json_decode($editProduct->size ?? '[]', true);
+@endphp
+
+<select name="size[]" class="form-control select2 mb-3" id="size" multiple>
+    @foreach ($sizes as $size)
+        <option value="{{ $size->size }}"
+            @if (in_array($size->size, $selectedSizes)) selected @endif>
+            {{ $size->size }}
+        </option>
+    @endforeach
+</select>
+
+
                                     <div class="form-group">
                                         <label>Price</label>
                                         <div>
@@ -195,7 +204,7 @@
             allowClear: true
         });
     });
-    
+
             var input = document.querySelector('input[name=price]');
     new Tagify(input)
         </script>
@@ -204,7 +213,7 @@
             e.preventDefault();
             const formData = new FormData($(this)[0]);
             ajaxCall('{{ route('admin.product.update' , $editProduct->id) }}', formData, function(response) {
-             
+
                 if (response.success) {
                         redirectTo('{{route('admin.product.list') }}');
                     }
