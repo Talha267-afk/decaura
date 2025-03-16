@@ -41,7 +41,7 @@
                             {{-- <fieldset class="">
                                 <input class="" type="number" placeholder="Enter Code*" name="code" tabindex="2" value="" aria-required="true">
                             </fieldset> --}}
-                            
+
                             <div class="d-flex align-items-center">
                                 <div class="tf-cart-checkbox">
                                     <div class="tf-checkbox-wrapp">
@@ -54,7 +54,7 @@
                                         I agree to the&nbsp;
                                     </label>
                                 </div>
-                                <a href="term-of-use.html" title="Terms of Service"> Terms of User</a>
+                                <a href="#" title="Terms of Service"> Terms of User</a>
                             </div>
                         </div>
                         <div class="button-submit">
@@ -83,7 +83,7 @@
 
         ajaxCall('{{ route('register') }}', form.serialize(), function (response) {
             if (response.success) {
-                window.location.href = '{{ route("login") }}';      
+                window.location.href = '{{ route("login") }}';
             }
         }, submitButton);
     });

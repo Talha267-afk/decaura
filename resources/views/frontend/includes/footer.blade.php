@@ -9,7 +9,7 @@
                     <div class="col-lg-4">
                         <div class="footer-infor">
                             <div class="footer-logo">
-                                <a href="index.html">
+                                <a href="{{ route('home') }}">
                                     <img style="height: 60px" src="{{ asset('frontend') }}/images/logo/logo.png"
                                         alt="">
                                 </a>
@@ -58,7 +58,7 @@
                                         <li class="text-caption-1">
                                             <a href="{{Route('contactUs')}}" class="footer-menu_item">Contact us</a>
                                         </li>
-                                      
+
                                         <li class="text-caption-1">
                                             <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Orders FAQs</a>
                                         </li>
@@ -150,7 +150,7 @@
                     <div class="col-12">
                         <div class="footer-bottom-wrap">
                             <div class="left">
-                                <p class="text-caption-1">©2024 Modave. All Rights Reserved.</p>
+                                <p class="text-caption-1">©2024 DecoAura. All Rights Reserved.</p>
 
                             </div>
                             <div class="tf-payment">

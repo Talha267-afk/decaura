@@ -20,7 +20,6 @@ class SocialLinkController extends Controller
         try{
             $request->validate([
                 'facebook' => 'required|url',
-                'twitter' => 'required|url',
                 'instagram' => 'required|url',
                 'tiktok' => 'required|url'
             ]);
@@ -29,7 +28,6 @@ class SocialLinkController extends Controller
 
             $data = $request->only([
                 'facebook',
-                'twitter',
                 'instagram',
                 'tiktok'
             ]);

@@ -17,9 +17,9 @@
     <div class="container">
         <h3 class="heading text-center">Your Wishlist</h3>
         <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-            <li><a class="link" href="index.html">Homepage</a></li>
+            <li><a class="link" href="#">Homepage</a></li>
             <li><i class="icon-arrRight"></i></li>
-            <li><a class="link" href="shop-default-grid.html">Shop</a></li>
+            <li><a class="link" href="#">Shop</a></li>
             <li><i class="icon-arrRight"></i></li>
             <li>Wishlist</li>
         </ul>

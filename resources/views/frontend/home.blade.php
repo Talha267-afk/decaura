@@ -1,6 +1,26 @@
 @extends('frontend.layout.layout')
 @section('title', 'Home')
 @section('body')
+<style>
+  .img-style {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 170px; /* Adjust size as needed */
+    height: 170px; /* Ensure it's a perfect circle */
+    border-radius: 50%; /* Makes it circular */
+    overflow: hidden; /* Prevents overflow */
+}
+
+.category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the circular area */
+    border-radius: 50%; /* Ensures the image itself is also circular */
+}
+
+
+</style>
     <section class="tf-slideshow slider-default slider-effect-fade">
         <div dir="ltr" class="swiper tf-sw-slideshow" data-effect="fade" data-preview="1" data-tablet="1" data-mobile="1"
             data-centered="false" data-space="0" data-space-mb="0" data-loop="true" data-auto-play="true">
@@ -56,10 +76,11 @@
                             <div class="swiper-slide">
                                 <div class="collection-circle hover-img">
                                     <a href="{{ route('product.shop', $category->slug) }}" class="img-style">
-                                        <img style="height:240px; object-fit: cover" class="lazyload category-img"
+                                        <img class="lazyload category-img"
                                             alt="category" data-src="{{ asset('storage/' . $category->image) }}"
                                             src="{{ asset('storage/' . $category->image) }}">
                                     </a>
+
                                     <div class="collection-content text-center">
                                         <div>
                                             <a href="{{ route('product.shop', $category->slug) }}" class="cls-title">
@@ -476,95 +497,7 @@
             </div>
         </div>
     </section>
-    <!-- /Testimonial -->
-    <!-- Latest new -->
-    {{-- <section class="flat-spacing pt-0">
-    <div class="container">
-        <div class="heading-section text-center">
-            <h3 class="heading wow fadeInUp">News insight</h3>
-            <p class="subheading text-secondary wow fadeInUp">Browse our Top Trending: the hottest picks loved by all.</p>
-        </div>
-        <div dir="ltr" class="swiper tf-sw-recent" data-preview="3" data-tablet="2" data-mobile="1" data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="wg-blog style-1 hover-image wow fadeInUp">
-                        <div class="image">
-                            <img class="lazyload" data-src="{{asset('frontend')}}/images/blog/blog-grid-1.jpg" src="{{asset('frontend')}}/images/blog/blog-grid-1.jpg" alt="">
-                        </div>
-                        <div class="content">
-                            <p class="text-btn-uppercase text-secondary-2">13 August</p>
-                            <div>
-                                <h6 class="title fw-5">
-                                    <a class="link" href="blog-detail.html">Top 10 Summer Fashion Trends You Can't Miss in 2024</a>
-                                </h6>
-                                <div class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In sed vulputate massa.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-            </div>
-            <div class="sw-pagination-recent sw-dots type-circle justify-content-center"></div>
-        </div>
-    </div>
-</section> --}}
-    <!-- /Latest new -->
-    <!-- Gallery shop gram -->
-    {{-- <section>
-    <div class="container">
-        <div class="heading-section text-center">
-            <h3 class="heading wow fadeInUp">Shop Instagram</h3>
-            <p class="subheading text-secondary wow fadeInUp">Elevate your wardrobe with fresh finds today!</p>
-        </div>
-        <div dir="ltr" class="swiper tf-sw-shop-gallery" data-preview="5" data-tablet="3" data-mobile="2" data-space-lg="10" data-space-md="10" data-space="8" data-pagination="2" data-pagination-md="3" data-pagination-lg="1">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="gallery-item hover-overlay hover-img wow fadeInUp" data-wow-delay=".1s">
-                        <div class="img-style">
-                            <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/gallery/gallery-1.jpg" src="{{asset('frontend')}}/images/gallery/gallery-1.jpg" alt="image-gallery">
-                        </div>
-                        <a href="product-detail.html" class="box-icon hover-tooltip"><span class="icon icon-eye"></span> <span class="tooltip">View Product</span></a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="gallery-item hover-overlay hover-img wow fadeInUp" data-wow-delay=".2s">
-                        <div class="img-style">
-                            <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/gallery/gallery-2.jpg" src="{{asset('frontend')}}/images/gallery/gallery-2.jpg" alt="image-gallery">
-                        </div>
-                        <a href="product-detail.html" class="box-icon hover-tooltip"><span class="icon icon-eye"></span> <span class="tooltip">View Product</span></a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="gallery-item hover-overlay hover-img wow fadeInUp" data-wow-delay=".3s">
-                        <div class="img-style">
-                            <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/gallery/gallery-3.jpg" src="{{asset('frontend')}}/images/gallery/gallery-3.jpg" alt="image-gallery">
-                        </div>
-                        <a href="product-detail.html" class="box-icon hover-tooltip"><span class="icon icon-eye"></span> <span class="tooltip">View Product</span></a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="gallery-item hover-overlay hover-img wow fadeInUp" data-wow-delay=".4s">
-                        <div class="img-style">
-                            <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/gallery/gallery-4.jpg" src="{{asset('frontend')}}/images/gallery/gallery-4.jpg" alt="image-gallery">
-                        </div>
-                        <a href="product-detail.html" class="box-icon hover-tooltip"><span class="icon icon-eye"></span> <span class="tooltip">View Product</span></a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="gallery-item hover-overlay hover-img wow fadeInUp" data-wow-delay=".5s">
-                        <div class="img-style">
-                            <img class="lazyload img-hover" data-src="{{asset('frontend')}}/images/gallery/gallery-5.jpg" src="{{asset('frontend')}}/images/gallery/gallery-5.jpg" alt="image-gallery">
-                        </div>
-                        <a href="product-detail.html" class="box-icon hover-tooltip"><span class="icon icon-eye"></span> <span class="tooltip">View Product</span></a>
-                    </div>
-                </div>
-            </div>
-            <div class="sw-pagination-gallery sw-dots type-circle justify-content-center"></div>
-        </div>
-    </div>
-</section> --}}
-    <!-- /Gallery shop gram -->
-    <!-- Iconbox -->
     <section class="flat-spacing">
         <div class="container">
             <div dir="ltr" class="swiper tf-sw-iconbox" data-preview="4" data-tablet="3" data-mobile-sm="2"

@@ -2,7 +2,6 @@
 <html lang="en">
 
 
-<!-- Mirrored from coderthemes.com/zircos/layouts/vertical/page-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 23 Sep 2024 14:08:37 GMT -->
 
 <head>
     <meta charset="utf-8" />
@@ -25,7 +24,7 @@
 
                         <div class="text-center account-logo-box">
                             <div class="mt-2 mb-2">
-                                <a href="index.html" class="text-success">
+                                <a href="#" class="text-success">
                                     <span><img src="assets/images/logo.png" alt="" height="150"></span>
                                 </a>
                             </div>

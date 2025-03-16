@@ -126,12 +126,12 @@
 
                                 @foreach ($cartItems as $item)
                                     <div class="item-product">
-                                        <a href="product-detail.html" class="img-product">
+                                        <a href="{{ route('product.details',$item['slug']) }}" class="img-product">
                                             <img src="{{ asset('storage/' . $item['image_1']) }}" alt="img-product">
                                         </a>
                                         <div class="content-box">
                                             <div class="info">
-                                                <a href="product-detail.html"
+                                                <a href="{{ route('product.details',$item['slug']) }}"
                                                     class="name-product link text-title">{{ $item['name'] }}</a>
                                                 <div class="variant text-caption-1 text-secondary"><span
                                                         class="size">Size:</span><span
@@ -148,94 +148,9 @@
                                         </div>
                                     </div>
                                 @endforeach
-                                {{-- <div class="item-product">
-                                <a href="product-detail.html" class="img-product">
-                                    <img src="{{asset('frontend/images')}}/products/womens/women-1.jpg" alt="img-product">
-                                </a>
-                                <div class="content-box">
-                                    <div class="info">
-                                        <a href="product-detail.html" class="name-product link text-title">Polarized sunglasses</a>
-                                        <div class="variant text-caption-1 text-secondary"><span class="size">XL</span>/<span class="color">Blue</span></div>
-                                    </div>
-                                    <div class="total-price text-button"><span class="count">1</span>X<span class="price">$60.00</span></div>
-                                </div>
-                            </div>
-                            <div class="item-product">
-                                <a href="product-detail.html" class="img-product">
-                                    <img src="{{asset('frontend/images')}}/products/womens/women-29.jpg" alt="img-product">
-                                </a>
-                                <div class="content-box">
-                                    <div class="info">
-                                        <a href="product-detail.html" class="name-product link text-title">Ramie shirt with pockets </a>
-                                        <div class="variant text-caption-1 text-secondary"><span class="size">XL</span>/<span class="color">Blue</span></div>
-                                    </div>
-                                    <div class="total-price text-button"><span class="count">1</span>X<span class="price">$60.00</span></div>
-                                </div>
-                            </div> --}}
-                            </div>
-                            {{-- <div class="sec-discount">
-                            <div dir="ltr" class="swiper tf-sw-categories" data-preview="2.25" data-tablet="3" data-mobile-sm="2.5" data-mobile="1.2" data-space-lg="20" data-space-md="20" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <div class="box-discount">
-                                            <div class="discount-top">
-                                                <div class="discount-off">
-                                                    <div class="text-caption-1">Discount</div>
-                                                    <span class="sale-off text-btn-uppercase">10% OFF</span>
-                                                </div>
-                                                <div class="discount-from">
-                                                    <p class="text-caption-1">For all orders <br> from 200$</p>
-                                                </div>
-                                            </div>
-                                            <div class="discount-bot">
-                                                <span class="text-btn-uppercase">Mo234231</span>
-                                                <button class="tf-btn"><span class="text">Apply Code</span></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="box-discount active">
-                                            <div class="discount-top">
-                                                <div class="discount-off">
-                                                    <div class="text-caption-1">Discount</div>
-                                                    <span class="sale-off text-btn-uppercase">10% OFF</span>
-                                                </div>
-                                                <div class="discount-from">
-                                                    <p class="text-caption-1">For all orders <br> from 200$</p>
-                                                </div>
-                                            </div>
-                                            <div class="discount-bot">
-                                                <span class="text-btn-uppercase">Mo234231</span>
-                                                <button class="tf-btn"><span class="text">Apply Code</span></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="box-discount">
-                                            <div class="discount-top">
-                                                <div class="discount-off">
-                                                    <div class="text-caption-1">Discount</div>
-                                                    <span class="sale-off text-btn-uppercase">10% OFF</span>
-                                                </div>
-                                                <div class="discount-from">
-                                                    <p class="text-caption-1">For all orders <br> from 200$</p>
-                                                </div>
-                                            </div>
-                                            <div class="discount-bot">
-                                                <span class="text-btn-uppercase">Mo234231</span>
-                                                <button class="tf-btn"><span class="text">Apply Code</span></button>
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                </div>
                             </div>
-                            <div class="ip-discount-code">
-                                <input type="text" placeholder="Add voucher discount">
-                                <button class="tf-btn"><span class="text">Apply Code</span></button>
-                            </div>
-                            <p>Discount code is only used for orders with a total value of products over $500.00</p>
-                        </div> --}}
+
                             <div class="sec-total-price">
                                 <div class="top">
                                     <div class="item d-flex align-items-center justify-content-between text-button">

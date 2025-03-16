@@ -269,7 +269,7 @@
 
                                     <div class="tf-product-info-help">
                                         <div class="tf-product-info-extra-link">
-                                            <a href="#delivery_return" data-bs-toggle="modal"
+                                            <a href="{{ route('terms.and.conditions') }}"
                                                 class="tf-product-extra-icon">
                                                 <div class="icon">
                                                     <i class="icon-shipping"></i>
@@ -282,12 +282,7 @@
                                                 </div>
                                                 <p class="text-caption-1">Ask A Question</p>
                                             </a>
-                                            <a href="#share_social" data-bs-toggle="modal" class="tf-product-extra-icon">
-                                                <div class="icon">
-                                                    <i class="icon-share"></i>
-                                                </div>
-                                                <p class="text-caption-1">Share</p>
-                                            </a>
+                                        
                                         </div>
                                         <div class="tf-product-info-time">
                                             <div class="icon">
@@ -301,7 +296,7 @@
                                             <div class="icon">
                                                 <i class="icon-arrowClockwise"></i>
                                             </div>
-                                            <p class="text-caption-1">Return within <span>45 days</span> of purchase.
+                                            <p class="text-caption-1">Return within <span>1 day</span> of receive.
                                                 Duties & taxes are non-refundable.</p>
                                         </div>
                                         <div class="dropdown dropdown-store-location">
@@ -322,12 +317,14 @@
                                                     </div>
                                                     <div class="line-bt"></div>
                                                     <div>
-                                                        <h6>Fashion Modave</h6>
+                                                        <h6>DecoAura</h6>
                                                         <p>Pickup available. Usually ready in 24 hours</p>
                                                     </div>
                                                     <div>
-                                                        <p>766 Rosalinda Forges Suite 044,</p>
-                                                        <p>Gracielahaven, Oregon</p>
+                                                        @php
+                                                                $contact=App\Models\Contact::pluck('address')->toArray();
+                                                        @endphp
+                                                        <p>{{implode(', ',$contact) }}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -451,27 +448,7 @@
                                                     </div>
                                                     <p class="text-secondary">{{ $productReview->description }}</p>
                                                 </div>
-                                                {{-- <div class="reply-comment-item type-reply">
-                                                    <div class="user">
-                                                        <div class="image">
-                                                            <img src="{{ asset('frontend') }}/images/avatar/user-modave.jpg"
-                                                                alt="">
-                                                        </div>
-                                                        <div>
-                                                            <h6>
-                                                                <a href="#" class="link">Reply from Modave</a>
-                                                            </h6>
-                                                            <div class="day text-secondary-2 text-caption-1">1 days ago
-                                                                &nbsp;&nbsp;&nbsp;-</div>
-                                                        </div>
-                                                    </div>
-                                                    <p class="text-secondary">We love to hear it! Part of what we love most
-                                                        about Modave is how much it empowers store owners like yourself to
-                                                        build
-                                                        a beautiful website without having to hire a developer :) Thank you
-                                                        for
-                                                        this fantastic review!</p>
-                                                </div> --}}
+
                                             @endforeach
 
 
@@ -644,82 +621,7 @@
             </div>
         </div>
     </div>
-    <!-- /modal ask_question -->
 
-    <!-- modal delivery_return -->
-    <div class="modal modalCentered fade tf-product-modal modal-part-content" id="delivery_return">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="header">
-                    <div class="demo-title">Shipping & Delivery</div>
-                    <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
-                </div>
-                <div class="overflow-y-auto">
-                    <div class="tf-product-popup-delivery">
-                        <div class="title">Delivery</div>
-                        <p class="text-paragraph">All orders shipped with UPS Express.</p>
-                        <p class="text-paragraph">Always free shipping for orders over US $250.</p>
-                        <p class="text-paragraph">All orders are shipped with a UPS tracking number.</p>
-                    </div>
-                    <div class="tf-product-popup-delivery">
-                        <div class="title">Returns</div>
-                        <p class="text-paragraph">Items returned within 14 days of their original shipment date in same
-                            as new condition will be eligible for a full refund or store credit.</p>
-                        <p class="text-paragraph">Refunds will be charged back to the original form of payment used for
-                            purchase.</p>
-                        <p class="text-paragraph">Customer is responsible for shipping charges when making returns and
-                            shipping/handling fees of original purchase is non-refundable.</p>
-                        <p class="text-paragraph">All sale items are final purchases.</p>
-                    </div>
-                    <div class="tf-product-popup-delivery">
-                        <div class="title">Help</div>
-                        <p class="text-paragraph">Give us a shout if you have any other questions and/or concerns.</p>
-                        <p class="text-paragraph">Email: <a href="mailto:contact@domain.com"><span
-                                    class="__cf_email__">contact@domain.com</span></a></p>
-                        <p class="text-paragraph mb-0">Phone: +1 (23) 456 789</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /modal delivery_return -->
-
-    <!-- modal share social -->
-    <div class="modal modalCentered fade tf-product-modal modal-part-content" id="share_social">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="header">
-                    <div class="demo-title">Share</div>
-                    <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
-                </div>
-                <div class="overflow-y-auto">
-                    <ul class="tf-social-icon d-flex gap-10">
-                        <li><a href="#" class="box-icon social-facebook bg_line"><i class="icon icon-fb"></i></a>
-                        </li>
-                        <li><a href="#" class="box-icon social-twiter bg_line"><i class="icon icon-x"></i></a>
-                        </li>
-                        <li><a href="#" class="box-icon social-instagram bg_line"><i
-                                    class="icon icon-instagram"></i></a></li>
-                        <li><a href="#" class="box-icon social-tiktok bg_line"><i class="icon icon-tiktok"></i></a>
-                        </li>
-                        <li><a href="#" class="box-icon social-pinterest bg_line"><i
-                                    class="icon icon-pinterest"></i></a></li>
-                    </ul>
-                    <form class="form-share" method="post" accept-charset="utf-8">
-                        <fieldset>
-                            <input type="text" value="https://themesflat.co/html/modave/" tabindex="0"
-                                aria-required="true">
-                        </fieldset>
-                        <div class="button-submit">
-                            <button class="tf-btn radius-4 btn-fill" type="button"><span
-                                    class="text">Copy</span></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /modal share social -->
 
 
 @endsection

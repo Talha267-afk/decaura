@@ -1,6 +1,20 @@
 @extends('frontend.layout.layout')
 @section('title' , 'Cart')
 @section('body')
+<style>
+    .wishlist-btn .icon-heart {
+        color: rgb(141, 33, 33);
+        transition: color 0.3s ease;
+    }
+
+    .wishlist-btn.selected .icon-heart {
+        color: red;
+    }
+
+    .bg-img {
+        color: white;
+    }
+</style>
 <div class="page-title" style="background-image: url({{asset('frontend/images')}}/section/page-title.jpg);">
     <div class="container">
         <h3 class="heading text-center text-light">Shopping Cart</h3>
@@ -151,37 +165,50 @@
         </div>
         <div dir="ltr" class="swiper tf-sw-recent" data-preview="4" data-tablet="3" data-mobile="2" data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1" data-pagination-md="1" data-pagination-lg="1">
             <div class="swiper-wrapper">
+             @foreach($relatedProducts as $product)
+
                 <div class="swiper-slide">
                     <div class="card-product wow fadeInUp" data-wow-delay="0s">
                         <div class="card-product-wrapper">
-                            <a href="product-detail.html" class="product-img">
-                                <img class="lazyload img-product" data-src="{{asset('frontend/images')}}/products/womens/women-19.jpg" src="{{asset('frontend/images')}}/products/womens/women-19.jpg" alt="image-product">
-                                <img class="lazyload img-hover" data-src="{{asset('frontend/images')}}/products/womens/women-20.jpg" src="{{asset('frontend/images')}}/products/womens/women-20.jpg" alt="image-product">
+                            <a href="{{ route('product.details',$product->slug) }}" class="product-img">
+                                <img class="lazyload img-product" data-src="{{asset('storage/'.$product->image_1)}}" src="{{asset('storage/'.$product->image_1)}}" alt="image-product">
+                                <img class="lazyload img-hover" data-src="{{asset('storage/'.$product->image_2)}}" src="{{asset('storage/'.$product->image_2)}}" alt="image-product">
                             </a>
                             <div class="list-product-btn">
-                                <a href="javascript:void(0);" class="box-icon wishlist btn-icon-action">
+                                @if (Auth::check())
+                                <a href="javascript:void(0);"
+                                    class="box-icon btn-icon-action wishlist-btn {{ $product->isInWishlist() ? 'selected' : '' }}"
+                                    data-product-id="{{ $product ->id }}">
                                     <span class="icon icon-heart"></span>
                                     <span class="tooltip">Wishlist</span>
                                 </a>
-                                <a href="#compare" data-bs-toggle="offcanvas" aria-controls="compare" class="box-icon compare btn-icon-action">
-                                    <span class="icon icon-gitDiff"></span>
-                                    <span class="tooltip">Compare</span>
-                                </a>
-                                <a href="#quickView" data-bs-toggle="modal" class="box-icon quickview tf-btn-loading">
-                                    <span class="icon icon-eye"></span>
-                                    <span class="tooltip">Quick View</span>
-                                </a>
+                            @endif
+
                             </div>
                             <div class="list-btn-main">
-                                <a href="#shoppingCart" data-bs-toggle="modal" class="btn-main-product">Add To cart</a>
+                                <a href="{{ route('product.details',$product->slug) }}" class="btn-main-product">View Product</a>
                             </div>
                         </div>
                         <div class="card-product-info">
-                            <a href="product-detail.html" class="title link">V-neck cotton T-shirt</a>
-                            <span class="price">$59.99</span>
+                            <a href="{{ route('product.details',$product->slug) }}" class="title link">{{ $product->name }}</a>
+                            @php
+                                 $newPrice = json_decode($product->new_price, true);
+                                 $firstValue = collect($newPrice)->first();
+                                 $price = json_decode($product->price, true);
+                                            $secondValue = collect($price)->first();
+                            @endphp
+                            @if($product->new_price)
+                            <span class="price">RS.{{ $firstValue }}</span>
+                            @else
+                            <span class="price">RS.{{ $secondValue }}</span>
+                            @endif
+
                         </div>
+
                     </div>
                 </div>
+                @endforeach
+
 
             </div>
             <div class="sw-pagination-recent sw-dots type-circle justify-content-center"></div>

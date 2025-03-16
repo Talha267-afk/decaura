@@ -143,7 +143,8 @@ class FrontendController extends Controller
 public function shoppingCart()
 {
     $cartItems = collect(session('cart', []));
-    return view('frontend.shopping-cart',compact('cartItems'));
+    $relatedProducts=Product::latest()->take(5)->get();
+    return view('frontend.shopping-cart',compact('cartItems','relatedProducts'));
 }
 
 
