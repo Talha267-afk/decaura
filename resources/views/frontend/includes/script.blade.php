@@ -88,7 +88,7 @@ $(document).ready(function() {
 
         // If adding to cart, ensure size is selected
         if (!selectedSize && !isRemoveAction) {
-            $.growl.warning({ message: "Please select a size!" });
+            $.growl.error({ message: "Please select a size!" });
             return;
         }
 

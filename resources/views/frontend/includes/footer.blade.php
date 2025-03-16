@@ -35,7 +35,6 @@
                             @endphp
                             <ul class="tf-social-icon">
                                 <li><a href="{{$links->facebook ?? ''}}" class="social-facebook"><i class="icon icon-fb"></i></a></li>
-                                <li><a href="{{$links->twitter ?? ''}}" class="social-twiter"><i class="icon icon-x"></i></a></li>
                                 <li><a href="{{$links->instagram ?? ''}}" class="social-instagram"><i class="icon icon-instagram"></i></a></li>
                                 <li><a href="{{$links->tiktok ?? ''}}" class="social-tiktok"><i class="icon icon-tiktok"></i></a></li>
                             </ul>
@@ -55,18 +54,14 @@
                                         <li class="text-caption-1">
                                             <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Our Stories</a>
                                         </li>
-                                        <li class="text-caption-1">
-                                            <a href="#" class="footer-menu_item">Size Guide</a>
-                                        </li>
+
                                         <li class="text-caption-1">
                                             <a href="{{Route('contactUs')}}" class="footer-menu_item">Contact us</a>
                                         </li>
+                                      
                                         <li class="text-caption-1">
-                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Career</a>
+                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Orders FAQs</a>
                                         </li>
-                                        {{-- <li class="text-caption-1">
-                                            <a href="my-account.html" class="footer-menu_item">My Account</a>
-                                        </li> --}}
                                     </ul>
                                 </div>
                             </div>
@@ -88,9 +83,7 @@
                                         <li class="text-caption-1">
                                             <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Terms & Conditions</a>
                                         </li>
-                                        <li class="text-caption-1">
-                                            <a href="{{Route('terms.and.conditions')}}" class="footer-menu_item">Orders FAQs</a>
-                                        </li>
+
                                         @if(Auth::check())
                                         <li class="text-caption-1">
                                             <a href="{{Route('wishlist')}}" class="footer-menu_item">My Wishlist</a>
@@ -104,12 +97,11 @@
                     <div class="col-lg-4">
                         <div class="footer-col-block">
                             <div class="footer-heading text-button footer-heading-mobile">
-                                Newletter
+                                Newsletter
                             </div>
                             <div class="tf-collapse-content">
                                 <div class="footer-newsletter">
-                                    <p class="text-caption-1">Sign up for our newsletter and get 10% off your first
-                                        purchase</p>
+                                    <p class="text-caption-1">Sign up for our newsletter</p>
                                         <div id="sib-form-container" class="sib-form-container">
                                             <div id="sib-container"
                                                 class="sib-container--large sib-container--vertical">

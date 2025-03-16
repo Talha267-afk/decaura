@@ -10,6 +10,7 @@ use App\Models\Checkout;
 use App\Models\Category;
 use App\Models\Size;
 Use App\Models\User;
+use Carbon\Carbon;
 
 class AdminController extends Controller
 {
@@ -23,7 +24,19 @@ class AdminController extends Controller
         $rejectedOrders = Checkout::where('status' , 2)->count();
         $size = Size::count();
         $user = User::count();
-        return view('admin.dashboard' , compact('products' , 'categories' , 'orders' , 'pendingOrders' , 'acceptedOrders' , 'rejectedOrders' , 'user' , 'size'));
+        $startDate = Carbon::now()->startOfDay();
+        $endDate = Carbon::now()->endOfDay();
+
+
+        $sales = Checkout::selectRaw('COUNT(id) as total_orders, SUM(total_price) as total_sales, DATE(created_at) as date')
+        ->where('status', 1)
+        ->groupBy('date')
+        ->orderBy('date', 'desc') 
+        ->get();
+
+
+
+        return view('admin.dashboard' , compact('products' , 'categories' , 'orders' , 'pendingOrders' , 'acceptedOrders' , 'rejectedOrders' , 'user' , 'size','sales',));
     }
 
     //view page function of admin settings

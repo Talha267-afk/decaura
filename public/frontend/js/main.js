@@ -617,7 +617,7 @@
                     productItem.find(".price-on-sale").data("base-price")
                 ) ||
                 parseFloat(
-                    productItem.find(".price-on-sale").text().replace("$", "")
+                    productItem.find(".price-on-sale").text().replace("Rs", "")
                 );
             var quantityInput = productItem.find(".quantity-product");
 
@@ -627,7 +627,7 @@
                 productItem
                     .find(".price-on-sale")
                     .text(
-                        "$" +
+                        "RS." +
                             newPrice
                                 .toFixed(2)
                                 .replace(/\B(?=(\d{3})+(?!\d))/g, ",")

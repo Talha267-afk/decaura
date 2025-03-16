@@ -160,13 +160,13 @@
                                             @endphp
 
                                             @if ($productInfo->sale)
-                                                <h5 class="price-on-sale font-2">Rs.<span
+                                                <h5 class="price-on-sale font-2">RS.<span
                                                         id="dynamic-price">{{ $newPrice[0] }}</span></h5>
                                             @else
-                                                <h5 class="price-on-sale font-2">Rs.{{ $secondValue }}</h5>
+                                                <h5 class="price-on-sale font-2">RS.{{ $secondValue }}</h5>
                                             @endif
                                             @if ($productInfo->sale)
-                                                <h5 class="compare-at-price font-2">Rs.{{ $secondValue }}</h5>
+                                                <h5 class="compare-at-price font-2">RS.{{ $secondValue }}</h5>
                                             @else
                                             @endif
                                             <div class="badges-on-sale text-btn-uppercase">
@@ -430,7 +430,7 @@
                                         <div
                                             class="d-flex mb_24 gap-20 align-items-center justify-content-between flex-wrap">
                                             <h4 class="">{{ $comments }} Comments</h4>
-                                            
+
                                         </div>
                                         <div class="reply-comment-wrap">
                                             @foreach ($productReviews as $productReview)
@@ -549,23 +549,24 @@
                 </li>
 
             </ul>
-            {{-- <div class="tab-content">
+            <div class="tab-content">
                 <div class="tab-pane active show" id="ralatedProducts" role="tabpanel">
                     <div dir="ltr" class="swiper tf-sw-latest" data-preview="4" data-tablet="3" data-mobile="2"
                         data-space-lg="30" data-space-md="30" data-space="15" data-pagination="1"
                         data-pagination-md="1" data-pagination-lg="1">
-                        @foreach($relatedProducts as $product)
-                        @php
 
-                            $newPrice = json_decode($productList->new_price, true);
+
+                        <div class="swiper-wrapper">
+                            @foreach($relatedProducts as $product)
+                        @php
+                            $newPrice = json_decode($product->new_price, true);
                             $firstValue = collect($newPrice)->first();
                         @endphp
 
-                        <div class="swiper-wrapper">
                             <div class="swiper-slide">
                                 <div class="card-product">
                                     <div class="card-product-wrapper">
-                                        <a href="product-detail.html" class="product-img">
+                                        <a href="{{ route('product.details',$product->slug) }}" class="product-img">
                                             <img class="lazyload img-product"
                                                 data-src="{{ asset('storage/'. $product->image_1) }}"
                                                 src="{{ asset('storage/'. $product->image_1) }}"
@@ -586,7 +587,7 @@
 
                                         </div>
                                         <div class="list-btn-main">
-                                            <a href="{{ route('product.details',$product->slug) }}}}"  class="btn-main-product">View Product</a>
+                                            <a href="{{ route('product.details',$product->slug) }}"  class="btn-main-product">View Product</a>
                                         </div>
                                     </div>
                                     <div class="card-product-info">
@@ -595,15 +596,16 @@
                                     </div>
                                 </div>
                             </div>
+                            @endforeach
+
 
                         </div>
-                        @endforeach
 
                         <div class="sw-pagination-latest sw-dots type-circle justify-content-center"></div>
                     </div>
                 </div>
 
-            </div> --}}
+            </div>
 
         </div>
     </section>
@@ -771,7 +773,7 @@
                 let selectedPrice = $(".buyItNow").attr("data-price");
 
                 if (!selectedSize) {
-                    $.growl.warning({
+                    $.growl.error({
                         message: "Please select a size!"
                     });
                     return;
@@ -809,7 +811,7 @@
                 $("#selectedPrice").val(selectedPrice);
 
                 $(".btn-add-to-cart").attr("data-price", selectedPrice);
-                $(".btn-add-to-cart .total-price").text("-Rs" + selectedPrice);
+                $(".btn-add-to-cart .total-price").text("-RS" + selectedPrice);
 
                 $(".buyItNow").attr("data-price", selectedPrice);
 

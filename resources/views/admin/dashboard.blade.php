@@ -156,48 +156,56 @@
                 </div>
                 <!-- end col -->
             </div>
-            <!-- end row -->
-{{-- 
             <div class="row">
-                <div class="col-xl-4">
+
+                <!-- end col -->
+
+                <div class="col-xl-12">
                     <div class="card-box">
+                        <h4 class="header-title mb-4">Total Sales</h4>
 
-                        <h4 class="header-title mb-4">Daily Sales</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-centered m-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Total Orders</th>
+                                        <th>Total Sales</th>
 
-                        <div class="widget-chart text-center">
-                            <div id="morris-donut-example" class="morris-charts" style="height: 245px;"></div>
-                            <ul class="list-inline chart-detail-list mb-0">
-                                <li class="list-inline-item">
-                                    <h6 class="text-danger"><i class="fa fa-circle mr-2"></i>Series A</h6>
-                                </li>
-                                <li class="list-inline-item">
-                                    <h6 class="text-success"><i class="fa fa-circle mr-2"></i>Series B</h6>
-                                </li>
-                            </ul>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($sales as $sale)
+
+                                    <tr>
+                                        <th>
+                                            <span >{{ $sale->date}}</span>
+                                        </th>
+                                        <td>
+                                            <h5 class="m-0 font-15">{{ $sale->total_orders }}</h5>
+                                        </td>
+                                        <td>{{ $sale->total_sales }}</td>
+
+                                    </tr>
+                                    @endforeach
+
+
+
+
+                                </tbody>
+                            </table>
+
                         </div>
+                        <!-- table-responsive -->
                     </div>
+                    <!-- end card -->
                 </div>
                 <!-- end col -->
 
-                <div class="col-xl-4">
-                    <div class="card-box">
+            </div>
+            <!-- end row -->
 
-                        <h4 class="header-title mb-4">Statistics</h4>
-                        <div id="morris-bar-example" class="text-center morris-charts" style="height: 280px;"></div>
-                    </div>
-                </div>
-                <!-- end col -->
 
-                <div class="col-xl-4">
-                    <div class="card-box">
-
-                        <h4 class="header-title mb-4">Total Revenue</h4>
-                        <div id="morris-line-example" class="text-center morris-charts" style="height: 280px;"></div>
-                    </div>
-                </div>
-                <!-- end col -->
-
-            </div> --}}
             <!-- end row -->
 
 

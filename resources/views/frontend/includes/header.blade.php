@@ -20,21 +20,7 @@
     <marquee scrollamount="10" class="py-1 text-uppercase sale-bar">{{ $saleBar->title ?? '' }}</marquee>
 @else
 @endif
-{{-- <div class="tf-topbar bg-main">
-    <div class="container">
-        <div class="tf-topbar_wrap d-flex align-items-center justify-content-center justify-content-xl-between">
-            <ul class="topbar-left">
-                <li><a class="text-caption-1 text-white"
-                    href="tel:{{ $contactInfo->phone ?? '' }}">{{ $contactInfo->phone ?? '' }}</a></li>
-                <li>
-                    <a class="text-caption-1 text-white" href="mailto:{{ $contactInfo->email ?? '' }}">
-                        {{ $contactInfo->email ?? '' }}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</div> --}}
+
 <!-- /Top Bar -->
 <!-- Header -->
 <header id="header" class="header-default">
@@ -51,19 +37,7 @@
                 </a>
             </div>
 
-            {{-- @php
-                $productNewArrival = App\Models\Category::whereHas('category', function ($query) {
-            $query->where('category', 'New Arrival');
-        })->with('category')->limit(8)->get();
 
-        $productBestSeller = App\Models\Product::whereHas('category', function ($query) {
-            $query->where('category', 'Best Seller');
-        })->with('category')->limit(8)->get();
-
-        $productOnSale = App\Models\Product::whereHas('category', function ($query) {
-            $query->where('category', 'On Sale');
-        })->with('category')->limit(8)->get();
-            @endphp --}}
             @php
                 $newArrivals = App\Models\Product::where('new_arrival', 1)->get();
                 $bestSellers = App\Models\Product::where('best_seller', 1)->get();
@@ -72,9 +46,32 @@
             <div class="col-xl-6 d-none d-xl-block">
                 <nav class="box-navigation text-center">
                     <ul class="box-nav-ul d-flex align-items-center justify-content-center">
-                        <li class="menu-item active">
-                            <a href="{{ route('home') }}" class="item-link">Home</a>
-                        </li>
+                        @php
+                        $categories = App\Models\Category::get();
+                    @endphp
+                    <li class="menu-item">
+                        <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
+                        <div class="sub-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="mega-menu-item">
+                                            <div class="menu-heading">Canvas</div>
+                                            <ul class="menu-list">
+                                                @foreach ($categories as $category)
+                                                    <li><a href="{{ route('product.shop', $category->slug) }}"
+                                                            class="menu-link-text">{{ $category->category ?? '' }}</a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
                         @if ($newArrivals->isNotEmpty())
                             <li class="menu-item">
                                 <a href="{{ route('product.shop', 'new-arrival') }}" class="item-link">
@@ -98,30 +95,7 @@
                                 </a>
                             </li>
                         @endif
-                        @php
-                            $categories = App\Models\Category::get();
-                        @endphp <li class="menu-item">
-                            <a href="#" class="item-link">Categories<i class="icon icon-arrow-down"></i></a>
-                            <div class="sub-menu">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="mega-menu-item">
-                                                <div class="menu-heading">Canvas</div>
-                                                <ul class="menu-list">
-                                                    @foreach ($categories as $category)
-                                                        <li><a href="{{ route('product.shop', $category->slug) }}"
-                                                                class="menu-link-text">{{ $category->category ?? '' }}</a>
-                                                        </li>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        </div>
 
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
 
                         <li class="menu-item">
                             <a href="{{ route('product.shop') }}" class="item-link">Shop</a>
@@ -136,17 +110,7 @@
             </div>
             <div class="col-xl-3 col-md-4 col-3">
                 <ul class="nav-icon d-flex justify-content-end align-items-center">
-                    {{-- <li class="nav-search"><a href="#search" data-bs-toggle="modal" class="nav-icon-item">
-                            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z"
-                                    stroke="#181818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                <path d="M21.35 21.0004L17 16.6504" stroke="#181818" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </a>
-                    </li> --}}
+
                     <li class="nav-account">
                         <a href="#" class="nav-icon-item">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"

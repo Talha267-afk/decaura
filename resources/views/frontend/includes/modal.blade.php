@@ -8,7 +8,6 @@
             </div>
             <div class="modal-bottom text-center">
                 <p class="text-btn-uppercase fw-4 font-2">Subscribe To Our Newletter!</p>
-                <h5>Receive 10% OFF your next order, exclusive offers & more!</h5>
                 <div class="sib-form">
                     <div id="sib-form-container" class="sib-form-container">
                         <div id="error-message" class="sib-form-message-panel">
@@ -39,7 +38,8 @@
                             <div>
                             </div>
                             <div>
-                                <div class="sib-form-block">                                        <button class=" btn-style-2 radius-12 w-100 justify-content-center" type="submit">                                        <span class="text text-btn-uppercase">SUBSCRIBE</span>
+                                <div class="sib-form-block">
+                                                                          <button class=" btn-style-2 radius-12 w-100 justify-content-center" type="submit">                                        <span class="text text-btn-uppercase">SUBSCRIBE</span>
                                      </button>
                                 </div>
                             </div>
@@ -1198,8 +1198,8 @@
                 </div>
             </div>
         </div>
-        
-      
+
+
     </div>
 </div>
 <!-- /size-guide -->

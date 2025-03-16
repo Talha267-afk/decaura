@@ -31,7 +31,7 @@ class CheckoutController extends Controller
 
 
             do {
-                $order_id = random_int(10000, 99999);
+                $order_id = str_pad(Checkout::max('order_id') + 1, 5, '0', STR_PAD_LEFT);
             } while (Checkout::where('order_id', $order_id)->exists());
 
                  Checkout::create([

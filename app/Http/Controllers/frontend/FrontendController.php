@@ -71,9 +71,15 @@ class FrontendController extends Controller
 
 
         $productInfo = Product::where('slug', $slug)->with('category')->first();
-        $relatedProducts = Product::where('category_id', $productInfo->category_id)
-    ->where('id', '!=', $productInfo->id)
-    ->get();
+        $relatedProducts = collect();
+
+        if ($productInfo && $productInfo->category) {
+            $relatedProducts = Product::where('category_id', $productInfo->category->id)
+                ->where('id', '!=', $productInfo->id)
+                ->limit(6)
+                ->get();
+        }
+
 
 
         $productReviews = CustomerReview::where(['product_id' => $productInfo->id , 'status' => 1])->get();
@@ -96,7 +102,8 @@ class FrontendController extends Controller
 
         $sizes = Size::all();
 
-        return view('frontend.product.product_details', compact('productInfo', 'sizes', 'comments', 'productReviews', 'averageRating', 'ratingsPercentage', 'totalRatings', 'ratingsCount','cartItems'));
+
+        return view('frontend.product.product_details', compact('productInfo', 'sizes', 'comments', 'productReviews', 'averageRating', 'ratingsPercentage', 'totalRatings', 'ratingsCount','cartItems','relatedProducts'));
     }
 
 
