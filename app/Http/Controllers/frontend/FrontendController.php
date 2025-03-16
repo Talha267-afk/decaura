@@ -158,6 +158,10 @@ public function termsAndConditions(){
     return view('frontend.terms');
 }
 
+//view page function for customize product
+public function customize(){
+    return view('frontend.customize');
+}
 
 
 

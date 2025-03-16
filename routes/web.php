@@ -33,6 +33,8 @@ Route::post('/subscription' , [SubcriptionController::class , 'subscription'])->
 Route::post('/store' , [UserMessageController::class , 'store'])->name('store');
 Route::get('/load-more-products', [FrontendController::class, 'loadMoreProducts'])->name('load.more.products');
 Route::get('/terms-and-conditions', [FrontendController::class, 'termsAndConditions'])->name('terms.and.conditions');
+Route::get('/customize', [FrontendController::class, 'customize'])->name('customize');
+
 
 
 Route::view('/login' ,'frontend.auth.login')->name('login');
