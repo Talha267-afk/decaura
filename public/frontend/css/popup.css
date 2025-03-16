@@ -9,6 +9,7 @@
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     display: none;
+    max-width: 90%;
     width: 450px;
     text-align: left;
     z-index: 9999;
@@ -19,7 +20,7 @@
 }
 
 .sales-popup img {
-    max-width: 80px;
+    max-width: 70px;
     height: auto;
     border-radius: 5px;
 }
@@ -62,12 +63,12 @@
         opacity: 0;
         transform: translateX(-50%) translateY(20px);
     }
-
 }
+
 .close-btn {
     position: absolute;
-    top: 1px;
-    right: 1px;
+    top: 5px;
+    right: 5px;
     background: none;
     border: none;
     font-size: 18px;
@@ -82,16 +83,25 @@
     border-radius: 50%;
     transition: background 0.2s ease-in-out;
 }
+
+/* Responsive Styles */
 @media (max-width: 480px) {
     .sales-popup {
-        width: 400px;
+        max-width: 95%;
+        padding: 8px;
+        gap: 10px;
+    }
+    .sales-popup img {
+        max-width: 50px;
+    }
+    .sales-popup p {
+        font-size: 14px;
+    }
+    .sales-popup .time-ago {
+        font-size: 12px;
     }
     .close-btn {
-        top: 0px;
-        right: 0px;
+        top: 2px;
+        right: 2px;
     }
-
 }
-
-
-

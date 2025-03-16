@@ -199,11 +199,49 @@
                         </a>
                     </li>
                     <li class="nav-mb-item active">
+                        <a href="{{ route('customize') }}" class="collapsed mb-menu-link" data-bs-toggle="collapse"
+                            aria-expanded="true" aria-controls="dropdown-menu-one">
+                            <span>Customization</span>
+                        </a>
+                    </li>
+                    <li class="nav-mb-item active">
                         <a href="{{ route('product.shop') }}" class="collapsed mb-menu-link"
                             data-bs-toggle="collapse" aria-expanded="true" aria-controls="dropdown-menu-one">
                             <span>Shop</span>
                         </a>
                     </li>
+                    @php
+                        $newArrivals = App\Models\Product::where('new_arrival', 1)->get();
+                $bestSellers = App\Models\Product::where('best_seller', 1)->get();
+                $onSales = App\Models\Product::where('on_sale', 1)->get();
+                    @endphp
+
+                        @if ($newArrivals->isNotEmpty())
+                        <li class="nav-mb-item active">
+                            <a href="{{ route('product.shop', 'new-arrival') }}" class="collapsed mb-menu-link"
+                            data-bs-toggle="collapse" aria-expanded="true" aria-controls="dropdown-menu-one">
+                            <span>New Arrivals</span>
+                        </a>
+                    </li>
+                        @endif
+
+                        @if ($bestSellers->isNotEmpty())
+                        <li class="nav-mb-item active">
+                            <a href="{{ route('product.shop', 'new-arrival') }}" class="collapsed mb-menu-link"
+                            data-bs-toggle="collapse" aria-expanded="true" aria-controls="dropdown-menu-one">
+                            <span>Best Seller</span>
+                        </a>
+                    </li>
+                        @endif
+                    </li>
+                    @if ($onSales->isNotEmpty())
+                        <li class="nav-mb-item active">
+                            <a href="{{ route('product.shop', 'on-sale') }}" class="collapsed mb-menu-link"
+                            data-bs-toggle="collapse" aria-expanded="true" aria-controls="dropdown-menu-one">
+                            <span>On Sale</span>
+                        </a>
+                    </li>
+                        @endif
                     @php
                         $categories = App\Models\Category::get();
                     @endphp

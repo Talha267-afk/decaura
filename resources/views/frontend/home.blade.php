@@ -573,10 +573,10 @@
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="tf-icon-box">
-                            <div class="icon-box"><span class="icon icon-return"></span></div>
+                            <div class="icon-box"><span class="fas fa-award"></span></div>
                             <div class="content text-center">
-                                <h6>14-Day Returns</h6>
-                                <p class="text-secondary">Risk-free shopping with easy returns.</p>
+                                <h6>Premium Quality</h6>
+                                <p class="text-secondary">Superior craftsmanship, exceptional durability.</p>
                             </div>
                         </div>
                     </div>

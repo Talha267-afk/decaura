@@ -1,12 +1,11 @@
 @extends('frontend.layout.layout')
+@section('title' , 'Cart')
 @section('body')
 <div class="page-title" style="background-image: url({{asset('frontend/images')}}/section/page-title.jpg);">
     <div class="container">
-        <h3 class="heading text-center">Shopping Cart</h3>
+        <h3 class="heading text-center text-light">Shopping Cart</h3>
         <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-            <li><a class="link" href="index.html">Homepage</a></li>
-            <li><i class="icon-arrRight"></i></li>
-            <li><a class="link" href="shop-default-grid.html">Shop</a></li>
+            <li><a class="link text-light" href="{{Route('home')}}">Home</a></li>
             <li><i class="icon-arrRight"></i></li>
             <li>Shopping Cart</li>
         </ul>
@@ -19,18 +18,8 @@
         <div class="row">
             <div class="col-xl-8">
                 <div class="tf-cart-sold">
-                    <div class="notification-sold bg-surface">
-                        <img class="icon" src="{{asset('frontend/images')}}/logo/icon-fire.png" alt="img">
-                        <div class="count-text">Your cart will expire in <div class="js-countdown time-count" data-timer="600" data-labels=":,:,:,"></div> minutes! Please checkout now before your items sell out!</div>
-                    </div>
-                    <div class="notification-progress">
-                        <div class="text">Buy <span class="fw-semibold text-primary">$70.00</span> more to get <span class="fw-semibold">Freeship</span></div>
-                        <div class="progress-cart">
-                            <div class="value" style="width: 0%;" data-progress="50">
-                                <span class="round"></span>
-                            </div>
-                        </div>
-                    </div>
+
+
                 </div>
                 <form>
                     <table class="tf-table-page-cart">

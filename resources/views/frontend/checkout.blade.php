@@ -1,14 +1,14 @@
 @extends('frontend.layout.layout')
+@section('title' , 'Checkout')
 @section('body')
     <div class="page-title" style="background-image: url({{ asset('frontend/images') }}/section/page-title.jpg);">
         <div class="container">
-            <h3 class="heading text-center">Check Out</h3>
+            <h3 class="heading text-center text-light">Check Out</h3>
             <ul class="breadcrumbs d-flex align-items-center justify-content-center">
-                <li><a class="link" href="index.html">Homepage</a></li>
+                <li><a class="link text-light" href="{{Route('home')}}">Homepage</a></li>
                 <li><i class="icon-arrRight"></i></li>
-                <li><a class="link" href="shop-default-grid.html">Shop</a></li>
-                <li><i class="icon-arrRight"></i></li>
-                <li>View Cart</li>
+                <li><a class="link" href="">Checkout</a></li>
+
             </ul>
         </div>
     </div>

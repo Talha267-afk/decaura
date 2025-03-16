@@ -3,13 +3,9 @@
     $saleBar = App\Models\SaleBar::first();
 @endphp
 <style>
-    .menu-item .item-link:hover,
-    .menu-item.active .item-link {
-        color: #747474 !important;
-    }
     .sale-bar{
-        font-weight:600;
-        font-size:18px;
+        font-weight:500;
+        font-size:16px;
         color: #FFFFFF;
         background-color: #181818;
         word-spacing: 3px;
@@ -46,6 +42,11 @@
             <div class="col-xl-6 d-none d-xl-block">
                 <nav class="box-navigation text-center">
                     <ul class="box-nav-ul d-flex align-items-center justify-content-center">
+                        <li class="menu-item">
+                            <a href="{{ route('customize') }}" class="item-link">
+                                Customization
+                            </a>
+                        </li>
                         @php
                         $categories = App\Models\Category::get();
                     @endphp
